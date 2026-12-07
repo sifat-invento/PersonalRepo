@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Refreshes what the rules added to the approved models (fields, Approve / Reject
+         actions, form status bar and banner). Triggered on install / upgrade: at that
+         point the approved models (purchase, sale...) may not be loaded yet, the
+         scheduled action runs once every module is. -->
+    <record id="ir_cron_dynamic_approval_sync" model="ir.cron">
+        <field name="name">Dynamic Approval: refresh approved forms</field>
+        <field name="model_id" ref="model_dynamic_approval_rule"/>
+        <field name="state">code</field>
+        <field name="code">model._sync_all_document_ui()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <function model="dynamic.approval.rule" name="_trigger_document_ui_sync"/>
+</odoo>

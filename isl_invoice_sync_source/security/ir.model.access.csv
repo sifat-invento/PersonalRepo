@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_isl_invoice_sync_source_api,isl.invoice.sync.source api,model_isl_invoice_sync_source,group_invoice_sync_api,1,0,0,0
+access_isl_invoice_sync_queue_user,isl.invoice.sync.queue user,model_isl_invoice_sync_queue,account.group_account_user,1,0,0,0
+access_isl_invoice_sync_queue_manager,isl.invoice.sync.queue manager,model_isl_invoice_sync_queue,account.group_account_manager,1,1,0,0
+access_isl_invoice_sync_log_user,isl.invoice.sync.log user,model_isl_invoice_sync_log,account.group_account_user,1,0,0,0
+access_isl_invoice_sync_log_manager,isl.invoice.sync.log manager,model_isl_invoice_sync_log,account.group_account_manager,1,0,0,0
+access_isl_invoice_sync_audit_manager,isl.invoice.sync.audit manager,model_isl_invoice_sync_audit,account.group_account_manager,1,0,0,0

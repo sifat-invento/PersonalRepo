@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_isl_sale_reject_wizard_user,isl.sale.reject.wizard user,model_isl_sale_reject_wizard,sales_team.group_sale_salesman,1,1,1,0
+access_isl_sales_analysis_user,isl.sales.analysis user,model_isl_sales_analysis,sales_team.group_sale_salesman_all_leads,1,0,0,0
+access_isl_product_partner_code_sale_manager,isl.product.partner.code sale manager,isl_bib_inventory.model_isl_product_partner_code,sales_team.group_sale_manager,1,1,1,1
+access_isl_trip_delivery_wizard_user,isl.trip.delivery.wizard user,model_isl_trip_delivery_wizard,stock.group_stock_user,1,1,1,0
+access_isl_trip_delivery_wizard_line_user,isl.trip.delivery.wizard.line user,model_isl_trip_delivery_wizard_line,stock.group_stock_user,1,1,1,0
+access_isl_delivery_cancel_wizard_user,isl.delivery.cancel.wizard user,model_isl_delivery_cancel_wizard,stock.group_stock_user,1,1,1,0

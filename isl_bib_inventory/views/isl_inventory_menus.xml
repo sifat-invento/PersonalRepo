@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="isl_menu_brand_group" name="Brand Groups" action="isl_brand_group_action"
+              parent="stock.menu_product_in_config_stock" sequence="20"/>
+    <menuitem id="isl_menu_brand" name="Brands" action="isl_brand_action"
+              parent="stock.menu_product_in_config_stock" sequence="21"/>
+    <menuitem id="isl_menu_product_classification" name="Product Classifications" action="isl_product_classification_action"
+              parent="stock.menu_product_in_config_stock" sequence="22"/>
+</odoo>

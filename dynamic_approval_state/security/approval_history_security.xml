@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_approval_history_auditor" model="res.groups">
+        <field name="name">Approval History: See All</field>
+        <field name="comment">Gives access to the Approval History menu listing the
+            history of every tracked document. Without it, users only open the history
+            from the Action menu of a document they can access.</field>
+    </record>
+
+    <record id="base.group_system" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_approval_history_auditor'))]"/>
+    </record>
+
+    <record id="rule_approval_history_company" model="ir.rule">
+        <field name="name">Approval History: multi-company</field>
+        <field name="model_id" ref="model_approval_history"/>
+        <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+    </record>
+</odoo>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+    <t t-name="isl_bib_inventory_report.StockReportFilterScope">
+        <div id="filter_isl_warehouse">
+            <Dropdown menuClass="'account_report_filter'">
+                <button class="btn btn-secondary">
+                    <i class="fa fa-building me-1"/>Warehouses
+                </button>
+                <t t-set-slot="content">
+                    <div class="dropdown-item gap-2 align-items-center">
+                        <label>Warehouses</label>
+                        <MultiRecordSelector t-props="getMultiRecordSelectorProps('stock.warehouse', 'isl_warehouse_ids')"/>
+                    </div>
+                </t>
+            </Dropdown>
+        </div>
+        <div id="filter_isl_product">
+            <Dropdown menuClass="'account_report_filter'">
+                <button class="btn btn-secondary">
+                    <i class="fa fa-cubes me-1"/>Products
+                </button>
+                <t t-set-slot="content">
+                    <div class="dropdown-item gap-2 align-items-center">
+                        <label>Products</label>
+                        <MultiRecordSelector t-props="getMultiRecordSelectorProps('product.product', 'isl_product_ids')"/>
+                    </div>
+                    <div class="dropdown-item gap-2 align-items-center">
+                        <label>Categories</label>
+                        <MultiRecordSelector t-props="getMultiRecordSelectorProps('product.category', 'isl_categ_ids')"/>
+                    </div>
+                </t>
+            </Dropdown>
+        </div>
+    </t>
+
+    <t t-name="isl_bib_inventory_report.StockReportFilters" t-inherit="account_reports.AccountReportFiltersCustomizable">
+        <xpath expr="//div[@id='filter_rounding_unit']" position="replace">
+            <t t-call="isl_bib_inventory_report.StockReportFilterScope"/>
+        </xpath>
+    </t>
+
+    <t t-name="isl_bib_inventory_report.StockReportFiltersCurrent" t-inherit="isl_bib_inventory_report.StockReportFilters">
+        <xpath expr="//div[@id='filter_date']" position="replace"/>
+    </t>
+</templates>

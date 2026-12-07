@@ -1,0 +1,377 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_isl_lot_upload_line_list" model="ir.ui.view">
+        <field name="name">isl.lot.upload.line.list</field>
+        <field name="model">isl.lot.upload.line</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0"
+                  decoration-success="status == 'valid'" decoration-danger="status == 'rejected'">
+                <field name="upload_id" optional="hide"/>
+                <field name="picking_id" optional="hide"/>
+                <field name="row_number"/>
+                <field name="product_id" optional="show"/>
+                <field name="raw_product" optional="hide"/>
+                <field name="lot_name"/>
+                <field name="raw_qty" optional="hide"/>
+                <field name="quantity" sum="Total"/>
+                <field name="mfg_date" optional="show"/>
+                <field name="expiration_date" options="{'show_time': false}" optional="show"/>
+                <field name="status" widget="badge"
+                       decoration-success="status == 'valid'" decoration-danger="status == 'rejected'"/>
+                <field name="reason"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_isl_lot_upload_line_search" model="ir.ui.view">
+        <field name="name">isl.lot.upload.line.search</field>
+        <field name="model">isl.lot.upload.line</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="lot_name"/>
+                <field name="upload_id"/>
+                <field name="picking_id"/>
+                <field name="product_id"/>
+                <field name="reason"/>
+                <filter name="valid" string="Uploaded" domain="[('status', '=', 'valid')]"/>
+                <filter name="rejected" string="Rejected" domain="[('status', '=', 'rejected')]"/>
+                <separator/>
+                <filter name="applied" string="Confirmed Uploads" domain="[('upload_state', '=', 'done')]"/>
+                <group>
+                    <filter name="group_status" string="Status" context="{'group_by': 'status'}"/>
+                    <filter name="group_reason" string="Rejection Reason" context="{'group_by': 'reason'}"/>
+                    <filter name="group_product" string="Product" context="{'group_by': 'product_id'}"/>
+                    <filter name="group_upload" string="Upload" context="{'group_by': 'upload_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_isl_lot_upload_line_graph" model="ir.ui.view">
+        <field name="name">isl.lot.upload.line.graph</field>
+        <field name="model">isl.lot.upload.line</field>
+        <field name="arch" type="xml">
+            <graph type="pie">
+                <field name="status"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_isl_lot_upload_line_pivot" model="ir.ui.view">
+        <field name="name">isl.lot.upload.line.pivot</field>
+        <field name="model">isl.lot.upload.line</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="product_id" type="row"/>
+                <field name="status" type="col"/>
+                <field name="quantity" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- The record of an upload, opened from the dashboard. The upload itself
+         runs in the wizard below. -->
+    <record id="view_isl_lot_upload_form" model="ir.ui.view">
+        <field name="name">isl.lot.upload.form</field>
+        <field name="model">isl.lot.upload</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <header>
+                    <button name="action_print_labels" type="object" string="Print Labels"
+                            class="oe_highlight" invisible="state != 'done'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="picking_id"/>
+                            <field name="move_id" invisible="not move_id"/>
+                            <field name="location_id"/>
+                            <field name="mode"/>
+                        </group>
+                        <group>
+                            <field name="file" filename="file_name"/>
+                            <field name="file_name" invisible="1"/>
+                            <field name="user_id"/>
+                            <field name="upload_date"/>
+                        </group>
+                    </group>
+                    <div class="row text-center my-3">
+                        <div class="col">
+                            <div class="h2 mb-0"><field name="total_count"/></div>
+                            <div class="text-muted">Total Rows</div>
+                        </div>
+                        <div class="col text-success">
+                            <div class="h2 mb-0"><field name="success_count"/></div>
+                            <div>Uploaded</div>
+                        </div>
+                        <div class="col text-danger">
+                            <div class="h2 mb-0"><field name="rejected_count"/></div>
+                            <div>Rejected</div>
+                        </div>
+                        <div class="col">
+                            <div class="h2 mb-0"><field name="product_count"/></div>
+                            <div class="text-muted">Products</div>
+                        </div>
+                        <div class="col">
+                            <div class="h2 mb-0"><field name="uploaded_qty"/></div>
+                            <div class="text-muted">Uploaded Qty</div>
+                        </div>
+                    </div>
+                    <notebook>
+                        <page string="All Rows" name="rows">
+                            <field name="line_ids"
+                                   context="{'list_view_ref': 'isl_lot_upload.view_isl_lot_upload_line_list'}"/>
+                        </page>
+                        <page string="Rejected" name="rejected">
+                            <field name="rejected_line_ids"
+                                   context="{'list_view_ref': 'isl_lot_upload.view_isl_lot_upload_line_list'}"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- The wizard: the whole upload - file, preview, import - in one dialog. -->
+    <record id="view_isl_lot_upload_import_form" model="ir.ui.view">
+        <field name="name">isl.lot.upload.import.form</field>
+        <field name="model">isl.lot.upload</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <form string="Upload Lots">
+                <field name="state" invisible="1"/>
+                <field name="move_id" invisible="1"/>
+                <field name="picking_type_code" invisible="1"/>
+                <field name="file_name" invisible="1"/>
+                <div class="alert alert-success d-flex align-items-center gap-2" role="status" invisible="state != 'done'">
+                    <i class="fa fa-check-circle fa-lg" title="Uploaded"/>
+                    <span><strong>Uploaded.</strong> The valid lots are on the transfer.</span>
+                </div>
+                <div class="alert alert-warning d-flex align-items-center gap-2" role="status"
+                     invisible="state != 'preview' or not rejected_count">
+                    <i class="fa fa-exclamation-triangle fa-lg" title="Rejected rows"/>
+                    <span><field name="rejected_count" class="fw-bold"/> row(s) are rejected and will be skipped.</span>
+                </div>
+                <group>
+                    <group>
+                        <field name="picking_id" readonly="1"/>
+                        <field name="location_id" readonly="1" options="{'no_open': True}"/>
+                    </group>
+                    <group invisible="not move_id">
+                        <field name="product_id" readonly="1"/>
+                        <label for="demand_qty"/>
+                        <div class="o_row">
+                            <field name="demand_qty" readonly="1"/>
+                            <field name="product_uom_id" readonly="1" options="{'no_open': True}"/>
+                        </div>
+                    </group>
+                </group>
+                <separator string="1. Prepare Template" invisible="state != 'draft'"/>
+                <field name="template_line_ids" invisible="state != 'draft' or picking_type_code != 'incoming'">
+                    <list editable="bottom" create="0" delete="0">
+                        <field name="product_id" options="{'no_open': True}"/>
+                        <field name="demand_qty"/>
+                        <field name="uom_id" options="{'no_open': True}"/>
+                        <field name="lot_count"/>
+                    </list>
+                </field>
+                <div class="mb-3" invisible="state != 'draft'">
+                    <button name="action_download_template" type="object" string="Download Template"
+                            class="btn-secondary" icon="fa-download"/>
+                </div>
+                <separator string="2. Upload File" invisible="state != 'draft'"/>
+                <group>
+                    <group>
+                        <field name="file" filename="file_name" readonly="state != 'draft'"/>
+                    </group>
+                    <group>
+                        <field name="mode" widget="radio" readonly="state != 'draft'"/>
+                    </group>
+                </group>
+                <div class="alert alert-info mb-0" role="status" invisible="state != 'draft'">
+                    <div class="fw-bold mb-1"><i class="fa fa-info-circle me-1" title="File format"/>File format</div>
+                    <ul class="mb-0 ps-3">
+                        <li>
+                            Template: a product row, then its lots under <strong>Lot</strong> /
+                            <strong>Qty</strong>. Total Qty adds up the lots.
+                        </li>
+                        <li invisible="move_id">
+                            Or a flat sheet (.xlsx or .csv): <strong>Product Code</strong> (or Product),
+                            <strong>Lot</strong> and <strong>Qty</strong> columns.
+                        </li>
+                        <li invisible="not move_id">
+                            Or a flat sheet (.xlsx or .csv): <strong>Lot</strong> and <strong>Qty</strong> columns.
+                        </li>
+                        <li>A row with a blank Qty is skipped.</li>
+                        <li invisible="picking_type_code != 'outgoing'">Each lot must be free at the source location.</li>
+                        <li invisible="picking_type_code != 'incoming'">A new lot is created for each row.</li>
+                        <li>No product can go over its demand.</li>
+                    </ul>
+                </div>
+                <div invisible="state == 'draft'">
+                    <div class="d-flex flex-wrap gap-2 mb-3 text-center">
+                        <div class="flex-fill border rounded p-2">
+                            <div class="h3 mb-0"><field name="total_count"/></div>
+                            <div class="text-muted small">Total Rows</div>
+                        </div>
+                        <div class="flex-fill border border-success rounded p-2 text-success">
+                            <div class="h3 mb-0"><field name="success_count"/></div>
+                            <div class="small" invisible="state == 'done'">Valid</div>
+                            <div class="small" invisible="state != 'done'">Uploaded</div>
+                        </div>
+                        <div class="flex-fill border border-danger rounded p-2 text-danger">
+                            <div class="h3 mb-0"><field name="rejected_count"/></div>
+                            <div class="small">Rejected</div>
+                        </div>
+                        <div class="flex-fill border rounded p-2" invisible="move_id">
+                            <div class="h3 mb-0"><field name="product_count"/></div>
+                            <div class="text-muted small">Products</div>
+                        </div>
+                        <div class="flex-fill border rounded p-2">
+                            <div class="h3 mb-0"><field name="uploaded_qty"/></div>
+                            <div class="text-muted small">Qty</div>
+                        </div>
+                    </div>
+                    <notebook>
+                        <page string="Rejected" name="rejected" invisible="not rejected_count">
+                            <field name="rejected_line_ids" readonly="1"
+                                   context="{'list_view_ref': 'isl_lot_upload.view_isl_lot_upload_line_list'}"/>
+                        </page>
+                        <page string="Valid" name="valid" invisible="not success_count">
+                            <field name="valid_line_ids" readonly="1"
+                                   context="{'list_view_ref': 'isl_lot_upload.view_isl_lot_upload_line_list'}"/>
+                        </page>
+                        <page string="All Rows" name="rows">
+                            <field name="line_ids" readonly="1"
+                                   context="{'list_view_ref': 'isl_lot_upload.view_isl_lot_upload_line_list'}"/>
+                        </page>
+                    </notebook>
+                </div>
+                <footer>
+                    <button name="action_dialog_preview" type="object" string="Preview"
+                            class="btn-primary" icon="fa-eye" invisible="state != 'draft'"/>
+                    <button name="action_dialog_confirm" type="object" string="Import"
+                            class="btn-primary" icon="fa-upload" invisible="state != 'preview' or not success_count"
+                            confirm="Only the valid rows are applied. Continue?"/>
+                    <button name="action_dialog_reset" type="object" string="Back"
+                            class="btn-secondary" icon="fa-arrow-left" invisible="state != 'preview'"/>
+                    <button name="action_dialog_close" type="object" string="Close"
+                            class="btn-primary" invisible="state != 'done'"/>
+                    <button name="action_dialog_cancel" type="object" string="Cancel"
+                            class="btn-secondary" invisible="state == 'done'"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_isl_lot_upload_list" model="ir.ui.view">
+        <field name="name">isl.lot.upload.list</field>
+        <field name="model">isl.lot.upload</field>
+        <field name="arch" type="xml">
+            <list create="0" decoration-muted="state == 'draft'">
+                <field name="name"/>
+                <field name="picking_id"/>
+                <field name="product_id" optional="hide"/>
+                <field name="product_count" sum="Total"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="upload_date"/>
+                <field name="total_count" sum="Total"/>
+                <field name="success_count" sum="Total" decoration-success="success_count"/>
+                <field name="rejected_count" sum="Total" decoration-danger="rejected_count"/>
+                <field name="uploaded_qty" sum="Total"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'done'" decoration-info="state == 'preview'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_isl_lot_upload_kanban" model="ir.ui.view">
+        <field name="name">isl.lot.upload.kanban</field>
+        <field name="model">isl.lot.upload</field>
+        <field name="arch" type="xml">
+            <kanban create="0" sample="1">
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <field name="name" class="fw-bold"/>
+                            <field name="upload_date" widget="date"/>
+                        </div>
+                        <field name="picking_id"/>
+                        <div class="text-muted"><field name="product_count"/> product(s)</div>
+                        <div class="d-flex justify-content-between mt-2">
+                            <span>Total <field name="total_count" class="fw-bold"/></span>
+                            <span class="text-success">Uploaded <field name="success_count" class="fw-bold"/></span>
+                            <span class="text-danger">Rejected <field name="rejected_count" class="fw-bold"/></span>
+                        </div>
+                        <footer>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_isl_lot_upload_graph" model="ir.ui.view">
+        <field name="name">isl.lot.upload.graph</field>
+        <field name="model">isl.lot.upload</field>
+        <field name="arch" type="xml">
+            <graph type="bar" stacked="1">
+                <field name="upload_date" interval="day"/>
+                <field name="success_count" type="measure"/>
+                <field name="rejected_count" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_isl_lot_upload_pivot" model="ir.ui.view">
+        <field name="name">isl.lot.upload.pivot</field>
+        <field name="model">isl.lot.upload</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="user_id" type="row"/>
+                <field name="total_count" type="measure"/>
+                <field name="success_count" type="measure"/>
+                <field name="rejected_count" type="measure"/>
+                <field name="uploaded_qty" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_isl_lot_upload_search" model="ir.ui.view">
+        <field name="name">isl.lot.upload.search</field>
+        <field name="model">isl.lot.upload</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="picking_id"/>
+                <field name="line_ids" string="Product" filter_domain="[('line_ids.product_id', 'ilike', self)]"/>
+                <field name="user_id"/>
+                <filter name="done" string="Uploaded" domain="[('state', '=', 'done')]"/>
+                <filter name="pending" string="Not Uploaded Yet" domain="[('state', '!=', 'done')]"/>
+                <filter name="with_rejects" string="With Rejections" domain="[('rejected_count', '>', 0)]"/>
+                <separator/>
+                <filter name="my" string="My Uploads" domain="[('user_id', '=', uid)]"/>
+                <filter name="upload_date" string="Upload Date" date="upload_date"/>
+                <group>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_picking" string="Transfer" context="{'group_by': 'picking_id'}"/>
+                    <filter name="group_user" string="Uploaded By" context="{'group_by': 'user_id'}"/>
+                    <filter name="group_date" string="Upload Date" context="{'group_by': 'upload_date:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_isl_lot_upload" model="ir.actions.act_window">
+        <field name="name">Lot Uploads</field>
+        <field name="res_model">isl.lot.upload</field>
+        <field name="view_mode">list,form,kanban,graph,pivot</field>
+        <field name="context">{'search_default_done': 1}</field>
+    </record>
+</odoo>

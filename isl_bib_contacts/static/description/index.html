@@ -1,0 +1,105 @@
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan" style="color: #714B67;">ISL BIB Contacts</h2>
+        <h3 class="oe_slogan">One contact directory for customers and vendors</h3>
+        <p class="oe_mt32" style="font-size: 15px; text-align: center; max-width: 820px; margin: 0 auto;">Every customer and vendor is a single Odoo contact. A contact can be a customer, a vendor or both; this module adds the BestinBrands customer and vendor master information from the Sales and Purchase BRDs.</p>
+        <p style="text-align: center; color: #6c757d; font-size: 13px;">BestinBrands Private Ltd. &middot; Odoo 19 &middot; Invento Software Limited</p>
+    </div>
+</section>
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan" style="color: #714B67;">What this module adds</h2>
+        <div class="row">
+            <div class="col-md-6" style="margin-bottom: 18px;">
+                <div style="background: #fff; border: 1px solid #e3e3e3; border-left: 4px solid #714B67; border-radius: 6px; padding: 14px 18px; height: 100%;">
+                    <h4 style="margin-top: 0; color: #714B67;">Customer &amp; Vendor codes</h4>
+                    <p style="color: #6c757d; font-size: 13px; margin-bottom: 6px;"><b>Where:</b> Contact form, under Tax ID</p>
+                    <ul style="padding-left: 18px; margin-bottom: 0;"><li>Customer Code C000001, C000002 ... created automatically when the contact becomes a customer.</li><li>Vendor Code V000001, V000002 ... created automatically when the contact becomes a vendor.</li><li>A contact that is both customer and vendor gets both codes.</li><li>Contacts become customers / vendors when created from Sales &gt; Customers / Purchase &gt; Vendors, or on their first sale / purchase.</li></ul>
+                </div>
+            </div>
+            <div class="col-md-6" style="margin-bottom: 18px;">
+                <div style="background: #fff; border: 1px solid #e3e3e3; border-left: 4px solid #714B67; border-radius: 6px; padding: 14px 18px; height: 100%;">
+                    <h4 style="margin-top: 0; color: #714B67;">Registration</h4>
+                    <p style="color: #6c757d; font-size: 13px; margin-bottom: 6px;"><b>Where:</b> Contact form, under Tax ID</p>
+                    <ul style="padding-left: 18px; margin-bottom: 0;"><li>Tax ID = BIN (standard Odoo field).</li><li>Type of Company, TIN, Trade License.</li></ul>
+                </div>
+            </div>
+            <div class="col-md-6" style="margin-bottom: 18px;">
+                <div style="background: #fff; border: 1px solid #e3e3e3; border-left: 4px solid #714B67; border-radius: 6px; padding: 14px 18px; height: 100%;">
+                    <h4 style="margin-top: 0; color: #714B67;">Customer master</h4>
+                    <p style="color: #6c757d; font-size: 13px; margin-bottom: 6px;"><b>Where:</b> Contact &gt; Sales &amp; Purchase tab &gt; Sales</p>
+                    <ul style="padding-left: 18px; margin-bottom: 0;"><li>Legacy Customer Code.</li><li>Customer Department (NS, CS, FMCG, FCBT) and Customer Group: mandatory for customers.</li><li>Partner Group (parent company of chain customers).</li><li>Applicable VAT %: applied automatically on Sales Order and Invoice lines.</li><li>Consignment Location: where BIB stock placed at a consignment partner is kept.</li></ul>
+                </div>
+            </div>
+            <div class="col-md-6" style="margin-bottom: 18px;">
+                <div style="background: #fff; border: 1px solid #e3e3e3; border-left: 4px solid #714B67; border-radius: 6px; padding: 14px 18px; height: 100%;">
+                    <h4 style="margin-top: 0; color: #714B67;">Vendor master</h4>
+                    <p style="color: #6c757d; font-size: 13px; margin-bottom: 6px;"><b>Where:</b> Contact &gt; Sales &amp; Purchase tab &gt; Purchase</p>
+                    <ul style="padding-left: 18px; margin-bottom: 0;"><li>Legacy Vendor Code, Type of Vendor, Department (BIB departments served), Major Item.</li></ul>
+                </div>
+            </div>
+            <div class="col-md-6" style="margin-bottom: 18px;">
+                <div style="background: #fff; border: 1px solid #e3e3e3; border-left: 4px solid #714B67; border-radius: 6px; padding: 14px 18px; height: 100%;">
+                    <h4 style="margin-top: 0; color: #714B67;">Mandatory contact data</h4>
+                    <p style="color: #6c757d; font-size: 13px; margin-bottom: 6px;"><b>Where:</b> Contact form</p>
+                    <ul style="padding-left: 18px; margin-bottom: 0;"><li>Phone, Email and Street are required for customers and vendors.</li><li>A Purchase Order cannot be confirmed until the vendor also has a Contact Person.</li></ul>
+                </div>
+            </div>
+            <div class="col-md-6" style="margin-bottom: 18px;">
+                <div style="background: #fff; border: 1px solid #e3e3e3; border-left: 4px solid #714B67; border-radius: 6px; padding: 14px 18px; height: 100%;">
+                    <h4 style="margin-top: 0; color: #714B67;">Bank accounts</h4>
+                    <p style="color: #6c757d; font-size: 13px; margin-bottom: 6px;"><b>Where:</b> Contact &gt; Accounting tab &gt; Bank Accounts</p>
+                    <ul style="padding-left: 18px; margin-bottom: 0;"><li>Branch Name added.</li><li>The standard Clearing Number field is shown as Routing Number.</li></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan" style="color: #714B67;">How to use</h2>
+        <h4 style="color: #714B67; margin-top: 22px;">Create a customer</h4>
+        <ol style="font-size: 14px;"><li style="margin-bottom: 4px;">Open Sales &gt; Orders &gt; Customers and click New.</li><li style="margin-bottom: 4px;">Fill name, address, phone and email.</li><li style="margin-bottom: 4px;">In the Sales &amp; Purchase tab, select Customer Department and Customer Group; add Partner Group, Applicable VAT % and, for consignment partners, the Consignment Location.</li><li style="margin-bottom: 4px;">Save: the Customer Code is generated.</li></ol>
+        <h4 style="color: #714B67; margin-top: 22px;">Create a vendor</h4>
+        <ol style="font-size: 14px;"><li style="margin-bottom: 4px;">Open Purchase &gt; Orders &gt; Vendors and click New.</li><li style="margin-bottom: 4px;">Fill address, phone, email, TIN and Trade License; add a contact person in the Contacts tab.</li><li style="margin-bottom: 4px;">In the Sales &amp; Purchase tab fill Type of Vendor, Department and Major Item.</li><li style="margin-bottom: 4px;">Add bank accounts with Branch Name and Routing Number.</li></ol>
+        <h4 style="color: #714B67; margin-top: 22px;">Find and analyse contacts</h4>
+        <ol style="font-size: 14px;"><li style="margin-bottom: 4px;">Search by Customer / Vendor Code or Legacy Code.</li><li style="margin-bottom: 4px;">Use the standard Customer Invoices / Vendor Bills filters.</li><li style="margin-bottom: 4px;">Group by Customer Department, Customer Group, Partner Group or Type of Vendor.</li></ol>
+    </div>
+</section>
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan" style="color: #714B67;">Configuration (BA team)</h2>
+        <table class="table table-bordered" style="background: #fff; font-size: 14px;">
+            <thead style="background: #714B67; color: #fff;"><tr><th style="width: 34%;">Where</th><th>What to set</th></tr></thead>
+            <tbody>
+                <tr><td>Contacts &gt; Configuration &gt; BIB Classification</td><td>Create Customer Departments (set Code NS, CS, FMCG, FCBT; tick Customer PO Required where the customer PO is mandatory), Customer Groups, Partner Groups, Types of Company, Types of Vendor and BIB Departments.</td></tr>
+                <tr><td>Accounting &gt; Configuration &gt; Taxes</td><td>Create the sales VAT rates customers may declare (used by Applicable VAT %).</td></tr>
+                <tr><td>Inventory &gt; Configuration &gt; Locations</td><td>Create one internal location per consignment partner (outside the warehouses) and set it on the partner.</td></tr>
+                <tr><td>Contacts &gt; Configuration &gt; Banks</td><td>Create the banks used by vendors.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan" style="color: #714B67;">User rights</h2>
+        <ul style="font-size: 14px;"><li>Classification lists: all internal users can read; Contact Creation (Partner Manager) rights can create and edit.</li><li>Values already used on a contact cannot be deleted: archive them instead.</li></ul>
+        <h4 style="color: #714B67; margin-top: 22px;">Good to know</h4>
+        <ul style="font-size: 14px;"><li>The Mushok / VAT Challan applies to every customer, so there is no per-customer Mushok setting.</li></ul>
+    </div>
+</section>
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan" style="color: #714B67;">BRD coverage</h2>
+        <table class="table table-bordered" style="background: #fff; font-size: 14px;">
+            <thead style="background: #714B67; color: #fff;"><tr><th style="width: 22%;">BRD reference</th><th>Requirement</th><th style="width: 30%;">Delivered by</th></tr></thead>
+            <tbody>
+                <tr><td>Sales BRD 5.1.2</td><td>Customer master fields</td><td>Customer fields above + standard Odoo</td></tr>
+                <tr><td>Purchase BRD 5.1.2</td><td>Vendor master fields</td><td>Vendor fields above + standard Odoo</td></tr>
+                <tr><td>SAL-FR-001 / PUR-FR-001</td><td>Automatic customer / vendor codes, legacy codes</td><td>Customer Code, Vendor Code</td></tr>
+                <tr><td>SAL-FR-003</td><td>Customer VAT %, BIN</td><td>Applicable VAT %, Tax ID</td></tr>
+                <tr><td>SAL-FR-013</td><td>Consignment partner stock location</td><td>Consignment Location</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>

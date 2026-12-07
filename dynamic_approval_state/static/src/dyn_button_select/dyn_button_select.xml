@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="dynamic_approval_state.DynButtonSelect">
+        <t t-if="!useSelect">
+            <CharField t-props="charProps"/>
+        </t>
+        <span t-elif="props.readonly" t-esc="value"/>
+        <select t-else="" class="o_input" t-att-id="props.id" t-on-change="onChange">
+            <option value="" t-att-selected="!value"/>
+            <t t-foreach="options" t-as="option" t-key="option">
+                <option t-att-value="option" t-att-selected="option === value" t-esc="option"/>
+            </t>
+        </select>
+    </t>
+</templates>

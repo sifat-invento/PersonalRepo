@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Standard Sales Analysis: BIB dimensions -->
+    <record id="view_order_product_search_isl" model="ir.ui.view">
+        <field name="name">sale.report.search.isl</field>
+        <field name="model">sale.report</field>
+        <field name="inherit_id" ref="sale.view_order_product_search"/>
+        <field name="arch" type="xml">
+            <field name="partner_id" position="after">
+                <field name="isl_customer_department_id"/>
+                <field name="isl_customer_group_id"/>
+                <field name="isl_partner_group_id"/>
+                <field name="isl_brand_id"/>
+            </field>
+            <filter name="Customer" position="after">
+                <filter string="Customer Department" name="group_isl_department" context="{'group_by': 'isl_customer_department_id'}"/>
+                <filter string="Customer Group" name="group_isl_customer_group" context="{'group_by': 'isl_customer_group_id'}"/>
+                <filter string="Partner Group" name="group_isl_partner_group" context="{'group_by': 'isl_partner_group_id'}"/>
+                <filter string="Brand Group" name="group_isl_brand_group" context="{'group_by': 'isl_brand_group_id'}"/>
+                <filter string="Brand" name="group_isl_brand" context="{'group_by': 'isl_brand_id'}"/>
+                <filter string="Order Type" name="group_isl_order_type" context="{'group_by': 'isl_order_type'}"/>
+            </filter>
+        </field>
+    </record>
+
+    <!-- Invoiced sales analysis (BRD 5.13 custom reports) -->
+    <record id="isl_sales_analysis_search" model="ir.ui.view">
+        <field name="name">isl.sales.analysis.search</field>
+        <field name="model">isl.sales.analysis</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="partner_id"/>
+                <field name="customer_code"/>
+                <field name="product_id" filter_domain="['|', ('product_id', 'ilike', self), ('default_code', 'ilike', self)]"/>
+                <field name="move_id"/>
+                <field name="isl_customer_department_id"/>
+                <field name="isl_customer_group_id"/>
+                <field name="isl_partner_group_id"/>
+                <field name="categ_id" filter_domain="[('categ_id', 'child_of', raw_value)]"/>
+                <field name="isl_brand_id"/>
+                <filter name="filter_date" date="date"/>
+                <separator/>
+                <filter name="invoices" string="Invoices" domain="[('move_type', '=', 'out_invoice')]"/>
+                <filter name="refunds" string="Credit Notes" domain="[('move_type', '=', 'out_refund')]"/>
+                <group>
+                    <filter name="group_customer" string="Customer" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_partner_group" string="Partner Group" context="{'group_by': 'isl_partner_group_id'}"/>
+                    <filter name="group_department" string="Customer Department" context="{'group_by': 'isl_customer_department_id'}"/>
+                    <filter name="group_customer_group" string="Customer Group" context="{'group_by': 'isl_customer_group_id'}"/>
+                    <filter name="group_product" string="Product" context="{'group_by': 'product_id'}"/>
+                    <filter name="group_categ" string="Product Category" context="{'group_by': 'categ_id'}"/>
+                    <filter name="group_brand" string="Brand" context="{'group_by': 'isl_brand_id'}"/>
+                    <filter name="group_date" string="Invoice Date" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Customer - Gross to Net Sales Summary -->
+    <record id="isl_customer_gross_net_list" model="ir.ui.view">
+        <field name="name">isl.sales.analysis.customer.gross.net.list</field>
+        <field name="model">isl.sales.analysis</field>
+        <field name="priority">10</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" default_group_by="partner_id">
+                <field name="customer_code"/>
+                <field name="partner_id"/>
+                <field name="move_id" optional="hide"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="qty_sold" sum="Total"/>
+                <field name="qty_returned" sum="Total"/>
+                <field name="gross_sales" sum="Total"/>
+                <field name="return_amount" sum="Total"/>
+                <field name="customer_discount" sum="Total"/>
+                <field name="invoice_discount" sum="Total"/>
+                <field name="price_change" sum="Total"/>
+                <field name="net_sales" sum="Total"/>
+                <field name="ns_percent" widget="percentage" options="{'digits': [16, 2]}" optional="show"/>
+            </list>
+        </field>
+    </record>
+    <record id="isl_customer_gross_net_pivot" model="ir.ui.view">
+        <field name="name">isl.sales.analysis.customer.gross.net.pivot</field>
+        <field name="model">isl.sales.analysis</field>
+        <field name="arch" type="xml">
+            <pivot disable_linking="0">
+                <field name="partner_id" type="row"/>
+                <field name="qty_sold" type="measure"/>
+                <field name="qty_returned" type="measure"/>
+                <field name="gross_sales" type="measure"/>
+                <field name="return_amount" type="measure"/>
+                <field name="customer_discount" type="measure"/>
+                <field name="invoice_discount" type="measure"/>
+                <field name="price_change" type="measure"/>
+                <field name="net_sales" type="measure"/>
+                <field name="ns_percent" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="isl_action_customer_gross_net" model="ir.actions.act_window">
+        <field name="name">Customer - Gross to Net Sales</field>
+        <field name="res_model">isl.sales.analysis</field>
+        <field name="view_mode">pivot,list</field>
+        <field name="search_view_id" ref="isl_sales_analysis_search"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('isl_customer_gross_net_pivot')}),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('isl_customer_gross_net_list')})]"/>
+    </record>
+
+    <!-- Net Sales Margin (customer / partner group, product) -->
+    <record id="isl_net_margin_list" model="ir.ui.view">
+        <field name="name">isl.sales.analysis.net.margin.list</field>
+        <field name="model">isl.sales.analysis</field>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="default_code" optional="show"/>
+                <field name="product_id"/>
+                <field name="partner_id" optional="hide"/>
+                <field name="isl_partner_group_id" optional="show"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="qty_sold" sum="Total"/>
+                <field name="qty_returned" sum="Total"/>
+                <field name="sales_amount" sum="Total"/>
+                <field name="return_amount" sum="Total"/>
+                <field name="sales_cost" sum="Total"/>
+                <field name="return_cost" sum="Total"/>
+                <field name="margin" sum="Total"/>
+                <field name="margin_percent" widget="percentage" options="{'digits': [16, 2]}"/>
+            </list>
+        </field>
+    </record>
+    <record id="isl_partner_group_margin_pivot" model="ir.ui.view">
+        <field name="name">isl.sales.analysis.partner.group.margin.pivot</field>
+        <field name="model">isl.sales.analysis</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="isl_partner_group_id" type="row"/>
+                <field name="qty_sold" type="measure"/>
+                <field name="qty_returned" type="measure"/>
+                <field name="sales_amount" type="measure"/>
+                <field name="return_amount" type="measure"/>
+                <field name="sales_cost" type="measure"/>
+                <field name="return_cost" type="measure"/>
+                <field name="margin" type="measure"/>
+                <field name="margin_percent" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="isl_action_customer_net_margin" model="ir.actions.act_window">
+        <field name="name">Customer - Net Sales Margin</field>
+        <field name="res_model">isl.sales.analysis</field>
+        <field name="view_mode">pivot,list</field>
+        <field name="search_view_id" ref="isl_sales_analysis_search"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('isl_partner_group_margin_pivot')}),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('isl_net_margin_list')})]"/>
+    </record>
+    <record id="isl_product_margin_pivot" model="ir.ui.view">
+        <field name="name">isl.sales.analysis.product.margin.pivot</field>
+        <field name="model">isl.sales.analysis</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="product_id" type="row"/>
+                <field name="qty_sold" type="measure"/>
+                <field name="qty_returned" type="measure"/>
+                <field name="sales_amount" type="measure"/>
+                <field name="return_amount" type="measure"/>
+                <field name="sales_cost" type="measure"/>
+                <field name="return_cost" type="measure"/>
+                <field name="margin" type="measure"/>
+                <field name="margin_percent" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="isl_action_product_net_margin" model="ir.actions.act_window">
+        <field name="name">Product - Net Sales Margin</field>
+        <field name="res_model">isl.sales.analysis</field>
+        <field name="view_mode">pivot,list</field>
+        <field name="search_view_id" ref="isl_sales_analysis_search"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('isl_product_margin_pivot')}),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('isl_net_margin_list')})]"/>
+    </record>
+
+    <!-- Product Sales Details -->
+    <record id="isl_product_sales_details_list" model="ir.ui.view">
+        <field name="name">isl.sales.analysis.product.sales.details.list</field>
+        <field name="model">isl.sales.analysis</field>
+        <field name="priority">30</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="date"/>
+                <field name="move_type" optional="show"/>
+                <field name="move_id" string="Ref. Doc."/>
+                <field name="sale_order_id" string="Ref. Number"/>
+                <field name="customer_code"/>
+                <field name="partner_id"/>
+                <field name="city"/>
+                <field name="default_code" optional="show"/>
+                <field name="product_id"/>
+                <field name="quantity" sum="Total"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="price_unit"/>
+                <field name="total_amount" sum="Total"/>
+            </list>
+        </field>
+    </record>
+    <record id="isl_action_product_sales_details" model="ir.actions.act_window">
+        <field name="name">Product Sales Details</field>
+        <field name="res_model">isl.sales.analysis</field>
+        <field name="view_mode">list</field>
+        <field name="search_view_id" ref="isl_sales_analysis_search"/>
+        <field name="context">{'search_default_group_product': 1}</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('isl_product_sales_details_list')})]"/>
+    </record>
+
+    <menuitem id="isl_menu_customer_gross_net" name="Customer - Gross to Net Sales" action="isl_action_customer_gross_net"
+              parent="sale.menu_sale_report" sequence="50"/>
+    <menuitem id="isl_menu_customer_net_margin" name="Customer - Net Sales Margin" action="isl_action_customer_net_margin"
+              parent="sale.menu_sale_report" sequence="51"/>
+    <menuitem id="isl_menu_product_net_margin" name="Product - Net Sales Margin" action="isl_action_product_net_margin"
+              parent="sale.menu_sale_report" sequence="52"/>
+    <menuitem id="isl_menu_product_sales_details" name="Product Sales Details" action="isl_action_product_sales_details"
+              parent="sale.menu_sale_report" sequence="53"/>
+</odoo>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inventory > Reporting: the BRD inventory reports, without numbers. The numbered BRD Reports app
+         (isl_bib_brd_report_base, optional) links to the same actions. -->
+    <menuitem id="isl_menu_stock_report_aging" name="Inventory Aging Summary"
+              action="isl_action_stock_report_aging" parent="stock.menu_warehouse_report" sequence="200"/>
+    <menuitem id="isl_menu_stock_report_movement" name="Product Movement Report"
+              action="isl_action_stock_report_movement" parent="stock.menu_warehouse_report" sequence="201"/>
+    <menuitem id="isl_menu_stock_report_status" name="Product Stock Status"
+              action="isl_action_stock_report_status" parent="stock.menu_warehouse_report" sequence="202"/>
+    <menuitem id="isl_menu_stock_report_dwell" name="Product Warehouse Stay / Dwell Time"
+              action="isl_action_stock_report_dwell" parent="stock.menu_warehouse_report" sequence="203"/>
+    <menuitem id="isl_menu_stock_report_cost_summary" name="Inventory Cost Summary"
+              action="isl_action_stock_report_cost_summary" parent="stock.menu_warehouse_report" sequence="204"/>
+    <menuitem id="isl_menu_stock_report_item_costing" name="Item Costing"
+              action="isl_action_stock_report_item_costing" parent="stock.menu_warehouse_report" sequence="205"/>
+    <menuitem id="isl_menu_stock_report_locator" name="Locator Stock List"
+              action="isl_action_stock_report_locator" parent="stock.menu_warehouse_report" sequence="206"/>
+    <menuitem id="isl_menu_stock_report_register" name="Product Register"
+              action="isl_action_stock_report_register" parent="stock.menu_warehouse_report" sequence="207"/>
+    <menuitem id="isl_menu_stock_report_product_aging" name="Products Aging Summary"
+              action="isl_action_stock_report_product_aging" parent="stock.menu_warehouse_report" sequence="208"/>
+    <menuitem id="isl_menu_product_list_by_category" name="Products List by Category / Group"
+              action="isl_action_stock_report_product_list" parent="stock.menu_warehouse_report" sequence="209"/>
+    <menuitem id="isl_menu_stock_report_warehouse_register" name="Warehouse Register"
+              action="isl_action_stock_report_warehouse_register" parent="stock.menu_warehouse_report" sequence="210"/>
+    <menuitem id="isl_menu_stock_report_lot" name="Lots / Serial Numbers"
+              action="isl_action_stock_report_lot" parent="stock.menu_warehouse_report" sequence="212"/>
+    <menuitem id="isl_menu_inventory_adjustment_history" name="Inventory Adjustment History"
+              action="isl_action_adjustment" parent="stock.menu_warehouse_report" sequence="211"/>
+    <menuitem id="isl_menu_stock_on_hand" name="Stock on Hand"
+              action="isl_action_stock_on_hand" parent="stock.menu_warehouse_report" sequence="213"/>
+    <menuitem id="isl_menu_location_stock" name="Location-wise Stock"
+              action="isl_action_location_stock" parent="stock.menu_warehouse_report" sequence="214"/>
+    <menuitem id="isl_menu_stock_movement" name="Stock Movement"
+              action="isl_action_stock_movement" parent="stock.menu_warehouse_report" sequence="215"/>
+    <menuitem id="isl_menu_inventory_valuation" name="Inventory Valuation"
+              action="isl_action_valuation" parent="stock.menu_warehouse_report" sequence="216"/>
+</odoo>

@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_dynamic_approval_request_list" model="ir.ui.view">
+        <field name="name">dynamic.approval.request.list</field>
+        <field name="model">dynamic.approval.request</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0">
+                <field name="request_date"/>
+                <field name="res_name"/>
+                <field name="model_id" optional="show"/>
+                <field name="button_label"/>
+                <field name="requested_by" widget="many2one_avatar_user"/>
+                <field name="current_approver_ids" widget="many2many_avatar_user"
+                       optional="show"/>
+                <field name="rule_id" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="state" widget="badge"
+                       decoration-warning="state == 'pending'"
+                       decoration-info="state == 'approved'"
+                       decoration-success="state == 'done'"
+                       decoration-danger="state == 'rejected'"/>
+                <field name="can_approve" column_invisible="1"/>
+                <button name="action_approve" type="object" icon="fa-check" title="Approve"
+                        class="text-success" invisible="not can_approve"/>
+                <button name="action_open_reject_wizard" type="object" icon="fa-times"
+                        title="Reject" class="text-danger" invisible="not can_approve"/>
+                <button name="action_open_document" type="object" icon="fa-external-link"
+                        title="Open Document"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_dynamic_approval_request_form" model="ir.ui.view">
+        <field name="name">dynamic.approval.request.form</field>
+        <field name="model">dynamic.approval.request</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <header>
+                    <field name="can_approve" invisible="1"/>
+                    <button name="action_approve" type="object" string="Approve"
+                            class="btn-success" invisible="not can_approve"/>
+                    <button name="action_open_reject_wizard" type="object" string="Reject"
+                            class="btn-danger" invisible="not can_approve"/>
+                    <button name="action_cancel" type="object" string="Cancel Request"
+                            invisible="state not in ('pending', 'approved')"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="pending,approved,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_document" type="object"
+                                class="oe_stat_button" icon="fa-file-text-o"
+                                string="Document"/>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="res_name"/>
+                            <field name="model_id"/>
+                            <field name="button_label"/>
+                            <field name="rule_id"/>
+                        </group>
+                        <group>
+                            <field name="requested_by" widget="many2one_avatar_user"/>
+                            <field name="request_date"/>
+                            <field name="current_approver_ids" widget="many2many_avatar_user"
+                                   invisible="state != 'pending'"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-danger" role="alert" invisible="not reject_reason">
+                        <field name="reject_reason"/>
+                    </div>
+                    <field name="pending_values" invisible="1"/>
+                    <field name="change_summary" nolabel="1" invisible="not pending_values"/>
+                    <field name="line_ids">
+                        <list decoration-success="state == 'approved'"
+                              decoration-danger="state == 'rejected'"
+                              decoration-warning="state == 'pending'"
+                              decoration-muted="state == 'waiting'">
+                            <field name="name"/>
+                            <field name="approver_ids" widget="many2many_avatar_user"/>
+                            <field name="state" widget="badge"
+                                   decoration-success="state == 'approved'"
+                                   decoration-danger="state == 'rejected'"
+                                   decoration-warning="state == 'pending'"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="date"/>
+                            <field name="note"/>
+                        </list>
+                    </field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_dynamic_approval_request_search" model="ir.ui.view">
+        <field name="name">dynamic.approval.request.search</field>
+        <field name="model">dynamic.approval.request</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="res_name"/>
+                <field name="requested_by"/>
+                <field name="current_approver_ids"/>
+                <field name="model_id"/>
+                <field name="rule_id"/>
+                <filter string="To Approve" name="filter_to_approve"
+                        domain="[('state', '=', 'pending'), ('current_approver_ids', 'in', [uid])]"/>
+                <filter string="My Requests" name="filter_mine"
+                        domain="[('requested_by', '=', uid)]"/>
+                <separator/>
+                <filter string="Waiting" name="filter_pending" domain="[('state', '=', 'pending')]"/>
+                <filter string="Approved" name="filter_approved"
+                        domain="[('state', 'in', ('approved', 'done'))]"/>
+                <filter string="Rejected" name="filter_rejected"
+                        domain="[('state', '=', 'rejected')]"/>
+                <separator/>
+                <filter string="Request Date" name="filter_date" date="request_date"/>
+                <separator/>
+                <filter string="Model" name="group_model" context="{'group_by': 'model_id'}"/>
+                <filter string="Rule" name="group_rule" context="{'group_by': 'rule_id'}"/>
+                <filter string="Requested By" name="group_requester"
+                        context="{'group_by': 'requested_by'}"/>
+                <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_dynamic_approval_request" model="ir.actions.act_window">
+        <field name="name">Requests</field>
+        <field name="res_model">dynamic.approval.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_dynamic_approval_request_search"/>
+        <field name="context">{'search_default_filter_to_approve': 1, 'search_default_filter_mine': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No approval request yet</p>
+            <p>A request is created when you click a button that needs approval.</p>
+        </field>
+    </record>
+</odoo>

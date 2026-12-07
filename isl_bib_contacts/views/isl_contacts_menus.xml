@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="isl_department_action" model="ir.actions.act_window">
+        <field name="name">Departments</field>
+        <field name="res_model">hr.department</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'isl_sales_flow': True}</field>
+    </record>
+
+    <menuitem id="isl_menu_contacts_classification" name="BIB Classification" parent="contacts.res_partner_menu_config" sequence="30"/>
+    <menuitem id="isl_customer_department_menu" name="Departments" action="isl_department_action"
+              parent="isl_menu_contacts_classification" sequence="10"/>
+    <menuitem id="isl_customer_group_menu" name="Customer Groups" action="isl_customer_group_action"
+              parent="isl_menu_contacts_classification" sequence="20"/>
+    <menuitem id="isl_partner_group_menu" name="Partner Groups" action="isl_partner_group_action"
+              parent="isl_menu_contacts_classification" sequence="30"/>
+    <menuitem id="isl_company_type_menu" name="Types of Company" action="isl_company_type_action"
+              parent="isl_menu_contacts_classification" sequence="40"/>
+    <menuitem id="isl_vendor_type_menu" name="Types of Vendor" action="isl_vendor_type_action"
+              parent="isl_menu_contacts_classification" sequence="50"/>
+</odoo>

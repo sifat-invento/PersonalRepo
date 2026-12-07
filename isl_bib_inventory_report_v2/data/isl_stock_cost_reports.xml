@@ -1,0 +1,432 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- BRD #11 Inventory Cost Summary -->
+    <record id="isl_stock_report_cost_summary" model="account.report">
+        <field name="name">Inventory Cost Summary</field>
+        <field name="filter_date_range" eval="False"/>
+        <field name="default_opening_date_filter">today</field>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_period_comparison" eval="False"/>
+        <field name="filter_show_draft" eval="False"/>
+        <field name="search_bar" eval="True"/>
+        <field name="load_more_limit" eval="0"/>
+        <field name="custom_handler_model_id" ref="model_isl_inv2_cost_summary_handler"/>
+        <field name="column_ids">
+            <record id="isl_stock_report_cost_summary_uom" model="account.report.column">
+                <field name="name">UoM</field>
+                <field name="expression_label">uom</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="isl_stock_report_cost_summary_qty" model="account.report.column">
+                <field name="name">Quantity</field>
+                <field name="expression_label">qty</field>
+                <field name="figure_type">float</field>
+            </record>
+            <record id="isl_stock_report_cost_summary_unit_cost" model="account.report.column">
+                <field name="name">Cost</field>
+                <field name="expression_label">unit_cost</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="isl_stock_report_cost_summary_value" model="account.report.column">
+                <field name="name">Total</field>
+                <field name="expression_label">value</field>
+                <field name="figure_type">monetary</field>
+            </record>
+        </field>
+    </record>
+
+    <record id="isl_action_stock_report_cost_summary" model="ir.actions.client">
+        <field name="name">Inventory Cost Summary</field>
+        <field name="path">bib-inventory-cost-summary</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('isl_stock_report_cost_summary')}"/>
+    </record>
+
+    <!-- BRD #12 Item Costing -->
+    <record id="isl_stock_report_item_costing" model="account.report">
+        <field name="name">Item Costing</field>
+        <field name="filter_date_range" eval="False"/>
+        <field name="default_opening_date_filter">today</field>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_period_comparison" eval="False"/>
+        <field name="filter_show_draft" eval="False"/>
+        <field name="search_bar" eval="True"/>
+        <field name="load_more_limit" eval="0"/>
+        <field name="custom_handler_model_id" ref="model_isl_inv2_item_costing_handler"/>
+        <field name="column_ids">
+            <record id="isl_stock_report_item_costing_barcode" model="account.report.column">
+                <field name="name">Barcode</field>
+                <field name="expression_label">barcode</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="isl_stock_report_item_costing_uom" model="account.report.column">
+                <field name="name">UoM</field>
+                <field name="expression_label">uom</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="isl_stock_report_item_costing_qty" model="account.report.column">
+                <field name="name">Qty</field>
+                <field name="expression_label">qty</field>
+                <field name="figure_type">float</field>
+            </record>
+            <record id="isl_stock_report_item_costing_unit_cost" model="account.report.column">
+                <field name="name">Unit Cost</field>
+                <field name="expression_label">unit_cost</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="isl_stock_report_item_costing_value" model="account.report.column">
+                <field name="name">Total Cost</field>
+                <field name="expression_label">value</field>
+                <field name="figure_type">monetary</field>
+            </record>
+        </field>
+    </record>
+
+    <record id="isl_action_stock_report_item_costing" model="ir.actions.client">
+        <field name="name">Item Costing</field>
+        <field name="path">bib-item-costing</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('isl_stock_report_item_costing')}"/>
+    </record>
+
+    <!-- BRD #13 Locator Stock List -->
+    <record id="isl_stock_report_locator" model="account.report">
+        <field name="name">Locator Stock List</field>
+        <field name="filter_date_range" eval="False"/>
+        <field name="default_opening_date_filter">today</field>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_period_comparison" eval="False"/>
+        <field name="filter_show_draft" eval="False"/>
+        <field name="search_bar" eval="True"/>
+        <field name="load_more_limit" eval="0"/>
+        <field name="custom_handler_model_id" ref="model_isl_inv2_locator_handler"/>
+        <field name="column_ids">
+            <record id="isl_stock_report_locator_mfg_date" model="account.report.column">
+                <field name="name">Mfg. Date</field>
+                <field name="expression_label">mfg_date</field>
+                <field name="figure_type">date</field>
+            </record>
+            <record id="isl_stock_report_locator_expiry" model="account.report.column">
+                <field name="name">Expiry Date</field>
+                <field name="expression_label">expiry</field>
+                <field name="figure_type">date</field>
+            </record>
+            <record id="isl_stock_report_locator_uom" model="account.report.column">
+                <field name="name">UoM</field>
+                <field name="expression_label">uom</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="isl_stock_report_locator_qty" model="account.report.column">
+                <field name="name">Qty</field>
+                <field name="expression_label">qty</field>
+                <field name="figure_type">float</field>
+            </record>
+        </field>
+    </record>
+
+    <record id="isl_action_stock_report_locator" model="ir.actions.client">
+        <field name="name">Locator Stock List</field>
+        <field name="path">bib-locator-stock-list</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('isl_stock_report_locator')}"/>
+    </record>
+
+    <!-- BRD #16 Products List by Category / Group: same layout as Inventory Aging Summary -->
+    <record id="isl_stock_report_product_list" model="account.report">
+        <field name="name">Products List by Category / Group</field>
+        <field name="filter_date_range" eval="False"/>
+        <field name="default_opening_date_filter">today</field>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_period_comparison" eval="False"/>
+        <field name="filter_show_draft" eval="False"/>
+        <field name="search_bar" eval="True"/>
+        <field name="load_more_limit" eval="0"/>
+        <field name="custom_handler_model_id" ref="model_isl_inv2_product_list_handler"/>
+        <field name="column_ids">
+            <record id="isl_stock_report_product_list_barcode" model="account.report.column">
+                <field name="name">Barcode</field>
+                <field name="expression_label">barcode</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="isl_stock_report_product_list_type" model="account.report.column">
+                <field name="name">Type</field>
+                <field name="expression_label">type</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="isl_stock_report_product_list_uom" model="account.report.column">
+                <field name="name">UoM</field>
+                <field name="expression_label">uom</field>
+                <field name="figure_type">string</field>
+            </record>
+        </field>
+    </record>
+
+    <record id="isl_action_stock_report_product_list" model="ir.actions.client">
+        <field name="name">Products List by Category / Group</field>
+        <field name="path">bib-products-list-by-category</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('isl_stock_report_product_list')}"/>
+    </record>
+
+    <!-- BRD #26 Lot / Batch Stock (Lots / Serial Numbers): same layout as Inventory Aging Summary -->
+    <record id="isl_stock_report_lot" model="account.report">
+        <field name="name">Lots / Serial Numbers</field>
+        <field name="filter_date_range" eval="False"/>
+        <field name="default_opening_date_filter">today</field>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_period_comparison" eval="False"/>
+        <field name="filter_show_draft" eval="False"/>
+        <field name="search_bar" eval="True"/>
+        <field name="load_more_limit" eval="0"/>
+        <field name="custom_handler_model_id" ref="model_isl_inv2_lot_handler"/>
+        <field name="column_ids">
+            <record id="isl_stock_report_lot_expiry" model="account.report.column">
+                <field name="name">Expiry Date</field>
+                <field name="expression_label">expiry</field>
+                <field name="figure_type">date</field>
+            </record>
+            <record id="isl_stock_report_lot_mfg" model="account.report.column">
+                <field name="name">Mfg. Date</field>
+                <field name="expression_label">mfg_date</field>
+                <field name="figure_type">date</field>
+            </record>
+            <record id="isl_stock_report_lot_uom" model="account.report.column">
+                <field name="name">UoM</field>
+                <field name="expression_label">uom</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="isl_stock_report_lot_qty" model="account.report.column">
+                <field name="name">Qty</field>
+                <field name="expression_label">qty</field>
+                <field name="figure_type">float</field>
+            </record>
+        </field>
+    </record>
+
+    <record id="isl_action_stock_report_lot" model="ir.actions.client">
+        <field name="name">Lots / Serial Numbers</field>
+        <field name="path">bib-lots-serial-numbers</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('isl_stock_report_lot')}"/>
+    </record>
+
+    <!-- BRD #24 Stock on Hand: same layout as Inventory Aging Summary -->
+    <record id="isl_stock_report_stock_on_hand" model="account.report">
+        <field name="name">Stock on Hand</field>
+        <field name="filter_date_range" eval="False"/>
+        <field name="default_opening_date_filter">today</field>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_period_comparison" eval="False"/>
+        <field name="filter_show_draft" eval="False"/>
+        <field name="search_bar" eval="True"/>
+        <field name="load_more_limit" eval="0"/>
+        <field name="custom_handler_model_id" ref="model_isl_inv2_stock_on_hand_handler"/>
+        <field name="column_ids">
+            <record id="isl_stock_report_stock_on_hand_uom" model="account.report.column">
+                <field name="name">UoM</field>
+                <field name="expression_label">uom</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="isl_stock_report_stock_on_hand_qty" model="account.report.column">
+                <field name="name">On Hand Qty</field>
+                <field name="expression_label">qty</field>
+                <field name="figure_type">float</field>
+            </record>
+        </field>
+    </record>
+
+    <record id="isl_action_stock_on_hand" model="ir.actions.client">
+        <field name="name">Stock on Hand</field>
+        <field name="path">bib-stock-on-hand</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('isl_stock_report_stock_on_hand')}"/>
+    </record>
+
+    <!-- BRD #25 Location-wise Stock: batch quantities per warehouse and location -->
+    <record id="isl_stock_report_location_stock" model="account.report">
+        <field name="name">Location-wise Stock</field>
+        <field name="filter_date_range" eval="False"/>
+        <field name="default_opening_date_filter">today</field>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_period_comparison" eval="False"/>
+        <field name="filter_show_draft" eval="False"/>
+        <field name="search_bar" eval="True"/>
+        <field name="load_more_limit" eval="0"/>
+        <field name="custom_handler_model_id" ref="model_isl_inv2_locator_handler"/>
+        <field name="column_ids">
+            <record id="isl_stock_report_location_stock_uom" model="account.report.column">
+                <field name="name">UoM</field>
+                <field name="expression_label">uom</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="isl_stock_report_location_stock_qty" model="account.report.column">
+                <field name="name">Qty</field>
+                <field name="expression_label">qty</field>
+                <field name="figure_type">float</field>
+            </record>
+        </field>
+    </record>
+
+    <record id="isl_action_location_stock" model="ir.actions.client">
+        <field name="name">Location-wise Stock</field>
+        <field name="path">bib-location-wise-stock</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('isl_stock_report_location_stock')}"/>
+    </record>
+
+    <!-- BRD #27 Stock Movement: receipts, deliveries, internal transfers and other movements -->
+    <record id="isl_stock_report_stock_movement" model="account.report">
+        <field name="name">Stock Movement</field>
+        <field name="filter_date_range" eval="True"/>
+        <field name="default_opening_date_filter">this_month</field>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_period_comparison" eval="False"/>
+        <field name="filter_show_draft" eval="False"/>
+        <field name="search_bar" eval="True"/>
+        <field name="load_more_limit" eval="0"/>
+        <field name="custom_handler_model_id" ref="model_isl_inv2_stock_movement_list_handler"/>
+        <field name="column_ids">
+            <record id="isl_stock_report_stock_movement_uom" model="account.report.column">
+                <field name="name">UoM</field>
+                <field name="expression_label">uom</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="isl_stock_report_stock_movement_date" model="account.report.column">
+                <field name="name">Date</field>
+                <field name="expression_label">date</field>
+                <field name="figure_type">date</field>
+            </record>
+            <record id="isl_stock_report_stock_movement_doc_type" model="account.report.column">
+                <field name="name">Doc Type</field>
+                <field name="expression_label">doc_type</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="isl_stock_report_stock_movement_reference" model="account.report.column">
+                <field name="name">Reference</field>
+                <field name="expression_label">reference</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="isl_stock_report_stock_movement_location" model="account.report.column">
+                <field name="name">Location</field>
+                <field name="expression_label">location</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="isl_stock_report_stock_movement_qty_in" model="account.report.column">
+                <field name="name">Qty In</field>
+                <field name="expression_label">qty_in</field>
+                <field name="figure_type">float</field>
+            </record>
+            <record id="isl_stock_report_stock_movement_qty_out" model="account.report.column">
+                <field name="name">Qty Out</field>
+                <field name="expression_label">qty_out</field>
+                <field name="figure_type">float</field>
+            </record>
+        </field>
+    </record>
+
+    <record id="isl_action_stock_movement" model="ir.actions.client">
+        <field name="name">Stock Movement</field>
+        <field name="path">bib-stock-movement</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('isl_stock_report_stock_movement')}"/>
+    </record>
+
+    <!-- BRD #28 Inventory Valuation: quantity, cost and value per warehouse and product -->
+    <record id="isl_stock_report_valuation" model="account.report">
+        <field name="name">Inventory Valuation</field>
+        <field name="filter_date_range" eval="False"/>
+        <field name="default_opening_date_filter">today</field>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_period_comparison" eval="False"/>
+        <field name="filter_show_draft" eval="False"/>
+        <field name="search_bar" eval="True"/>
+        <field name="load_more_limit" eval="0"/>
+        <field name="custom_handler_model_id" ref="model_isl_inv2_valuation_handler"/>
+        <field name="column_ids">
+            <record id="isl_stock_report_valuation_uom" model="account.report.column">
+                <field name="name">UoM</field>
+                <field name="expression_label">uom</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="isl_stock_report_valuation_qty" model="account.report.column">
+                <field name="name">Quantity</field>
+                <field name="expression_label">qty</field>
+                <field name="figure_type">float</field>
+            </record>
+            <record id="isl_stock_report_valuation_unit_cost" model="account.report.column">
+                <field name="name">Cost</field>
+                <field name="expression_label">unit_cost</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="isl_stock_report_valuation_value" model="account.report.column">
+                <field name="name">Total</field>
+                <field name="expression_label">value</field>
+                <field name="figure_type">monetary</field>
+            </record>
+        </field>
+    </record>
+
+    <record id="isl_action_valuation" model="ir.actions.client">
+        <field name="name">Inventory Valuation</field>
+        <field name="path">bib-inventory-valuation</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('isl_stock_report_valuation')}"/>
+    </record>
+
+    <!-- BRD #29 Inventory Adjustment History: adjustments of the period -->
+    <record id="isl_stock_report_adjustment" model="account.report">
+        <field name="name">Inventory Adjustment History</field>
+        <field name="filter_date_range" eval="True"/>
+        <field name="default_opening_date_filter">this_month</field>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_period_comparison" eval="False"/>
+        <field name="filter_show_draft" eval="False"/>
+        <field name="search_bar" eval="True"/>
+        <field name="load_more_limit" eval="0"/>
+        <field name="custom_handler_model_id" ref="model_isl_inv2_inventory_adjustment_handler"/>
+        <field name="column_ids">
+            <record id="isl_stock_report_adjustment_uom" model="account.report.column">
+                <field name="name">UoM</field>
+                <field name="expression_label">uom</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="isl_stock_report_adjustment_date" model="account.report.column">
+                <field name="name">Date</field>
+                <field name="expression_label">date</field>
+                <field name="figure_type">date</field>
+            </record>
+            <record id="isl_stock_report_adjustment_doc_type" model="account.report.column">
+                <field name="name">Doc Type</field>
+                <field name="expression_label">doc_type</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="isl_stock_report_adjustment_reference" model="account.report.column">
+                <field name="name">Reference</field>
+                <field name="expression_label">reference</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="isl_stock_report_adjustment_lot" model="account.report.column">
+                <field name="name">Batch / Lot</field>
+                <field name="expression_label">lot</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="isl_stock_report_adjustment_location" model="account.report.column">
+                <field name="name">Location</field>
+                <field name="expression_label">location</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="isl_stock_report_adjustment_qty" model="account.report.column">
+                <field name="name">Qty</field>
+                <field name="expression_label">qty</field>
+                <field name="figure_type">float</field>
+            </record>
+        </field>
+    </record>
+
+    <record id="isl_action_adjustment" model="ir.actions.client">
+        <field name="name">Inventory Adjustment History</field>
+        <field name="path">bib-inventory-adjustment-history</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('isl_stock_report_adjustment')}"/>
+    </record>
+</odoo>

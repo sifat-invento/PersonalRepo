@@ -1,0 +1,125 @@
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan" style="color: #714B67;">ISL BIB Sales</h2>
+        <h3 class="oe_slogan">Requisition, consignment, Mushok and delivery trips</h3>
+        <p class="oe_mt32" style="font-size: 15px; text-align: center; max-width: 820px; margin: 0 auto;">Adds the BestinBrands sales process from the Sales BRD: margin review and stock requisition, consignment sales, Mushok 6.3, delivery trips on batch transfers and the BRD sales reports.</p>
+        <p style="text-align: center; color: #6c757d; font-size: 13px;">BestinBrands Private Ltd. &middot; Odoo 19 &middot; Invento Software Limited</p>
+    </div>
+</section>
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan" style="color: #714B67;">What this module adds</h2>
+        <div class="row">
+            <div class="col-md-6" style="margin-bottom: 18px;">
+                <div style="background: #fff; border: 1px solid #e3e3e3; border-left: 4px solid #714B67; border-radius: 6px; padding: 14px 18px; height: 100%;">
+                    <h4 style="margin-top: 0; color: #714B67;">Requisition flow</h4>
+                    <p style="color: #6c757d; font-size: 13px; margin-bottom: 6px;"><b>Where:</b> Sales order header</p>
+                    <ul style="padding-left: 18px; margin-bottom: 0;"><li>Status bar: Draft &gt; In Review (NS only) &gt; In Requisition &gt; Sales Order.</li><li>Submit: NS orders go to margin review, all others to In Requisition.</li><li>Approve Margin / Reject (Margin Approver), Confirm / Reject (Sales Operations), Back to Draft (Sales).</li><li>Reject asks for a mandatory Rejection Note, shown on the order with a Rejected ribbon.</li><li>Lines are locked while under review; the approver may change prices, Operations may lower quantities.</li></ul>
+                </div>
+            </div>
+            <div class="col-md-6" style="margin-bottom: 18px;">
+                <div style="background: #fff; border: 1px solid #e3e3e3; border-left: 4px solid #714B67; border-radius: 6px; padding: 14px 18px; height: 100%;">
+                    <h4 style="margin-top: 0; color: #714B67;">Stock availability</h4>
+                    <p style="color: #6c757d; font-size: 13px; margin-bottom: 6px;"><b>Where:</b> Sales order lines; Inventory &gt; Reporting &gt; Stock</p>
+                    <ul style="padding-left: 18px; margin-bottom: 0;"><li>Available Qty = Free to Use minus quantities requisitioned by other orders.</li><li>An order cannot leave Draft (or pass margin review) unless every product is available.</li><li>Confirm requires the full quantity in free stock (no partial delivery).</li><li>Stock report: On Hand, Reserved, Requisitioned and Available per warehouse (Free to Use hidden, can be shown).</li></ul>
+                </div>
+            </div>
+            <div class="col-md-6" style="margin-bottom: 18px;">
+                <div style="background: #fff; border: 1px solid #e3e3e3; border-left: 4px solid #714B67; border-radius: 6px; padding: 14px 18px; height: 100%;">
+                    <h4 style="margin-top: 0; color: #714B67;">Order details</h4>
+                    <p style="color: #6c757d; font-size: 13px; margin-bottom: 6px;"><b>Where:</b> Sales order form</p>
+                    <ul style="padding-left: 18px; margin-bottom: 0;"><li>Order Type: Sales Order or Consignment Order.</li><li>Customer Department, Customer Group, Partner Group under the customer.</li><li>Customer PO Reference (required when the Customer Department has Customer PO Required) and Customer PO Attachment.</li><li>Consignment orders have no Create Invoice button: the partner is invoiced on the sales order made for its reported sales.</li><li>Lines: SKU, Available Qty, Requested Qty, Cost and Margin %; customer VAT % applied automatically.</li></ul>
+                </div>
+            </div>
+            <div class="col-md-6" style="margin-bottom: 18px;">
+                <div style="background: #fff; border: 1px solid #e3e3e3; border-left: 4px solid #714B67; border-radius: 6px; padding: 14px 18px; height: 100%;">
+                    <h4 style="margin-top: 0; color: #714B67;">Consignment</h4>
+                    <p style="color: #6c757d; font-size: 13px; margin-bottom: 6px;"><b>Where:</b> Sales &gt; Orders &gt; Consignment Orders / Quotations</p>
+                    <ul style="padding-left: 18px; margin-bottom: 0;"><li>Consignment orders (CO/...) deliver into the partner's Consignment Location: stock stays BIB's, nothing to invoice.</li><li>Consignment Invoice print (no accounting impact) with Partner SKU, MRP, TP, dispatched and accepted quantities.</li><li>Accepted Qty on the line amends the consignment invoice.</li><li>Sales after consignment: a normal Sales Order for the consignment customer is delivered from the customer's Consignment Location (not the warehouse) and invoiced as usual.</li><li>Available Qty and the stock checks of those orders use the stock at the consignment location.</li></ul>
+                </div>
+            </div>
+            <div class="col-md-6" style="margin-bottom: 18px;">
+                <div style="background: #fff; border: 1px solid #e3e3e3; border-left: 4px solid #714B67; border-radius: 6px; padding: 14px 18px; height: 100%;">
+                    <h4 style="margin-top: 0; color: #714B67;">Mushok 6.3</h4>
+                    <p style="color: #6c757d; font-size: 13px; margin-bottom: 6px;"><b>Where:</b> Customer invoice header</p>
+                    <ul style="padding-left: 18px; margin-bottom: 0;"><li>Generate / Regenerate Mushok 6.3 on posted invoices (all customers).</li><li>Mushok Status (Not Generated / Generated / Regenerated) and Issue Date &amp; Time, history in the chatter.</li><li>Printed in Bangla (NBR Mushak-6.3 layout) with vehicle details from the delivery trip.</li></ul>
+                </div>
+            </div>
+            <div class="col-md-6" style="margin-bottom: 18px;">
+                <div style="background: #fff; border: 1px solid #e3e3e3; border-left: 4px solid #714B67; border-radius: 6px; padding: 14px 18px; height: 100%;">
+                    <h4 style="margin-top: 0; color: #714B67;">Delivery trips</h4>
+                    <p style="color: #6c757d; font-size: 13px; margin-bottom: 6px;"><b>Where:</b> Inventory &gt; Operations &gt; Batch Transfers</p>
+                    <ul style="padding-left: 18px; margin-bottom: 0;"><li>A trip is a standard batch transfer with Vehicle, Vehicle Category and Driver (Fleet).</li><li>Trip Status: Draft &gt; Scheduled &gt; In Transit &gt; Completed; Start Trip records the Departure Time.</li><li>Per delivery: contact number, customer department, invoice, grand total, Mushok status, delivery status.</li><li>Not Delivered keeps the stop in the trip's Transfers list (orange status); it can be added to the next trip and stays listed on the old trip as history. Validating the trip validates only the delivered stops.</li></ul>
+                </div>
+            </div>
+            <div class="col-md-6" style="margin-bottom: 18px;">
+                <div style="background: #fff; border: 1px solid #e3e3e3; border-left: 4px solid #714B67; border-radius: 6px; padding: 14px 18px; height: 100%;">
+                    <h4 style="margin-top: 0; color: #714B67;">Sales reports</h4>
+                    <p style="color: #6c757d; font-size: 13px; margin-bottom: 6px;"><b>Where:</b> Sales &gt; Reporting</p>
+                    <ul style="padding-left: 18px; margin-bottom: 0;"><li>Sales: standard analysis with Customer Department, Customer Group, Partner Group, Brand, Order Type.</li><li>Customer - Gross to Net Sales (NS %), Customer - Net Sales Margin (by Partner Group), Product - Net Sales Margin, Product Sales Details.</li></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan" style="color: #714B67;">How to use</h2>
+        <h4 style="color: #714B67; margin-top: 22px;">NS sales order</h4>
+        <ol style="font-size: 14px;"><li style="margin-bottom: 4px;">Create the quotation, check Available Qty, click Submit (status In Review).</li><li style="margin-bottom: 4px;">Margin Approver reviews Cost / Margin %, adjusts prices and clicks Approve Margin (status In Requisition) or Reject with a note.</li><li style="margin-bottom: 4px;">Sales Operations reviews quantities (may lower them) and clicks Confirm: stock is reserved and the delivery is created.</li><li style="margin-bottom: 4px;">Warehouse picks (goods to Dispatch); the delivery is added to a trip.</li></ol>
+        <h4 style="color: #714B67; margin-top: 22px;">FMCG / FCBT sales order</h4>
+        <ol style="font-size: 14px;"><li style="margin-bottom: 4px;">Enter the Customer PO Reference (required for departments with Customer PO Required) and attach the PO.</li><li style="margin-bottom: 4px;">Submit (status In Requisition); Sales Operations confirms or rejects.</li></ol>
+        <h4 style="color: #714B67; margin-top: 22px;">Consignment</h4>
+        <ol style="font-size: 14px;"><li style="margin-bottom: 4px;">Sales &gt; Orders &gt; Consignment Orders &gt; New; Submit and Confirm as above.</li><li style="margin-bottom: 4px;">Print the Consignment Invoice; pick and ship: goods go to the partner's consignment location.</li><li style="margin-bottom: 4px;">If the partner accepts less, set Accepted Qty and return the rest from the delivery.</li><li style="margin-bottom: 4px;">When the partner reports sales: create a normal quotation for the consignment customer with the sold quantities, Submit and Confirm; the delivery ships from the consignment location; validate it and create the invoice.</li></ol>
+        <h4 style="color: #714B67; margin-top: 22px;">Delivery trip</h4>
+        <ol style="font-size: 14px;"><li style="margin-bottom: 4px;">Inventory &gt; Operations &gt; Batch Transfers &gt; New: delivery operation type, Vehicle, Driver, add the ready deliveries.</li><li style="margin-bottom: 4px;">Confirm (Scheduled); print invoices and Mushok 6.3; Start Trip (In Transit).</li><li style="margin-bottom: 4px;">Mark undelivered stops Not Delivered; Validate the batch when back (Completed); add the undelivered stops to the next trip.</li></ol>
+        <h4 style="color: #714B67; margin-top: 22px;">Mushok 6.3</h4>
+        <ol style="font-size: 14px;"><li style="margin-bottom: 4px;">Post the customer invoice, click Generate Mushok 6.3 and print.</li><li style="margin-bottom: 4px;">If the invoice changes after delivery: reset, correct, post again and Regenerate.</li></ol>
+    </div>
+</section>
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan" style="color: #714B67;">Configuration (BA team)</h2>
+        <table class="table table-bordered" style="background: #fff; font-size: 14px;">
+            <thead style="background: #714B67; color: #fff;"><tr><th style="width: 34%;">Where</th><th>What to set</th></tr></thead>
+            <tbody>
+                <tr><td>Sales &gt; Products &gt; Customer Product Codes</td><td>Load each customer's own product codes (import from Excel is supported).</td></tr>
+                <tr><td>Settings &gt; Users</td><td>Give Margin Approver (Sales Margin Approval) and Sales Operations (Sales Requisition Approval) rights.</td></tr>
+                <tr><td>Sales &gt; Settings</td><td>Pricelists, Discounts; Shipping Policy: when all products are ready.</td></tr>
+                <tr><td>Sales &gt; Products &gt; Pricelists</td><td>Customer price lists (NS, FMCG, Consignment fixed price; FCBT / Sundora margin-based) and assign them on customers.</td></tr>
+                <tr><td>Sales &gt; Products &gt; Promotions</td><td>Buy X Get Y and other promotions (Promotions &amp; Loyalty app), limited by price list per customer segment.</td></tr>
+                <tr><td>Accounting &gt; Settings</td><td>Sales credit limit; customer credit limits on contacts; product invoicing policy: Delivered quantities.</td></tr>
+                <tr><td>Inventory &gt; Operation Types &gt; Delivery Orders</td><td>Create Backorder = Never; Dispatch Management on; delivery Signature setting for proof of delivery.</td></tr>
+                <tr><td>Fleet</td><td>Vehicles, vehicle categories and drivers.</td></tr>
+                <tr><td>Settings &gt; Companies</td><td>Company Tax ID (BIN) printed on Mushok 6.3.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan" style="color: #714B67;">User rights</h2>
+        <ul style="font-size: 14px;"><li>Margin Approver: approves / rejects NS margin review, may change prices under review.</li><li>Sales Operations: confirms / rejects requisitions, may lower accepted quantities.</li><li>Salespeople: create, submit and pull back their quotations; enter Partner Reported Sales.</li><li>Sales reports: all-documents salespeople and above.</li></ul>
+        <h4 style="color: #714B67; margin-top: 22px;">Good to know</h4>
+        <ul style="font-size: 14px;"><li>Customer VAT % replaces the product tax on order and invoice lines automatically.</li><li>Promotion free units are delivered and invoiced at zero; their cost stays in cost of goods sold unless Finance reclassifies it.</li></ul>
+    </div>
+</section>
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan" style="color: #714B67;">BRD coverage</h2>
+        <table class="table table-bordered" style="background: #fff; font-size: 14px;">
+            <thead style="background: #714B67; color: #fff;"><tr><th style="width: 22%;">BRD reference</th><th>Requirement</th><th style="width: 30%;">Delivered by</th></tr></thead>
+            <tbody>
+                <tr><td>SAL-FR-009 to 012, SAL-BR-019</td><td>Requisition / reservation flow, NS margin review, rejection note</td><td>Requisition flow</td></tr>
+                <tr><td>INV-FR-017</td><td>Free-to-use, requisitioned and reserved visibility</td><td>Available Qty, Stock report columns</td></tr>
+                <tr><td>SAL-BR-021</td><td>FMCG Customer PO mandatory, attachment</td><td>Customer PO Required on Customer Department, PO Reference and Attachment</td></tr>
+                <tr><td>SAL-FR-005</td><td>Customer product reference usable in sales</td><td>Customer Product Codes search</td></tr>
+                <tr><td>SAL-FR-013 to 015, 021</td><td>Consignment order, consignment invoice, accepted quantity, invoicing partner-reported sales</td><td>Consignment orders + standard sales orders from the consignment location</td></tr>
+                <tr><td>SAL-FR-017 to 019, 5.8.2</td><td>Dispatch, trips, vehicle / driver, statuses, failed delivery</td><td>Delivery trips (batch transfers)</td></tr>
+                <tr><td>SAL-FR-025, SAL-BR-051/053</td><td>Mushok 6.3 with status and history</td><td>Mushok 6.3</td></tr>
+                <tr><td>Sales BRD 5.13</td><td>Sales analysis and custom sales reports</td><td>Sales reports</td></tr>
+                <tr><td>SAL-OP-001 / 002</td><td>Mushok 6.5 for consignment, 6.7 for credit notes</td><td>Open: waiting for BIB Finance</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>

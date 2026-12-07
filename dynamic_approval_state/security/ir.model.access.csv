@@ -1,0 +1,15 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_dynamic_approval_rule_user,dynamic.approval.rule.user,model_dynamic_approval_rule,base.group_user,1,0,0,0
+access_dynamic_approval_rule_manager,dynamic.approval.rule.manager,model_dynamic_approval_rule,group_dynamic_approval_manager,1,1,1,1
+access_dynamic_approval_level_user,dynamic.approval.level.user,model_dynamic_approval_level,base.group_user,1,0,0,0
+access_dynamic_approval_level_manager,dynamic.approval.level.manager,model_dynamic_approval_level,group_dynamic_approval_manager,1,1,1,1
+access_dynamic_approval_request_user,dynamic.approval.request.user,model_dynamic_approval_request,base.group_user,1,0,0,0
+access_dynamic_approval_request_manager,dynamic.approval.request.manager,model_dynamic_approval_request,group_dynamic_approval_manager,1,1,0,0
+access_dynamic_approval_request_line_user,dynamic.approval.request.line.user,model_dynamic_approval_request_line,base.group_user,1,0,0,0
+access_dynamic_approval_reject_wizard_user,dynamic.approval.reject.wizard.user,model_dynamic_approval_reject_wizard,base.group_user,1,1,1,0
+access_dynamic_approval_delegation_user,dynamic.approval.delegation.user,model_dynamic_approval_delegation,base.group_user,1,0,0,0
+access_dynamic_approval_delegation_manager,dynamic.approval.delegation.manager,model_dynamic_approval_delegation,group_dynamic_approval_manager,1,1,1,1
+access_ir_model_dynamic_approval_manager,ir.model.dynamic.approval.manager,base.model_ir_model,group_dynamic_approval_manager,1,0,0,0
+access_ir_model_fields_dynamic_approval_manager,ir.model.fields.dynamic.approval.manager,base.model_ir_model_fields,group_dynamic_approval_manager,1,0,0,0
+access_approval_history_user,approval.history.user,model_approval_history,base.group_user,1,0,0,0
+access_approval_history_system,approval.history.system,model_approval_history,base.group_system,1,0,0,1

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_dynamic_approval_root" name="Dynamic Approvals" sequence="85"
+              groups="-base.group_user,base.group_system"
+              web_icon="dynamic_approval_state,static/description/icon.png"/>
+
+    <menuitem id="menu_dynamic_approval_request" name="Requests" sequence="10"
+              parent="menu_dynamic_approval_root" action="action_dynamic_approval_request"/>
+
+    <menuitem id="menu_dynamic_approval_rule" name="Approval Rules" sequence="20"
+              parent="menu_dynamic_approval_root" action="action_dynamic_approval_rule"
+              groups="group_dynamic_approval_manager"/>
+
+    <menuitem id="menu_dynamic_approval_delegation" name="Delegations" sequence="30"
+              parent="menu_dynamic_approval_root" action="action_dynamic_approval_delegation"
+              groups="group_dynamic_approval_manager"/>
+
+    <menuitem id="menu_approval_history" name="History" sequence="40"
+              parent="menu_dynamic_approval_root" action="action_approval_history"
+              groups="group_approval_history_auditor"/>
+</odoo>

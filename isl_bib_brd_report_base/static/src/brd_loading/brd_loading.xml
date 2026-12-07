@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="isl_bib_brd_report_base.BrdLoadingIndicator">
+        <t t-if="state.active">
+            <div class="o_isl_brd_loading_bar" role="progressbar" aria-label="Loading report"/>
+            <div t-if="state.overlay" class="o_isl_brd_loading_overlay">
+                <div class="o_isl_brd_loading_box">
+                    <i class="fa fa-circle-o-notch fa-spin fa-2x text-primary" aria-hidden="true"/>
+                    <div class="mt-2 fw-bold">Loading report…</div>
+                    <div class="text-muted small" t-esc="state.label"/>
+                </div>
+            </div>
+        </t>
+    </t>
+
+</templates>

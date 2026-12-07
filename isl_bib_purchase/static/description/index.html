@@ -1,0 +1,90 @@
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan" style="color: #714B67;">ISL BIB Purchase</h2>
+        <h3 class="oe_slogan">Controlled purchasing for BestinBrands</h3>
+        <p class="oe_mt32" style="font-size: 15px; text-align: center; max-width: 820px; margin: 0 auto;">Adds the Purchase BRD controls and reports on top of standard Odoo Purchase: vendor master check, unit price check, no cancellation after receipt, SKU columns and purchase reports.</p>
+        <p style="text-align: center; color: #6c757d; font-size: 13px;">BestinBrands Private Ltd. &middot; Odoo 19 &middot; Invento Software Limited</p>
+    </div>
+</section>
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan" style="color: #714B67;">What this module adds</h2>
+        <div class="row">
+            <div class="col-md-6" style="margin-bottom: 18px;">
+                <div style="background: #fff; border: 1px solid #e3e3e3; border-left: 4px solid #714B67; border-radius: 6px; padding: 14px 18px; height: 100%;">
+                    <h4 style="margin-top: 0; color: #714B67;">Purchase order lines</h4>
+                    <p style="color: #6c757d; font-size: 13px; margin-bottom: 6px;"><b>Where:</b> Purchase order &gt; Products</p>
+                    <ul style="padding-left: 18px; margin-bottom: 0;"><li>SKU and Barcode columns.</li></ul>
+                </div>
+            </div>
+            <div class="col-md-6" style="margin-bottom: 18px;">
+                <div style="background: #fff; border: 1px solid #e3e3e3; border-left: 4px solid #714B67; border-radius: 6px; padding: 14px 18px; height: 100%;">
+                    <h4 style="margin-top: 0; color: #714B67;">Confirmation checks</h4>
+                    <p style="color: #6c757d; font-size: 13px; margin-bottom: 6px;"><b>Where:</b> Purchase order &gt; Confirm</p>
+                    <ul style="padding-left: 18px; margin-bottom: 0;"><li>Blocked if the vendor has no Address, Phone, Email or Contact Person.</li><li>Blocked if a product line has a zero or negative Unit Price.</li><li>Zero price is accepted only for zero-cost products (tester / sample SKUs).</li></ul>
+                </div>
+            </div>
+            <div class="col-md-6" style="margin-bottom: 18px;">
+                <div style="background: #fff; border: 1px solid #e3e3e3; border-left: 4px solid #714B67; border-radius: 6px; padding: 14px 18px; height: 100%;">
+                    <h4 style="margin-top: 0; color: #714B67;">Cancellation control</h4>
+                    <p style="color: #6c757d; font-size: 13px; margin-bottom: 6px;"><b>Where:</b> Purchase order &gt; Cancel</p>
+                    <ul style="padding-left: 18px; margin-bottom: 0;"><li>Blocked once goods are received: return the goods from the receipt instead.</li></ul>
+                </div>
+            </div>
+            <div class="col-md-6" style="margin-bottom: 18px;">
+                <div style="background: #fff; border: 1px solid #e3e3e3; border-left: 4px solid #714B67; border-radius: 6px; padding: 14px 18px; height: 100%;">
+                    <h4 style="margin-top: 0; color: #714B67;">Purchase reports</h4>
+                    <p style="color: #6c757d; font-size: 13px; margin-bottom: 6px;"><b>Where:</b> Purchase &gt; Reporting</p>
+                    <ul style="padding-left: 18px; margin-bottom: 0;"><li>Purchase: standard analysis with Brand Group and Brand filters / group-by.</li><li>Product Purchase Details: posted bill lines with invoice date, invoice reference, SKU, barcode, unit cost, quantity and value.</li><li>SKU Price History: first, last, average, lowest and highest purchase cost per SKU, last vendor, quantity purchased.</li></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan" style="color: #714B67;">How to use</h2>
+        <h4 style="color: #714B67; margin-top: 22px;">Buy and receive</h4>
+        <ol style="font-size: 14px;"><li style="margin-bottom: 4px;">Create the RFQ (or import it with the PO import template) and Confirm.</li><li style="margin-bottom: 4px;">The PO goes to approval when PO approval is enabled; a Purchase Manager approves.</li><li style="margin-bottom: 4px;">Receive the goods: enter lots / manufacturing / expiry dates, pass the quality check, validate.</li><li style="margin-bottom: 4px;">Create the vendor bill from the PO; bill control is on received quantities.</li></ol>
+        <h4 style="color: #714B67; margin-top: 22px;">Correct a purchase</h4>
+        <ol style="font-size: 14px;"><li style="margin-bottom: 4px;">Before receipt: Cancel the PO.</li><li style="margin-bottom: 4px;">After receipt: Return from the receipt (with Return Reason), then create the vendor credit note from the PO.</li></ol>
+        <h4 style="color: #714B67; margin-top: 22px;">Analyse purchases</h4>
+        <ol style="font-size: 14px;"><li style="margin-bottom: 4px;">Purchase &gt; Reporting &gt; Purchase: compare periods (YoY / MoM) in the pivot, filter by Brand, Category, Vendor.</li><li style="margin-bottom: 4px;">Purchase &gt; Reporting &gt; SKU Price History for price movement per SKU.</li></ol>
+    </div>
+</section>
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan" style="color: #714B67;">Configuration (BA team)</h2>
+        <table class="table table-bordered" style="background: #fff; font-size: 14px;">
+            <thead style="background: #714B67; color: #fff;"><tr><th style="width: 34%;">Where</th><th>What to set</th></tr></thead>
+            <tbody>
+                <tr><td>Purchase &gt; Settings</td><td>Purchase Order Approval (minimum amount 0 = every PO approved); Bill Control: received quantities.</td></tr>
+                <tr><td>Accounting &gt; Settings</td><td>3-way matching (install account_3way_match).</td></tr>
+                <tr><td>Inventory &gt; Operation Types &gt; Receipts</td><td>Create Backorder = Never (no partial receiving).</td></tr>
+                <tr><td>Quality &gt; Control Points</td><td>Pass / Fail check on Receipts with a QC Failed location per warehouse.</td></tr>
+                <tr><td>Templates</td><td>PO import template: BIB/Templates/BIB_Purchase_Order_Import_Template.xlsx (products matched by SKU or barcode).</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan" style="color: #714B67;">User rights</h2>
+        <ul style="font-size: 14px;"><li>Purchase reports: Purchase Manager (standard Reporting menu); SKU Price History: Purchase User.</li></ul>
+    </div>
+</section>
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan" style="color: #714B67;">BRD coverage</h2>
+        <table class="table table-bordered" style="background: #fff; font-size: 14px;">
+            <thead style="background: #714B67; color: #fff;"><tr><th style="width: 22%;">BRD reference</th><th>Requirement</th><th style="width: 30%;">Delivered by</th></tr></thead>
+            <tbody>
+                <tr><td>PUR-FR-008</td><td>Mandatory vendor data and unit price before confirmation</td><td>Confirmation checks</td></tr>
+                <tr><td>PUR-FR-023, PUR-BR-024</td><td>No direct cancellation after receipt</td><td>Cancellation control</td></tr>
+                <tr><td>Purchase BRD 5.3.2</td><td>SKU / Barcode on PO</td><td>PO line columns</td></tr>
+                <tr><td>Purchase BRD 5.9</td><td>Product Purchase Details, periodical comparison by brand, SKU price history</td><td>Purchase reports</td></tr>
+                <tr><td>INV-BR-040</td><td>Tester / sample items at zero value</td><td>Zero price for zero-cost products</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>

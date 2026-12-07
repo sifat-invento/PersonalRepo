@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- BRD #18 Periodical Sales Comparison -->
+    <record id="isl_sales_comparison_pivot" model="ir.ui.view">
+        <field name="name">sale.report.isl.comparison.pivot</field>
+        <field name="model">sale.report</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <pivot string="Periodical Sales Comparison" sample="1">
+                <field name="isl_customer_department_id" type="row"/>
+                <field name="date" interval="year" type="col"/>
+                <field name="product_uom_qty" type="measure"/>
+                <field name="price_subtotal" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="isl_action_sales_comparison" model="ir.actions.act_window">
+        <field name="name">Periodical Sales Comparison</field>
+        <field name="res_model">sale.report</field>
+        <field name="view_mode">pivot,graph</field>
+        <field name="view_id" ref="isl_sales_comparison_pivot"/>
+        <field name="context">{'search_default_Sales': 1}</field>
+        <field name="help" type="html">
+            <p>Year columns compare sales year on year; click a year to unfold it into months.
+               Regroup the rows by Customer Group, Partner Group, Customer, Product Category, Product or Brand.</p>
+        </field>
+    </record>
+
+    <menuitem id="isl_menu_sales_comparison" name="Periodical Sales Comparison"
+              action="isl_action_sales_comparison" parent="sale.menu_sale_report" sequence="54"/>
+</odoo>

@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_isl_mushok_67" model="ir.actions.report">
+        <field name="name">Mushok 6.7</field>
+        <field name="model">account.move</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">isl_bib_sales.report_isl_mushok_67</field>
+        <field name="report_file">isl_bib_sales.report_isl_mushok_67</field>
+        <field name="print_report_name">'Mushok 6.7 - %s' % (object.isl_mushok_number or object.name)</field>
+        <field name="paperformat_id" ref="paperformat_isl_mushok_63"/>
+    </record>
+
+    <!-- NBR Mushok 6.7: credit note, styled with the Mushok 6.3 classes (static/src/scss) -->
+    <template id="report_isl_mushok_67_copy">
+        <div class="isl_m63_head">
+            <div class="isl_m63_top">
+                <img class="isl_m63_logo" src="/isl_bib_sales/static/img/nbr_logo.png"/>
+                <div class="isl_m63_title">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার জাতীয় রাজস্ব বোর্ড</div>
+                <div class="isl_m63_title2">ক্রেডিট নোট</div>
+                <div class="isl_m63_rule">[ বিধি ৪০ এর উপ-বিধি (১) এর দফা (ছ) দ্রষ্টব্য ]</div>
+                <div class="isl_m63_copy"><t t-out="copy_name"/><br/>মূসক-৬.৭</div>
+            </div>
+            <div class="isl_m63_block isl_m63_reg">
+                <div class="isl_m63_row"><div class="isl_m63_l">নিবন্ধিত ব্যক্তির নাম</div><div class="isl_m63_v">: <t t-out="m['company_name']"/></div></div>
+                <div class="isl_m63_row"><div class="isl_m63_l">নিবন্ধিত ব্যক্তির বিআইএন</div><div class="isl_m63_v">: <t t-out="m['company_bin']"/></div></div>
+                <div class="isl_m63_row isl_m63_addr"><div class="isl_m63_l">ক্রেডিট নোট ইস্যুর ঠিকানা</div><div class="isl_m63_v">: <t t-out="m['company_address']"/></div></div>
+            </div>
+            <div class="isl_m63_block isl_m63_buy">
+                <div class="isl_m63_inv">
+                    <div class="isl_m63_row"><div class="isl_m63_l">ক্রেডিট নোট নম্বর</div><div class="isl_m63_v">: <t t-out="m['number']"/></div></div>
+                    <div class="isl_m63_row"><div class="isl_m63_l">ইস্যুর তারিখ</div><div class="isl_m63_v">: <t t-out="m['issue_date']"/></div></div>
+                    <div class="isl_m63_row"><div class="isl_m63_l">ইস্যুর সময়</div><div class="isl_m63_v">: <t t-out="m['issue_time']"/></div></div>
+                </div>
+                <div class="isl_m63_row"><div class="isl_m63_l">ক্রেতার নাম</div><div class="isl_m63_v">: <t t-out="m['buyer_name']"/></div></div>
+                <div class="isl_m63_row"><div class="isl_m63_l">ক্রেতার বিআইএন</div><div class="isl_m63_v">: <t t-out="m['buyer_bin']"/></div></div>
+                <div class="isl_m63_row isl_m63_addr"><div class="isl_m63_l">ক্রেতার ঠিকানা</div><div class="isl_m63_v">: <t t-out="m['buyer_address']"/></div></div>
+            </div>
+            <div class="isl_m63_block isl_m63_dst">
+                <div class="isl_m63_row"><div class="isl_m63_l">যানবাহনের প্রকৃতি ও নম্বর</div><div class="isl_m63_v">: <t t-out="m['vehicle']"/></div></div>
+            </div>
+        </div>
+        <table class="isl_m63_table isl_m67_table">
+            <colgroup>
+                <col style="width: 30px;"/><col style="width: 70px;"/><col style="width: 52px;"/>
+                <col style="width: 94px;"/><col style="width: 70px;"/>
+                <col style="width: 58px;"/><col style="width: 34px;"/><col style="width: 50px;"/><col style="width: 34px;"/>
+                <col style="width: 58px;"/><col style="width: 34px;"/><col style="width: 50px;"/><col style="width: 34px;"/>
+            </colgroup>
+            <thead>
+                <tr class="isl_m63_th">
+                    <th rowspan="2">ক্রমিক নং</th>
+                    <th rowspan="2">কর চালানপত্র নম্বর</th>
+                    <th rowspan="2">কর চালানপত্রের তারিখ</th>
+                    <th rowspan="2" class="text-start">পণ্যের (প্রযোজ্য ক্ষেত্রে ব্র্যান্ড নামসহ) বর্ণনা</th>
+                    <th rowspan="2">ফেরতের কারণ</th>
+                    <th colspan="4">চালানপত্রে উল্লিখিত সরবরাহের</th>
+                    <th colspan="4">হ্রাসকারী সমন্বয়ের সহিত সংশ্লিষ্ট</th>
+                </tr>
+                <tr class="isl_m63_th isl_m67_sub">
+                    <th>মূল্য (টাকায়)</th><th>পরিমাণ</th><th>মূসকের পরিমাণ</th><th>সম্পূরক শুল্কের পরিমাণ</th>
+                    <th>মূল্য (টাকায়)</th><th>পরিমাণ</th><th>মূসকের পরিমাণ</th><th>সম্পূরক শুল্কের পরিমাণ</th>
+                </tr>
+                <tr class="isl_m63_no">
+                    <td t-foreach="['১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯', '১০', '১১', '১২', '১৩']" t-as="col_no" t-out="col_no"/>
+                </tr>
+            </thead>
+            <tbody>
+                <tr t-foreach="m['lines']" t-as="line" class="isl_m63_line">
+                    <td t-out="line_index + 1"/>
+                    <td t-out="line['invoice_number']"/>
+                    <td t-out="line['invoice_date']"/>
+                    <td class="text-start"><strong t-out="line['name']"/></td>
+                    <td t-out="line['reason']"/>
+                    <td t-out="line['orig_value']"/>
+                    <td t-out="line['orig_qty']"/>
+                    <td t-out="line['orig_vat']"/>
+                    <td/>
+                    <td t-out="line['value']"/>
+                    <td t-out="line['qty']"/>
+                    <td t-out="line['vat']"/>
+                    <td/>
+                </tr>
+                <tr class="isl_m63_total">
+                    <td colspan="5" class="isl_m63_grand">সর্বমোট</td>
+                    <td t-out="m['orig_value']"/>
+                    <td/>
+                    <td t-out="m['orig_vat']"/>
+                    <td/>
+                    <td t-out="m['value']"/>
+                    <td/>
+                    <td t-out="m['vat']"/>
+                    <td/>
+                </tr>
+            </tbody>
+        </table>
+        <div class="isl_m63_sign">
+            <div class="isl_m63_sign_title">প্রতিষ্ঠান কর্তৃপক্ষের দায়িত্বপ্রাপ্ত ব্যক্তির</div>
+            <div class="isl_m63_sign_row">
+                <span class="isl_m63_sl">নাম</span><span class="isl_m63_sv">: <t t-out="m['signatory_name']"/></span>
+                <span class="isl_m63_sl2">পদবী</span><span class="isl_m63_sv">: <t t-out="m['signatory_designation']"/></span>
+            </div>
+            <div class="isl_m63_sign_row isl_m63_sign_row2">
+                <span class="isl_m63_sl">স্বাক্ষর</span><span class="isl_m63_sv">:</span>
+                <span class="isl_m63_sl2">সীল</span>
+            </div>
+        </div>
+    </template>
+
+    <template id="report_isl_mushok_67_document">
+        <t t-call="web.basic_layout">
+            <t t-set="m" t-value="o._isl_mushok_67_values()"/>
+            <t t-foreach="['প্রথম কপি', 'দ্বিতীয় কপি', 'তৃতীয় কপি']" t-as="copy_name">
+                <div class="page isl_m63 isl_m67">
+                    <!-- PDF bookmark (not visible): lets several credit notes printed together be split per record -->
+                    <h2 t-if="copy_name_first" t-out="m['number']"
+                        style="position: absolute; top: 0; left: 0; margin: 0; font-size: 1px; line-height: 1px; color: transparent;"/>
+                    <t t-call="isl_bib_sales.report_isl_mushok_67_copy"/>
+                </div>
+                <p t-if="not copy_name_last" style="page-break-after: always;"/>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_isl_mushok_67">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="isl_bib_sales.report_isl_mushok_67_document"/>
+            </t>
+        </t>
+    </template>
+</odoo>

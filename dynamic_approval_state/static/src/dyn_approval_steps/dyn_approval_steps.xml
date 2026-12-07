@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="dynamic_approval_state.DynApprovalSteps">
+        <div t-if="steps.length" class="o_field_statusbar o_dyn_approval_steps">
+            <div class="o_statusbar_status" role="list" aria-label="Approval">
+                <t t-foreach="steps" t-as="step" t-key="step_index">
+                    <button type="button" disabled="disabled" role="listitem"
+                            class="btn btn-secondary o_arrow_button"
+                            t-att-class="{
+                                o_last: step_last,
+                                o_arrow_button_current: step.state === 'pending',
+                                o_dyn_step_approved: step.state === 'approved',
+                                o_dyn_step_rejected: step.state === 'rejected',
+                            }"
+                            t-att-aria-current="step.state === 'pending' and 'step'"
+                            t-att-title="step.title">
+                        <i t-if="step.state === 'approved'" class="fa fa-check me-1"/>
+                        <i t-elif="step.state === 'rejected'" class="fa fa-times me-1"/>
+                        <i t-elif="step.state === 'pending'" class="fa fa-hourglass-half me-1"/>
+                        <t t-esc="step.name"/>
+                    </button>
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>

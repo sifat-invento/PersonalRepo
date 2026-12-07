@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_approval_history_list" model="ir.ui.view">
+        <field name="name">approval.history.list</field>
+        <field name="model">approval.history</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" default_order="date desc, id desc">
+                <field name="date"/>
+                <field name="res_name"/>
+                <field name="model_id" optional="show"/>
+                <field name="action_name" decoration-bf="1"/>
+                <field name="field_label" optional="hide"/>
+                <field name="old_value" optional="show"/>
+                <field name="new_value" optional="show"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="amount" optional="show"/>
+                <field name="note" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="currency_id" column_invisible="1"/>
+                <button name="action_open_document" type="object" icon="fa-external-link"
+                        title="Open Document"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_approval_history_form" model="ir.ui.view">
+        <field name="name">approval.history.form</field>
+        <field name="model">approval.history</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <header>
+                    <button name="action_open_document" type="object" string="Open Document"
+                            class="oe_highlight"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="action_name"/></h1>
+                        <h3><field name="res_name"/></h3>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="model_id"/>
+                            <field name="field_label"/>
+                            <field name="old_value"/>
+                            <field name="new_value"/>
+                        </group>
+                        <group>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="date"/>
+                            <field name="amount"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <field name="note" invisible="not note" placeholder="Note"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_approval_history_search" model="ir.ui.view">
+        <field name="name">approval.history.search</field>
+        <field name="model">approval.history</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="res_name"/>
+                <field name="action_name"/>
+                <field name="user_id"/>
+                <field name="model_id"/>
+                <filter string="My Actions" name="filter_mine"
+                        domain="[('user_id', '=', uid)]"/>
+                <separator/>
+                <filter string="Date" name="filter_date" date="date"/>
+                <separator/>
+                <filter string="Model" name="group_model" context="{'group_by': 'model_id'}"/>
+                <filter string="Document" name="group_document" context="{'group_by': 'res_name'}"/>
+                <filter string="Action" name="group_action" context="{'group_by': 'action_name'}"/>
+                <filter string="Done By" name="group_user" context="{'group_by': 'user_id'}"/>
+                <filter string="Day" name="group_date" context="{'group_by': 'date:day'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_approval_history" model="ir.actions.act_window">
+        <field name="name">Approval History</field>
+        <field name="res_model">approval.history</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_approval_history_search"/>
+        <field name="context">{'create': False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No approval recorded yet</p>
+        </field>
+    </record>
+</odoo>

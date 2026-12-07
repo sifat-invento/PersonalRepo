@@ -1,0 +1,473 @@
+{
+  "info": {
+    "name": "Invoice Sync - Source export (pull API)",
+    "description": "Tests the read-only export endpoint of the source system. Needs the export key (see Technical Reference, Security).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{sync_key}}",
+        "type": "string"
+      }
+    ]
+  },
+  "header": [
+    {
+      "key": "X-Odoo-Database",
+      "value": "{{db}}",
+      "type": "text"
+    },
+    {
+      "key": "Content-Type",
+      "value": "application/json",
+      "type": "text"
+    }
+  ],
+  "variable": [
+    {
+      "key": "cursor",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Happy path",
+      "item": [
+        {
+          "name": "Export first page (limit 10)",
+          "request": {
+            "method": "POST",
+            "description": "Posted customer invoices, oldest write first. Stores next_cursor in the cursor variable.",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"limit\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/json/2/isl.invoice.sync.source/export_posted_invoices",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "json",
+                "2",
+                "isl.invoice.sync.source",
+                "export_posted_invoices"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const d = pm.response.json();",
+                  "pm.test('contract_version is 1', () => pm.expect(d.contract_version).to.eql(1));",
+                  "pm.test('invoices is an array', () => pm.expect(d.invoices).to.be.an('array'));",
+                  "pm.test('only posted BDT invoices', () => d.invoices.forEach(i => pm.expect(i.currency).to.eql('BDT')));",
+                  "pm.test('no internal fields', () => d.invoices.forEach(i => { ['password','api_key','company_id'].forEach(f => pm.expect(JSON.stringify(i)).not.to.include(f)); }));",
+                  "if (d.next_cursor) { pm.collectionVariables.set('cursor', d.next_cursor); }",
+                  "pm.test('has_more and next_cursor are consistent', () => pm.expect(d.has_more ? !!d.next_cursor : true).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Export next page (uses cursor)",
+          "request": {
+            "method": "POST",
+            "description": "Run after the first page while has_more is true. Repeat until has_more is false.",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"limit\": 2,\n  \"cursor\": \"{{cursor}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/json/2/isl.invoice.sync.source/export_posted_invoices",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "json",
+                "2",
+                "isl.invoice.sync.source",
+                "export_posted_invoices"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const d = pm.response.json();",
+                  "pm.test('contract_version is 1', () => pm.expect(d.contract_version).to.eql(1));",
+                  "pm.test('invoices is an array', () => pm.expect(d.invoices).to.be.an('array'));",
+                  "pm.test('only posted BDT invoices', () => d.invoices.forEach(i => pm.expect(i.currency).to.eql('BDT')));",
+                  "pm.test('no internal fields', () => d.invoices.forEach(i => { ['password','api_key','company_id'].forEach(f => pm.expect(JSON.stringify(i)).not.to.include(f)); }));",
+                  "if (d.next_cursor) { pm.collectionVariables.set('cursor', d.next_cursor); }",
+                  "pm.test('has_more and next_cursor are consistent', () => pm.expect(d.has_more ? !!d.next_cursor : true).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Export since a date",
+          "request": {
+            "method": "POST",
+            "description": "Only invoices written on or after the given UTC time.",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"since\": \"2026-10-01T00:00:00Z\",\n  \"limit\": 50\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/json/2/isl.invoice.sync.source/export_posted_invoices",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "json",
+                "2",
+                "isl.invoice.sync.source",
+                "export_posted_invoices"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const d = pm.response.json();",
+                  "pm.test('contract_version is 1', () => pm.expect(d.contract_version).to.eql(1));",
+                  "pm.test('invoices is an array', () => pm.expect(d.invoices).to.be.an('array'));",
+                  "pm.test('only posted BDT invoices', () => d.invoices.forEach(i => pm.expect(i.currency).to.eql('BDT')));",
+                  "pm.test('no internal fields', () => d.invoices.forEach(i => { ['password','api_key','company_id'].forEach(f => pm.expect(JSON.stringify(i)).not.to.include(f)); }));",
+                  "if (d.next_cursor) { pm.collectionVariables.set('cursor', d.next_cursor); }",
+                  "pm.test('has_more and next_cursor are consistent', () => pm.expect(d.has_more ? !!d.next_cursor : true).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2. Security (must be refused)",
+      "item": [
+        {
+          "name": "No Authorization header",
+          "request": {
+            "method": "POST",
+            "description": "Expect 401.",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"limit\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/json/2/isl.invoice.sync.source/export_posted_invoices",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "json",
+                "2",
+                "isl.invoice.sync.source",
+                "export_posted_invoices"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 401', () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Wrong key",
+          "request": {
+            "method": "POST",
+            "description": "Expect 401.",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"limit\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/json/2/isl.invoice.sync.source/export_posted_invoices",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "json",
+                "2",
+                "isl.invoice.sync.source",
+                "export_posted_invoices"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "not-a-real-key",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 401', () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3. Input validation (must be rejected)",
+      "item": [
+        {
+          "name": "limit 0",
+          "request": {
+            "method": "POST",
+            "description": "Expect 422: 'limit' must be at least 1.",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"limit\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/json/2/isl.invoice.sync.source/export_posted_invoices",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "json",
+                "2",
+                "isl.invoice.sync.source",
+                "export_posted_invoices"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 422', () => pm.response.to.have.status(422));",
+                  "const d = pm.response.json();",
+                  "pm.test('message mentions at least 1', () => pm.expect(JSON.stringify(d)).to.include(\"at least 1\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "limit not a number",
+          "request": {
+            "method": "POST",
+            "description": "Expect 422.",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"limit\": \"many\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/json/2/isl.invoice.sync.source/export_posted_invoices",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "json",
+                "2",
+                "isl.invoice.sync.source",
+                "export_posted_invoices"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 422', () => pm.response.to.have.status(422));",
+                  "const d = pm.response.json();",
+                  "pm.test('message mentions whole number', () => pm.expect(JSON.stringify(d)).to.include(\"whole number\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "since not a timestamp",
+          "request": {
+            "method": "POST",
+            "description": "Expect 422.",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"since\": \"yesterday\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/json/2/isl.invoice.sync.source/export_posted_invoices",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "json",
+                "2",
+                "isl.invoice.sync.source",
+                "export_posted_invoices"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 422', () => pm.response.to.have.status(422));",
+                  "const d = pm.response.json();",
+                  "pm.test('message mentions ISO 8601', () => pm.expect(JSON.stringify(d)).to.include(\"ISO 8601\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "cursor garbage",
+          "request": {
+            "method": "POST",
+            "description": "Expect 422.",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cursor\": \"garbage\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/json/2/isl.invoice.sync.source/export_posted_invoices",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "json",
+                "2",
+                "isl.invoice.sync.source",
+                "export_posted_invoices"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 422', () => pm.response.to.have.status(422));",
+                  "const d = pm.response.json();",
+                  "pm.test('message mentions cursor', () => pm.expect(JSON.stringify(d)).to.include(\"cursor\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "request": {
+    "header": [
+      {
+        "key": "X-Odoo-Database",
+        "value": "{{db}}",
+        "type": "text"
+      }
+    ],
+    "auth": {
+      "type": "bearer",
+      "bearer": [
+        {
+          "key": "token",
+          "value": "{{sync_key}}",
+          "type": "string"
+        }
+      ]
+    }
+  }
+}

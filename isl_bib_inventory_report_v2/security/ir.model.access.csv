@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_account_report_isl_stock_user,account.report stock user,account.model_account_report,stock.group_stock_user,1,0,0,0
+access_account_report_line_isl_stock_user,account.report.line stock user,account.model_account_report_line,stock.group_stock_user,1,0,0,0
+access_account_report_column_isl_stock_user,account.report.column stock user,account.model_account_report_column,stock.group_stock_user,1,0,0,0
+access_account_report_expression_isl_stock_user,account.report.expression stock user,account.model_account_report_expression,stock.group_stock_user,1,0,0,0
+access_account_report_annotation_isl_stock_user,account.report.annotation stock user,account_reports.model_account_report_annotation,stock.group_stock_user,1,0,0,0
+access_account_report_horizontal_group_isl_stock_user,account.report.horizontal.group stock user,account_reports.model_account_report_horizontal_group,stock.group_stock_user,1,0,0,0
+access_account_return_type_isl_stock_user,account.return.type stock user,account_reports.model_account_return_type,stock.group_stock_user,1,0,0,0
+access_account_fiscal_year_isl_stock_user,account.fiscal.year stock user,account_accountant.model_account_fiscal_year,stock.group_stock_user,1,0,0,0
+access_account_group_isl_stock_user,account.group stock user,account.model_account_group,stock.group_stock_user,1,0,0,0

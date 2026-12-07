@@ -1,0 +1,424 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="isl_stock_report_aging" model="account.report">
+        <field name="name">Inventory Aging Summary</field>
+        <field name="filter_date_range" eval="False"/>
+        <field name="default_opening_date_filter">today</field>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_period_comparison" eval="False"/>
+        <field name="filter_show_draft" eval="False"/>
+        <field name="search_bar" eval="True"/>
+        <field name="load_more_limit" eval="0"/>
+        <field name="custom_handler_model_id" ref="model_isl_stock_aging_handler"/>
+        <field name="column_ids">
+            <record id="isl_stock_report_aging_uom" model="account.report.column">
+                <field name="name">UoM</field>
+                <field name="expression_label">uom</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="isl_stock_report_aging_on_hand" model="account.report.column">
+                <field name="name">On Hand Qty</field>
+                <field name="expression_label">on_hand</field>
+                <field name="figure_type">float</field>
+            </record>
+            <record id="isl_stock_report_aging_age_30" model="account.report.column">
+                <field name="name">0-30 Days</field>
+                <field name="expression_label">age_30</field>
+                <field name="figure_type">float</field>
+            </record>
+            <record id="isl_stock_report_aging_age_60" model="account.report.column">
+                <field name="name">31-60 Days</field>
+                <field name="expression_label">age_60</field>
+                <field name="figure_type">float</field>
+            </record>
+            <record id="isl_stock_report_aging_age_90" model="account.report.column">
+                <field name="name">61-90 Days</field>
+                <field name="expression_label">age_90</field>
+                <field name="figure_type">float</field>
+            </record>
+            <record id="isl_stock_report_aging_age_180" model="account.report.column">
+                <field name="name">91-180 Days</field>
+                <field name="expression_label">age_180</field>
+                <field name="figure_type">float</field>
+            </record>
+            <record id="isl_stock_report_aging_age_365" model="account.report.column">
+                <field name="name">181-365 Days</field>
+                <field name="expression_label">age_365</field>
+                <field name="figure_type">float</field>
+            </record>
+            <record id="isl_stock_report_aging_age_over" model="account.report.column">
+                <field name="name">Over 365 Days</field>
+                <field name="expression_label">age_over</field>
+                <field name="figure_type">float</field>
+            </record>
+            <record id="isl_stock_report_aging_value" model="account.report.column">
+                <field name="name">Total Value</field>
+                <field name="expression_label">value</field>
+                <field name="figure_type">monetary</field>
+            </record>
+        </field>
+    </record>
+
+    <record id="isl_action_stock_report_aging" model="ir.actions.client">
+        <field name="name">Inventory Aging Summary</field>
+        <field name="path">inventory-aging-summary</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('isl_stock_report_aging')}"/>
+    </record>
+
+    <record id="isl_stock_report_movement" model="account.report">
+        <field name="name">Product Movement Report</field>
+        <field name="filter_date_range" eval="True"/>
+        <field name="default_opening_date_filter">this_month</field>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_period_comparison" eval="False"/>
+        <field name="filter_show_draft" eval="False"/>
+        <field name="search_bar" eval="True"/>
+        <field name="load_more_limit" eval="0"/>
+        <field name="custom_handler_model_id" ref="model_isl_stock_movement_handler"/>
+        <field name="column_ids">
+            <record id="isl_stock_report_movement_date" model="account.report.column">
+                <field name="name">Date</field>
+                <field name="expression_label">date</field>
+                <field name="figure_type">date</field>
+            </record>
+            <record id="isl_stock_report_movement_doc_type" model="account.report.column">
+                <field name="name">Doc Type</field>
+                <field name="expression_label">doc_type</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="isl_stock_report_movement_lot" model="account.report.column">
+                <field name="name">Batch / Lot</field>
+                <field name="expression_label">lot</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="isl_stock_report_movement_uom" model="account.report.column">
+                <field name="name">UoM</field>
+                <field name="expression_label">uom</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="isl_stock_report_movement_opening" model="account.report.column">
+                <field name="name">Opening Balance</field>
+                <field name="expression_label">opening</field>
+                <field name="figure_type">float</field>
+            </record>
+            <record id="isl_stock_report_movement_qty_in" model="account.report.column">
+                <field name="name">Qty In</field>
+                <field name="expression_label">qty_in</field>
+                <field name="figure_type">float</field>
+            </record>
+            <record id="isl_stock_report_movement_qty_out" model="account.report.column">
+                <field name="name">Qty Out</field>
+                <field name="expression_label">qty_out</field>
+                <field name="figure_type">float</field>
+            </record>
+            <record id="isl_stock_report_movement_closing" model="account.report.column">
+                <field name="name">Closing Balance</field>
+                <field name="expression_label">closing</field>
+                <field name="figure_type">float</field>
+            </record>
+        </field>
+    </record>
+
+    <record id="isl_action_stock_report_movement" model="ir.actions.client">
+        <field name="name">Product Movement Report</field>
+        <field name="path">product-movement-report</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('isl_stock_report_movement')}"/>
+    </record>
+
+    <record id="isl_stock_report_register" model="account.report">
+        <field name="name">Product Register</field>
+        <field name="filter_date_range" eval="True"/>
+        <field name="default_opening_date_filter">this_month</field>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_period_comparison" eval="False"/>
+        <field name="filter_show_draft" eval="False"/>
+        <field name="search_bar" eval="True"/>
+        <field name="load_more_limit" eval="0"/>
+        <field name="custom_handler_model_id" ref="model_isl_stock_register_handler"/>
+        <field name="column_ids">
+            <record id="isl_stock_report_register_date" model="account.report.column">
+                <field name="name">Date</field>
+                <field name="expression_label">date</field>
+                <field name="figure_type">date</field>
+            </record>
+            <record id="isl_stock_report_register_doc_type" model="account.report.column">
+                <field name="name">Doc Type</field>
+                <field name="expression_label">doc_type</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="isl_stock_report_register_uom" model="account.report.column">
+                <field name="name">UoM</field>
+                <field name="expression_label">uom</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="isl_stock_report_register_lot" model="account.report.column">
+                <field name="name">Batch / Lot</field>
+                <field name="expression_label">lot</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="isl_stock_report_register_expiry" model="account.report.column">
+                <field name="name">Expiry Date</field>
+                <field name="expression_label">expiry</field>
+                <field name="figure_type">date</field>
+            </record>
+            <record id="isl_stock_report_register_opening" model="account.report.column">
+                <field name="name">Opening Stock Qty</field>
+                <field name="expression_label">opening</field>
+                <field name="figure_type">float</field>
+            </record>
+            <record id="isl_stock_report_register_qty_in" model="account.report.column">
+                <field name="name">Qty In</field>
+                <field name="expression_label">qty_in</field>
+                <field name="figure_type">float</field>
+            </record>
+            <record id="isl_stock_report_register_qty_out" model="account.report.column">
+                <field name="name">Qty Out</field>
+                <field name="expression_label">qty_out</field>
+                <field name="figure_type">float</field>
+            </record>
+            <record id="isl_stock_report_register_cum_in" model="account.report.column">
+                <field name="name">Cumulative Qty In</field>
+                <field name="expression_label">cum_in</field>
+                <field name="figure_type">float</field>
+            </record>
+            <record id="isl_stock_report_register_cum_out" model="account.report.column">
+                <field name="name">Cumulative Qty Out</field>
+                <field name="expression_label">cum_out</field>
+                <field name="figure_type">float</field>
+            </record>
+            <record id="isl_stock_report_register_closing" model="account.report.column">
+                <field name="name">Closing Stock Qty</field>
+                <field name="expression_label">closing</field>
+                <field name="figure_type">float</field>
+            </record>
+        </field>
+    </record>
+
+    <record id="isl_action_stock_report_register" model="ir.actions.client">
+        <field name="name">Product Register</field>
+        <field name="path">product-register</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('isl_stock_report_register')}"/>
+    </record>
+
+    <record id="isl_stock_report_status" model="account.report">
+        <field name="name">Product Stock Status</field>
+        <field name="filter_date_range" eval="True"/>
+        <field name="default_opening_date_filter">this_month</field>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_period_comparison" eval="False"/>
+        <field name="filter_show_draft" eval="False"/>
+        <field name="search_bar" eval="True"/>
+        <field name="load_more_limit" eval="0"/>
+        <field name="custom_handler_model_id" ref="model_isl_stock_status_handler"/>
+        <field name="column_ids">
+            <record id="isl_stock_report_status_uom" model="account.report.column">
+                <field name="name">UoM</field>
+                <field name="expression_label">uom</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="isl_stock_report_status_opening" model="account.report.column">
+                <field name="name">Opening Stock Qty</field>
+                <field name="expression_label">opening</field>
+                <field name="figure_type">float</field>
+            </record>
+            <record id="isl_stock_report_status_qty_in" model="account.report.column">
+                <field name="name">Stock In</field>
+                <field name="expression_label">qty_in</field>
+                <field name="figure_type">float</field>
+            </record>
+            <record id="isl_stock_report_status_qty_out" model="account.report.column">
+                <field name="name">Stock Out</field>
+                <field name="expression_label">qty_out</field>
+                <field name="figure_type">float</field>
+            </record>
+            <record id="isl_stock_report_status_closing" model="account.report.column">
+                <field name="name">Closing Stock Qty</field>
+                <field name="expression_label">closing</field>
+                <field name="figure_type">float</field>
+            </record>
+            <record id="isl_stock_report_status_value" model="account.report.column">
+                <field name="name">Total Value</field>
+                <field name="expression_label">value</field>
+                <field name="figure_type">monetary</field>
+            </record>
+        </field>
+    </record>
+
+    <record id="isl_action_stock_report_status" model="ir.actions.client">
+        <field name="name">Product Stock Status</field>
+        <field name="path">product-stock-status</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('isl_stock_report_status')}"/>
+    </record>
+
+    <record id="isl_stock_report_product_aging" model="account.report">
+        <field name="name">Products Aging Summary</field>
+        <field name="filter_date_range" eval="False"/>
+        <field name="default_opening_date_filter">today</field>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_period_comparison" eval="False"/>
+        <field name="filter_show_draft" eval="False"/>
+        <field name="search_bar" eval="True"/>
+        <field name="load_more_limit" eval="0"/>
+        <field name="custom_handler_model_id" ref="model_isl_stock_product_aging_handler"/>
+        <field name="column_ids">
+            <record id="isl_stock_report_product_aging_date" model="account.report.column">
+                <field name="name">Received</field>
+                <field name="expression_label">date</field>
+                <field name="figure_type">date</field>
+            </record>
+            <record id="isl_stock_report_product_aging_lot" model="account.report.column">
+                <field name="name">Batch / Lot</field>
+                <field name="expression_label">lot</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="isl_stock_report_product_aging_expiry" model="account.report.column">
+                <field name="name">Expiry Date</field>
+                <field name="expression_label">expiry</field>
+                <field name="figure_type">date</field>
+            </record>
+            <record id="isl_stock_report_product_aging_uom" model="account.report.column">
+                <field name="name">UoM</field>
+                <field name="expression_label">uom</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="isl_stock_report_product_aging_qty_in" model="account.report.column">
+                <field name="name">Qty In</field>
+                <field name="expression_label">qty_in</field>
+                <field name="figure_type">float</field>
+            </record>
+            <record id="isl_stock_report_product_aging_qty_out" model="account.report.column">
+                <field name="name">Qty Out</field>
+                <field name="expression_label">qty_out</field>
+                <field name="figure_type">float</field>
+            </record>
+            <record id="isl_stock_report_product_aging_balance" model="account.report.column">
+                <field name="name">Balance</field>
+                <field name="expression_label">balance</field>
+                <field name="figure_type">float</field>
+            </record>
+            <record id="isl_stock_report_product_aging_days" model="account.report.column">
+                <field name="name">Days in Stock</field>
+                <field name="expression_label">days</field>
+                <field name="figure_type">integer</field>
+            </record>
+        </field>
+    </record>
+
+    <record id="isl_action_stock_report_product_aging" model="ir.actions.client">
+        <field name="name">Products Aging Summary</field>
+        <field name="path">products-aging-summary</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('isl_stock_report_product_aging')}"/>
+    </record>
+
+    <record id="isl_stock_report_warehouse_register" model="account.report">
+        <field name="name">Warehouse Register</field>
+        <field name="filter_date_range" eval="False"/>
+        <field name="default_opening_date_filter">today</field>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_period_comparison" eval="False"/>
+        <field name="filter_show_draft" eval="False"/>
+        <field name="search_bar" eval="True"/>
+        <field name="load_more_limit" eval="0"/>
+        <field name="custom_handler_model_id" ref="model_isl_stock_warehouse_register_handler"/>
+        <field name="column_ids">
+            <record id="isl_stock_report_warehouse_register_on_hand" model="account.report.column">
+                <field name="name">On Hand Qty</field>
+                <field name="expression_label">on_hand</field>
+                <field name="figure_type">float</field>
+            </record>
+            <record id="isl_stock_report_warehouse_register_reserved" model="account.report.column">
+                <field name="name">Reserved Qty</field>
+                <field name="expression_label">reserved</field>
+                <field name="figure_type">float</field>
+            </record>
+            <record id="isl_stock_report_warehouse_register_staging" model="account.report.column">
+                <field name="name">Staging Qty</field>
+                <field name="expression_label">staging</field>
+                <field name="figure_type">float</field>
+            </record>
+            <record id="isl_stock_report_warehouse_register_unusable" model="account.report.column">
+                <field name="name">Unusable Qty</field>
+                <field name="expression_label">unusable</field>
+                <field name="figure_type">float</field>
+            </record>
+            <record id="isl_stock_report_warehouse_register_available" model="account.report.column">
+                <field name="name">Available Qty</field>
+                <field name="expression_label">available</field>
+                <field name="figure_type">float</field>
+            </record>
+        </field>
+    </record>
+
+    <record id="isl_action_stock_report_warehouse_register" model="ir.actions.client">
+        <field name="name">Warehouse Register</field>
+        <field name="path">warehouse-register</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('isl_stock_report_warehouse_register')}"/>
+    </record>
+
+    <record id="isl_stock_report_dwell" model="account.report">
+        <field name="name">Product Warehouse Stay / Dwell Time</field>
+        <field name="filter_date_range" eval="True"/>
+        <field name="default_opening_date_filter">this_month</field>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_period_comparison" eval="False"/>
+        <field name="filter_show_draft" eval="False"/>
+        <field name="search_bar" eval="True"/>
+        <field name="load_more_limit" eval="0"/>
+        <field name="custom_handler_model_id" ref="model_isl_stock_dwell_handler"/>
+        <field name="column_ids">
+            <record id="isl_stock_report_dwell_lot" model="account.report.column">
+                <field name="name">Batch / Lot</field>
+                <field name="expression_label">lot</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="isl_stock_report_dwell_entry_date" model="account.report.column">
+                <field name="name">Stock Entry Date</field>
+                <field name="expression_label">entry_date</field>
+                <field name="figure_type">date</field>
+            </record>
+            <record id="isl_stock_report_dwell_exit_date" model="account.report.column">
+                <field name="name">Stock Exit Date</field>
+                <field name="expression_label">exit_date</field>
+                <field name="figure_type">date</field>
+            </record>
+            <record id="isl_stock_report_dwell_days" model="account.report.column">
+                <field name="name">Days Stayed</field>
+                <field name="expression_label">days</field>
+                <field name="figure_type">integer</field>
+            </record>
+            <record id="isl_stock_report_dwell_days_outside" model="account.report.column">
+                <field name="name">Days Outside Warehouse</field>
+                <field name="expression_label">days_outside</field>
+                <field name="figure_type">integer</field>
+            </record>
+        </field>
+    </record>
+
+    <record id="isl_action_stock_report_dwell" model="ir.actions.client">
+        <field name="name">Product Warehouse Stay / Dwell Time</field>
+        <field name="path">product-warehouse-stay-dwell-time</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('isl_stock_report_dwell')}"/>
+    </record>
+
+    <menuitem id="isl_menu_stock_report_aging" name="Inventory Aging Summary" action="isl_action_stock_report_aging"
+              parent="stock.menu_warehouse_report" sequence="200"/>
+    <menuitem id="isl_menu_stock_report_movement" name="Product Movement Report" action="isl_action_stock_report_movement"
+              parent="stock.menu_warehouse_report" sequence="201"/>
+    <menuitem id="isl_menu_stock_report_register" name="Product Register" action="isl_action_stock_report_register"
+              parent="stock.menu_warehouse_report" sequence="202"/>
+    <menuitem id="isl_menu_stock_report_status" name="Product Stock Status" action="isl_action_stock_report_status"
+              parent="stock.menu_warehouse_report" sequence="203"/>
+    <menuitem id="isl_menu_stock_report_product_aging" name="Products Aging Summary" action="isl_action_stock_report_product_aging"
+              parent="stock.menu_warehouse_report" sequence="204"/>
+    <menuitem id="isl_menu_stock_report_warehouse_register" name="Warehouse Register" action="isl_action_stock_report_warehouse_register"
+              parent="stock.menu_warehouse_report" sequence="205"/>
+    <menuitem id="isl_menu_stock_report_dwell" name="Product Warehouse Stay / Dwell Time" action="isl_action_stock_report_dwell"
+              parent="stock.menu_warehouse_report" sequence="206"/>
+</odoo>

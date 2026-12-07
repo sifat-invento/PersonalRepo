@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_isl_consignment_order" model="ir.sequence">
+        <field name="name">Consignment Order</field>
+        <field name="code">isl.consignment.order</field>
+        <field name="prefix">CO/%(range_year)s/</field>
+        <field name="padding">5</field>
+        <field name="use_date_range" eval="True"/>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_isl_mushok_63" model="ir.sequence">
+        <field name="name">Mushok 6.3 Challan</field>
+        <field name="code">isl.mushok.63</field>
+        <field name="prefix">Mushak-6.3-</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_isl_mushok_65" model="ir.sequence">
+        <field name="name">Mushok 6.5 Challan</field>
+        <field name="code">isl.mushok.65</field>
+        <field name="prefix">Mushak-6.5-</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_isl_mushok_67" model="ir.sequence">
+        <field name="name">Mushok 6.7 Credit Note</field>
+        <field name="code">isl.mushok.67</field>
+        <field name="prefix">Mushak-6.7-</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+</odoo>

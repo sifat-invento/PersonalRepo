@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_isl_brand_group_user,isl.brand.group user,model_isl_brand_group,base.group_user,1,0,0,0
+access_isl_brand_group_manager,isl.brand.group manager,model_isl_brand_group,product.group_product_manager,1,1,1,1
+access_isl_brand_user,isl.brand user,model_isl_brand,base.group_user,1,0,0,0
+access_isl_brand_manager,isl.brand manager,model_isl_brand,product.group_product_manager,1,1,1,1
+access_isl_product_classification_user,isl.product.classification user,model_isl_product_classification,base.group_user,1,0,0,0
+access_isl_product_classification_manager,isl.product.classification manager,model_isl_product_classification,product.group_product_manager,1,1,1,1
+access_isl_product_partner_code_user,isl.product.partner.code user,model_isl_product_partner_code,base.group_user,1,0,0,0
+access_isl_product_partner_code_manager,isl.product.partner.code manager,model_isl_product_partner_code,product.group_product_manager,1,1,1,1

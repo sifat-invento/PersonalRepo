@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_approval_history_search_dyn" model="ir.ui.view">
+        <field name="name">approval.history.search.dynamic.approval</field>
+        <field name="model">approval.history</field>
+        <field name="inherit_id" ref="view_approval_history_search"/>
+        <field name="arch" type="xml">
+            <filter name="filter_mine" position="after">
+                <separator/>
+                <filter string="Dynamic Approvals" name="filter_dynamic_approval"
+                        domain="[('dyn_request_id', '!=', False)]"/>
+                <filter string="Field Changes" name="filter_field_change"
+                        domain="[('dyn_request_id', '=', False)]"/>
+            </filter>
+        </field>
+    </record>
+
+    <record id="view_approval_history_list_dyn" model="ir.ui.view">
+        <field name="name">approval.history.list.dynamic.approval</field>
+        <field name="model">approval.history</field>
+        <field name="inherit_id" ref="view_approval_history_list"/>
+        <field name="arch" type="xml">
+            <field name="field_label" position="attributes">
+                <attribute name="optional">show</attribute>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_approval_history_form_dyn" model="ir.ui.view">
+        <field name="name">approval.history.form.dynamic.approval</field>
+        <field name="model">approval.history</field>
+        <field name="inherit_id" ref="view_approval_history_form"/>
+        <field name="arch" type="xml">
+            <field name="date" position="after">
+                <field name="dyn_request_id" invisible="not dyn_request_id"
+                       groups="dynamic_approval_state.group_dynamic_approval_manager"/>
+            </field>
+        </field>
+    </record>
+</odoo>

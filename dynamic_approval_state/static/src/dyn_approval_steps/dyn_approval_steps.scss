@@ -1,0 +1,24 @@
+.o_form_statusbar > .o_field_dyn_approval_steps {
+    display: flex;
+    margin-left: auto;
+    margin-right: map-get($spacers, 3);
+
+    > .o_dyn_approval_steps {
+        display: flex;
+    }
+
+    // sit right next to the document's own status bar instead of sharing the space
+    + .o_field_statusbar > .o_statusbar_status {
+        margin-left: 0;
+    }
+}
+
+.o_dyn_approval_steps > .o_statusbar_status > .o_arrow_button {
+    &.o_dyn_step_approved .fa {
+        color: $success;
+    }
+
+    &.o_dyn_step_rejected {
+        color: $danger;
+    }
+}

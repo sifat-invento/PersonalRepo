@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_isl_bib" model="ir.ui.view">
+        <field name="name">res.partner.form.isl.bib</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <field name="customer_rank" invisible="1"/>
+                <field name="supplier_rank" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='street'][not(ancestor::field)]" position="attributes">
+                <attribute name="required">not parent_id and isl_partner_role</attribute>
+            </xpath>
+            <xpath expr="//field[@name='vat'][not(ancestor::field)]" position="attributes">
+                <attribute name="invisible">not parent_id and isl_partner_role == 'customer'</attribute>
+            </xpath>
+            <xpath expr="//field[@name='vat'][not(ancestor::field)]" position="after">
+                <field name="isl_partner_role" widget="radio" options="{'horizontal': true}" invisible="parent_id"/>
+                <field name="isl_customer_code" invisible="parent_id or not isl_customer_code"/>
+                <field name="isl_vendor_code" invisible="parent_id or not isl_vendor_code"/>
+                <field name="isl_company_type_id" invisible="parent_id" options="{'no_create': True}"/>
+                <field name="isl_tin" invisible="parent_id"/>
+                <field name="isl_trade_license_no" invisible="parent_id"/>
+            </xpath>
+            <xpath expr="//page[@name='sales_purchases']//group[@name='sale']" position="inside">
+                <field name="isl_legacy_customer_code" invisible="parent_id"/>
+                <field name="vat" string="BIN" invisible="parent_id"/>
+                <field name="isl_customer_department_id" invisible="parent_id"
+                       required="isl_partner_role == 'customer' and not parent_id" options="{'no_create': True}"/>
+                <field name="isl_po_required" invisible="parent_id"/>
+                <field name="isl_customer_group_id" invisible="parent_id"
+                       required="isl_partner_role == 'customer' and not parent_id" options="{'no_create': True}"/>
+                <field name="isl_partner_group_id" invisible="parent_id or isl_partner_role != 'customer'"
+                       required="isl_partner_role == 'customer' and not parent_id" options="{'no_create': True}"/>
+                <field name="isl_track_bill_submission" invisible="parent_id or isl_partner_role != 'customer'"/>
+                <field name="isl_track_blocked" invisible="parent_id or isl_partner_role != 'customer'"/>
+                <field name="isl_sale_tax_id" invisible="parent_id" options="{'no_create': True}"/>
+                <field name="isl_consignment_location_id" invisible="parent_id" options="{'no_create': True}"/>
+            </xpath>
+            <xpath expr="//page[@name='sales_purchases']//field[@name='property_payment_term_id']" position="attributes">
+                <attribute name="required">isl_partner_role == 'customer' and not parent_id</attribute>
+            </xpath>
+            <xpath expr="//page[@name='sales_purchases']//group[@name='purchase']" position="inside">
+                <field name="isl_legacy_vendor_code" invisible="parent_id"/>
+                <field name="isl_vendor_department_ids" widget="many2many_tags"
+                       invisible="parent_id or isl_partner_role == 'customer'" options="{'no_create': True}"/>
+                <field name="isl_vendor_type_id" invisible="parent_id" options="{'no_create': True}"/>
+                <field name="isl_major_item" invisible="parent_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Quick-create contact popup (from many2one fields): Odoo base requires email there unconditionally -->
+    <record id="view_partner_simple_form_isl_bib" model="ir.ui.view">
+        <field name="name">res.partner.simplified.form.isl.bib</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_simple_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='email'][not(ancestor::field)]" position="attributes">
+                <attribute name="required">False</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_partner_tree_isl_bib" model="ir.ui.view">
+        <field name="name">res.partner.list.isl.bib</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_tree"/>
+        <field name="arch" type="xml">
+            <field name="vat" position="before">
+                <field name="isl_customer_code" optional="show"/>
+                <field name="isl_vendor_code" optional="show"/>
+                <field name="isl_customer_department_id" optional="hide"/>
+                <field name="isl_customer_group_id" optional="hide"/>
+                <field name="isl_partner_group_id" optional="hide"/>
+                <field name="isl_vendor_department_ids" widget="many2many_tags" optional="hide"/>
+                <field name="isl_vendor_type_id" optional="hide"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_res_partner_filter_isl_bib" model="ir.ui.view">
+        <field name="name">res.partner.search.isl.bib</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="isl_customer_code"/>
+                <field name="isl_vendor_code"/>
+                <field name="isl_legacy_customer_code"/>
+                <field name="isl_legacy_vendor_code"/>
+                <field name="isl_customer_department_id"/>
+                <field name="isl_customer_group_id"/>
+                <field name="isl_partner_group_id"/>
+                <field name="isl_vendor_department_ids"/>
+                <field name="isl_vendor_type_id"/>
+            </field>
+            <xpath expr="//search" position="inside">
+                <group>
+                    <filter name="group_isl_customer_department" string="Customer Department" context="{'group_by': 'isl_customer_department_id'}"/>
+                    <filter name="group_isl_customer_group" string="Customer Group" context="{'group_by': 'isl_customer_group_id'}"/>
+                    <filter name="group_isl_partner_group" string="Partner Group" context="{'group_by': 'isl_partner_group_id'}"/>
+                    <filter name="group_isl_vendor_type" string="Type of Vendor" context="{'group_by': 'isl_vendor_type_id'}"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,21 @@
+{
+    'name': "ISL BIB Contacts",
+    'summary': "BestinBrands customer and vendor master fields on contacts",
+    'version': '19.0.1.18.0',
+    'category': 'Sales/CRM',
+    'author': 'Hasinur Arefin Shawon',
+    'website': 'https://invento.com.bd/',
+    'license': 'LGPL-3',
+    'depends': ['contacts', 'account', 'stock', 'hr'],
+    'data': [
+        'security/ir.model.access.csv',
+        'data/ir_sequence_data.xml',
+        'views/isl_partner_master_views.xml',
+        'views/res_partner_views.xml',
+        'views/res_partner_bank_views.xml',
+        'views/isl_contacts_menus.xml',
+    ],
+    'pre_init_hook': 'pre_init_hook',
+    'post_init_hook': 'post_init_hook',
+    'installable': True,
+}

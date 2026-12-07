@@ -1,0 +1,15 @@
+{
+    'name': 'BIB Users, Access Profiles and Approval Rules',
+    'version': '19.0.1.0.0',
+    'category': 'Hidden',
+    'summary': 'Data: BIB users, role access profiles and approval rules from the User Roles and Responsibilities sheet',
+    'description': 'Loads 34 users, 11 access profiles (om_access_manager) and the approval rules (dynamic_approval_state). Data only, safe to reinstall.',
+    'author': 'Hasinur Arefin Shawon',
+    'website': 'https://invento.com.bd/',
+    'license': 'LGPL-3',
+    'depends': ['om_access_manager', 'dynamic_approval_state', 'isl_bib_sales', 'isl_bib_purchase',
+                'sale_management', 'stock', 'stock_picking_batch', 'purchase', 'account', 'fleet'],
+    'post_init_hook': 'post_init_hook',
+    'installable': True,
+    'application': False,
+}

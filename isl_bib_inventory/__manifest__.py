@@ -1,0 +1,22 @@
+{
+    'name': "ISL BIB Inventory",
+    'summary': "BestinBrands product master, lot and receipt fields (BRD BIB-INV V1.2)",
+    'version': '19.0.2.3.1',
+    'category': 'Inventory/Inventory',
+    'author': 'Hasinur Arefin Shawon',
+    'website': 'https://invento.com.bd/',
+    'license': 'LGPL-3',
+    'depends': ['stock', 'product_expiry'],
+    'data': [
+        'security/ir.model.access.csv',
+        'views/isl_product_master_views.xml',
+        'views/product_template_views.xml',
+        'views/stock_lot_views.xml',
+        'views/stock_move_line_views.xml',
+        'views/stock_return_views.xml',
+        'views/stock_picking_views.xml',
+        'views/stock_location_views.xml',
+        'views/isl_inventory_menus.xml',
+    ],
+    'installable': True,
+}

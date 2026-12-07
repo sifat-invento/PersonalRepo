@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_template_form_view_isl" model="ir.ui.view">
+        <field name="name">product.template.form.isl</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='general_information']//field[@name='categ_id']" position="after">
+                <field name="isl_brand_group_id"/>
+                <field name="isl_brand_id"/>
+                <field name="isl_product_line_id" options="{'no_create': True}"/>
+                <field name="isl_status_id" options="{'no_create': True}"/>
+                <field name="create_date" string="Creation Date" invisible="not id"/>
+            </xpath>
+            <xpath expr="//page[@name='general_information']//group[@name='group_general']" position="inside">
+                <field name="isl_class_id" options="{'no_create': True}"/>
+                <field name="isl_item_type_id" options="{'no_create': True}"/>
+                <field name="isl_gender_id" options="{'no_create': True}"/>
+                <field name="isl_theme_id" options="{'no_create': True}"/>
+                <field name="isl_size_id" options="{'no_create': True}"/>
+                <field name="isl_color_id" options="{'no_create': True}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_template_property_form_isl" model="ir.ui.view">
+        <field name="name">product.template.stock.property.form.isl</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="stock.view_template_property_form"/>
+        <field name="arch" type="xml">
+            <group name="traceability" position="inside">
+                <field name="isl_use_mfg_date" invisible="tracking == 'none'"/>
+            </group>
+        </field>
+    </record>
+
+    <record id="product_template_search_view_isl" model="ir.ui.view">
+        <field name="name">product.template.search.isl</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_search_view"/>
+        <field name="arch" type="xml">
+            <field name="categ_id" position="after">
+                <field name="isl_brand_group_id"/>
+                <field name="isl_brand_id"/>
+                <field name="isl_partner_code_ids" string="Partner SKU" filter_domain="[('isl_partner_code_ids.code', 'ilike', self)]"/>
+            </field>
+            <xpath expr="//search" position="inside">
+                <group>
+                    <filter name="group_isl_brand_group" string="Brand Group" context="{'group_by': 'isl_brand_group_id'}"/>
+                    <filter name="group_isl_brand" string="Brand" context="{'group_by': 'isl_brand_id'}"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="product_template_list_view_isl" model="ir.ui.view">
+        <field name="name">product.template.list.isl</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_tree_view"/>
+        <field name="arch" type="xml">
+            <field name="default_code" position="after">
+                <field name="isl_brand_group_id" optional="hide"/>
+                <field name="isl_brand_id" optional="show"/>
+                <field name="isl_status_id" optional="hide"/>
+                <field name="create_date" string="Creation Date" optional="hide"/>
+            </field>
+        </field>
+    </record>
+</odoo>

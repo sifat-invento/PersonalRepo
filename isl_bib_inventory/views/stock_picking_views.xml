@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Receipts, Deliveries, Internal transfers lists: latest created first -->
+    <record id="vpicktree_isl_create_date" model="ir.ui.view">
+        <field name="name">stock.picking.list.isl.create.date</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.vpicktree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="default_order">create_date desc</attribute>
+            </xpath>
+            <field name="origin" position="after">
+                <field name="create_date" string="Creation Date" optional="hide"/>
+            </field>
+        </field>
+    </record>
+</odoo>

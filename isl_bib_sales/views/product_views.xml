@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_product_stock_tree_isl" model="ir.ui.view">
+        <field name="name">product.product.stock.list.isl.requisition</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="stock.product_product_stock_tree"/>
+        <field name="arch" type="xml">
+            <field name="qty_available" position="after">
+                <field name="isl_reserved_qty" optional="show" sum="Total Reserved"/>
+                <field name="isl_requisitioned_qty" optional="show" sum="Total Requisitioned"/>
+                <field name="isl_available_qty" optional="show" sum="Total Available"/>
+            </field>
+            <field name="free_qty" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </field>
+        </field>
+    </record>
+
+</odoo>

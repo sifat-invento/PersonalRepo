@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The printed invoice / credit note never says "Draft", in any state. -->
+    <template id="report_invoice_document_isl_no_draft" inherit_id="account.report_invoice_document">
+        <t name="draft_invoice_title" position="replace">
+            <t name="draft_invoice_title">Invoice</t>
+        </t>
+        <t name="draft_credit_note_title" position="replace">
+            <t name="draft_credit_note_title">Credit Note</t>
+        </t>
+    </template>
+</odoo>

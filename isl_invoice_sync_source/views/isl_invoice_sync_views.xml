@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Queue -->
+    <record id="view_isl_invoice_sync_queue_list" model="ir.ui.view">
+        <field name="name">isl.invoice.sync.queue.list</field>
+        <field name="model">isl.invoice.sync.queue</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" decoration-danger="state == 'failed'" decoration-warning="state == 'retry'" decoration-success="state == 'done'" decoration-muted="state == 'pending'">
+                <field name="move_name"/>
+                <field name="state" widget="badge" decoration-danger="state == 'failed'" decoration-success="state == 'done'" decoration-warning="state == 'retry'"/>
+                <field name="attempt_count"/>
+                <field name="next_attempt_at"/>
+                <field name="last_sent_at"/>
+                <field name="target_invoice_name"/>
+                <field name="last_error"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_isl_invoice_sync_queue_form" model="ir.ui.view">
+        <field name="name">isl.invoice.sync.queue.form</field>
+        <field name="model">isl.invoice.sync.queue</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="move_id"/>
+                            <field name="state" widget="badge"/>
+                            <field name="attempt_count"/>
+                        </group>
+                        <group>
+                            <field name="next_attempt_at"/>
+                            <field name="last_sent_at"/>
+                            <field name="target_invoice_name"/>
+                            <field name="last_error"/>
+                        </group>
+                    </group>
+                    <field name="log_ids">
+                        <list create="0" edit="0">
+                            <field name="timestamp"/>
+                            <field name="direction"/>
+                            <field name="summary"/>
+                            <field name="duration_ms"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_isl_invoice_sync_queue_search" model="ir.ui.view">
+        <field name="name">isl.invoice.sync.queue.search</field>
+        <field name="model">isl.invoice.sync.queue</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="move_name"/>
+                <filter name="not_done" string="Not Done" domain="[('state', '!=', 'done')]"/>
+                <separator/>
+                <filter name="pending" string="Pending" domain="[('state', '=', 'pending')]"/>
+                <filter name="retry" string="Retry" domain="[('state', '=', 'retry')]"/>
+                <filter name="failed" string="Failed" domain="[('state', '=', 'failed')]"/>
+                <filter name="done" string="Done" domain="[('state', '=', 'done')]"/>
+                <group>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_isl_invoice_sync_queue" model="ir.actions.act_window">
+        <field name="name">Sync Queue</field>
+        <field name="res_model">isl.invoice.sync.queue</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_isl_invoice_sync_queue_search"/>
+        <field name="context">{'search_default_not_done': 1}</field>
+    </record>
+
+    <record id="action_isl_invoice_sync_requeue" model="ir.actions.server">
+        <field name="name">Send again</field>
+        <field name="model_id" ref="model_isl_invoice_sync_queue"/>
+        <field name="binding_model_id" ref="model_isl_invoice_sync_queue"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="group_ids" eval="[(6, 0, [ref('account.group_account_manager')])]"/>
+        <field name="state">code</field>
+        <field name="code">records.action_requeue()</field>
+    </record>
+
+    <!-- Log -->
+    <record id="view_isl_invoice_sync_log_list" model="ir.ui.view">
+        <field name="name">isl.invoice.sync.log.list</field>
+        <field name="model">isl.invoice.sync.log</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0">
+                <field name="timestamp"/>
+                <field name="queue_id"/>
+                <field name="direction"/>
+                <field name="summary"/>
+                <field name="duration_ms"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_isl_invoice_sync_log" model="ir.actions.act_window">
+        <field name="name">Sync Log</field>
+        <field name="res_model">isl.invoice.sync.log</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <!-- Menu: under Accounting, visible to accountants -->
+    <menuitem id="menu_isl_invoice_sync" name="Invoice Sync"
+              web_icon="isl_invoice_sync_source,static/description/icon.svg"
+              sequence="45" groups="account.group_account_user"/>
+    <menuitem id="menu_isl_invoice_sync_queue" name="Sync Queue" parent="menu_isl_invoice_sync"
+              action="action_isl_invoice_sync_queue" sequence="10"/>
+    <menuitem id="menu_isl_invoice_sync_log" name="Sync Log" parent="menu_isl_invoice_sync"
+              action="action_isl_invoice_sync_log" sequence="20" groups="account.group_account_manager"/>
+
+    <!-- Settings: own app in Settings -->
+    <record id="res_config_settings_view_form_isl_invoice_sync" model="ir.ui.view">
+        <field name="name">res.config.settings.form.isl.invoice.sync</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Invoice Sync" string="Invoice Sync" name="isl_invoice_sync_source" groups="account.group_account_manager">
+                <block title="Invoice Sync" name="isl_invoice_sync_setting_container">
+                    <div class="o_setting_box mb-3">
+                        <a role="button" class="btn btn-secondary me-2" target="_blank" href="/isl_invoice_sync_source/static/doc/INVOICE_SYNC_USER_GUIDE.html">User &amp; Admin Guide</a>
+                        <a role="button" class="btn btn-secondary" target="_blank" href="/isl_invoice_sync_source/static/doc/INVOICE_SYNC_TECHNICAL_REFERENCE.html">Technical Reference</a>
+                    </div>
+                    <setting string="Invoice sync" help="Send posted customer invoices to the target system. Switch off to stop all sending.">
+                        <field name="isl_sync_enabled"/>
+                    </setting>
+                    <setting string="Invoices per run" help="How many queued invoices one cron run sends.">
+                        <field name="isl_sync_batch_size"/>
+                    </setting>
+                    <setting string="Max attempts" help="After this many failed attempts an invoice moves to Failed.">
+                        <field name="isl_sync_max_attempts"/>
+                    </setting>
+                    <setting string="Log retention" help="Attempt logs older than this many days are deleted.">
+                        <field name="isl_sync_log_retention_days"/>
+                    </setting>
+                    <setting string="Target connection" groups="base.group_system"
+                             help="Address, database and key of the target system's service user. The key is renewed automatically.">
+                        <div class="content-group">
+                            <div class="row mt-2">
+                                <label for="isl_sync_target_url" class="col-lg-3 o_light_label"/>
+                                <field name="isl_sync_target_url" placeholder="https://bibar.example.com"/>
+                            </div>
+                            <div class="row">
+                                <label for="isl_sync_target_db" class="col-lg-3 o_light_label"/>
+                                <field name="isl_sync_target_db"/>
+                            </div>
+                            <div class="row">
+                                <label for="isl_sync_target_key" class="col-lg-3 o_light_label"/>
+                                <field name="isl_sync_target_key" password="True"/>
+                            </div>
+                            <div class="row">
+                                <label for="isl_sync_key_expires" class="col-lg-3 o_light_label"/>
+                                <field name="isl_sync_key_expires"/>
+                            </div>
+                            <div class="mt-2">
+                                <button name="action_isl_sync_test_connection" type="object" string="Test connection"
+                                        icon="oi-arrow-right" class="btn-link"/>
+                                <button name="action_isl_sync_renew_key" type="object" string="Renew key now"
+                                        icon="oi-arrow-right" class="btn-link"/>
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_isl_invoice_sync_settings" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module': 'isl_invoice_sync_source', 'bin_size': False}</field>
+    </record>
+
+    <menuitem id="menu_isl_invoice_sync_settings" name="Settings" parent="menu_isl_invoice_sync"
+              action="action_isl_invoice_sync_settings" sequence="90" groups="base.group_system"/>
+</odoo>

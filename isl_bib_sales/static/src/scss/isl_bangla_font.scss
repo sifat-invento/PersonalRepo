@@ -1,0 +1,124 @@
+// Mushok 6.3: Latin text in Open Sans, Bangla in Lohit Bengali with Open Sans spacing and punctuation
+// (static/fonts/LICENSE-ISLMushokBengali.txt); bold Bangla is synthesized, as on the NBR challan sample
+@font-face {
+    font-family: 'ISL Open Sans';
+    src: url('/web/static/fonts/google/Open_Sans/Open_Sans-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'ISL Open Sans';
+    src: url('/web/static/fonts/google/Open_Sans/Open_Sans-Bold.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'ISL Mushok Bengali';
+    src: url('/isl_bib_sales/static/fonts/ISLMushokBengali-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+// Mushok 6.3 layout, measured from the NBR challan sample (1px = 0.75pt at 96 dpi)
+.isl_m63 {
+    font-family: 'ISL Open Sans', sans-serif;
+    color: #000;
+    width: 679px;
+
+    // Bangla text: Lohit first (wkhtmltopdf does not fall back to a second web font per glyph)
+    .isl_m63_title, .isl_m63_title2, .isl_m63_rule, .isl_m63_copy, .isl_m63_l, .isl_m63_th th, .isl_m63_no td,
+    .isl_m63_total_label, .isl_m63_grand, .isl_m63_sign_title, .isl_m63_sl, .isl_m63_sl2 {
+        font-family: 'ISL Mushok Bengali', 'ISL Open Sans', sans-serif;
+    }
+
+    .isl_m63_head {
+        border: 1px solid #f5f5f5;
+        border-bottom: 0;
+        padding-bottom: 24px;
+    }
+    .isl_m63_top {
+        position: relative;
+        height: 127px;
+        > div, > img {
+            position: absolute;
+            white-space: nowrap;
+        }
+    }
+    .isl_m63_logo { left: 10px; top: 36px; width: 84px; height: 84px; }
+    .isl_m63_title, .isl_m63_title2, .isl_m63_rule { left: 0; right: 0; text-align: center; }
+    .isl_m63_title { top: 38px; font-size: 16px; line-height: 21px; }
+    .isl_m63_title2 { top: 59px; font-size: 16px; line-height: 21px; }
+    .isl_m63_rule { top: 80px; font-size: 10px; line-height: 14px; }
+    .isl_m63_copy { top: 52px; left: 583px; font-size: 10px; line-height: 15px; }
+
+    // Label / value rows: sample spacing is the minimum, long values push the next rows down
+    .isl_m63_block { position: relative; margin-bottom: 8px; }
+    .isl_m63_row { position: relative; min-height: 18px; }
+    .isl_m63_addr { min-height: 25px; }
+    .isl_m63_l { position: absolute; left: 0; top: 0; white-space: nowrap; font-weight: bold; font-size: 11px; line-height: 15px; }
+    .isl_m63_v { padding-top: 1px; font-size: 11px; line-height: 12px; }
+    .isl_m63_reg { margin-left: 181px; .isl_m63_v { margin-left: 202px; width: 220px; } }
+    .isl_m63_buy { margin-left: 10px; > .isl_m63_row .isl_m63_v { margin-left: 133px; width: 213px; } }
+    .isl_m63_inv {
+        position: absolute; left: 400px; top: 0; width: 268px;
+        .isl_m63_row { min-height: 15px; }
+        .isl_m63_v { margin-left: 95px; font-size: 10px; }
+    }
+    .isl_m63_dst { margin: 0 0 0 10px; .isl_m63_v { margin-left: 149px; width: 515px; } }
+
+    .isl_m63_table {
+        table-layout: fixed;
+        border-collapse: collapse;
+        width: 678px;
+        td, th {
+            border: 1px solid #4a4a4a;
+            padding: 3px 3px;
+            vertical-align: top;
+            text-align: center;
+            font-weight: normal;
+        }
+        .text-start { text-align: left; }
+    }
+    .isl_m63_th th { height: 68px; padding-top: 4px; padding-bottom: 2px; font-size: 10px; line-height: 14px; }
+    .isl_m63_no td { height: 13px; padding: 4px 3px 0; font-size: 8px; line-height: 11px; }
+    .isl_m63_line td { height: 22px; font-size: 8px; line-height: 11px; }
+    .isl_m63_line strong { font-weight: bold; }
+    .isl_m63_total td { height: 17px; font-size: 9px; line-height: 13px; font-weight: bold; padding-top: 3px; }
+    td.isl_m63_total_label { height: 15px; text-align: left; padding: 5px 3px 0 10px; font-size: 11px; line-height: 15px; }
+    td.isl_m63_grand { text-align: right; padding-right: 3px; font-size: 8px; }
+
+    .isl_m63_sign {
+        position: relative;
+        height: 75px;
+        margin-top: 29px;
+        > div { position: absolute; left: 0; white-space: nowrap; }
+        .isl_m63_sign_title { top: 0; font-weight: bold; font-size: 11px; line-height: 15px; }
+        .isl_m63_sign_row { top: 24px; width: 679px; font-size: 12px; line-height: 16px; }
+        .isl_m63_sign_row2 { top: 51px; }
+        span { position: absolute; top: 0; }
+        .isl_m63_sl { left: 0; }
+        .isl_m63_sv { left: 59px; top: -1px; }
+        .isl_m63_sl2 { left: 354px; }
+        .isl_m63_sl2 + .isl_m63_sv { left: 413px; }
+    }
+}
+
+// Mushok 6.5: same NBR layout, sender / receiver rows on the left of the challan number block
+.isl_m65 {
+    .isl_m65_party {
+        margin-left: 10px;
+        > .isl_m63_row .isl_m63_v { margin-left: 207px; width: 180px; }
+    }
+    .isl_m65_table .isl_m63_th th { height: 46px; }
+    .isl_m65_table .isl_m63_total td.isl_m63_grand { font-size: 9px; }
+}
+
+// Mushok 6.7: two header rows (credited supply / reduction), smaller cells to fit 13 columns
+.isl_m67 {
+    .isl_m67_table {
+        .isl_m63_th th { height: 34px; font-size: 9px; line-height: 12px; padding: 3px 2px; }
+        .isl_m67_sub th { height: 40px; font-size: 8px; line-height: 11px; }
+        .isl_m63_line td { padding: 3px 2px; font-size: 7.5px; }
+        .isl_m63_total td { font-size: 8px; padding: 3px 2px; }
+    }
+}

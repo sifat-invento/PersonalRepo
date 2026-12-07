@@ -1,0 +1,51 @@
+// Below the navbar only, so menus stay clickable while a report loads.
+$isl-brd-navbar-height: var(--o-navbar-height, 46px);
+
+.o_isl_brd_loading_bar {
+    position: fixed;
+    top: $isl-brd-navbar-height;
+    left: 0;
+    right: 0;
+    height: 3px;
+    z-index: 1100;
+    overflow: hidden;
+    background-color: rgba($primary, 0.2);
+
+    &::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 35%;
+        background-color: $primary;
+        animation: o_isl_brd_loading_slide 1.1s ease-in-out infinite;
+    }
+}
+
+@keyframes o_isl_brd_loading_slide {
+    from { left: -35%; }
+    to { left: 100%; }
+}
+
+.o_isl_brd_loading_overlay {
+    position: fixed;
+    top: calc(#{$isl-brd-navbar-height} + 3px);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1099;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba($body-bg, 0.6);
+    cursor: progress;
+}
+
+.o_isl_brd_loading_box {
+    min-width: 220px;
+    padding: 1.25rem 1.75rem;
+    text-align: center;
+    border-radius: 0.5rem;
+    background-color: $body-bg;
+    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.15);
+}

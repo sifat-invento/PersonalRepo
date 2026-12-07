@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_move_form_isl_mushok" model="ir.ui.view">
+        <field name="name">account.move.form.isl.mushok</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_post'][2]" position="before">
+                <button name="action_isl_ready" type="object" string="Submit" class="btn-primary"
+                        groups="account.group_account_invoice"
+                        invisible="move_type != 'out_invoice' or isl_invoice_status != 'draft'"/>
+                <button name="action_isl_verify" type="object" string="Verify" class="btn-primary"
+                        groups="account.group_account_invoice"
+                        invisible="move_type != 'out_invoice' or isl_invoice_status != 'ready'"/>
+            </xpath>
+            <xpath expr="//header/button[@name='action_post'][2]" position="attributes">
+                <attribute name="invisible" add="(move_type == 'out_invoice' and isl_invoice_status in ('draft', 'ready'))" separator=" or "/>
+            </xpath>
+            <xpath expr="//header/field[@name='state'][@widget='statusbar']" position="attributes">
+                <attribute name="invisible">move_type == 'out_invoice'</attribute>
+            </xpath>
+            <xpath expr="//header/field[@name='state'][@widget='account_move_statusbar_secured']" position="attributes">
+                <attribute name="invisible">move_type == 'out_invoice'</attribute>
+            </xpath>
+            <xpath expr="//header" position="inside">
+                <button name="action_isl_generate_mushok" type="object" string="Generate Mushok 6.3"
+                        confirm="Generate Mushok 6.3? A new challan number will be issued."
+                        invisible="move_type != 'out_invoice' or isl_invoice_status not in ('ready', 'verified', 'posted') or isl_mushok_state != 'not_generated'"/>
+                <button name="action_isl_generate_mushok" type="object" string="Regenerate Mushok 6.3"
+                        confirm="Regenerate Mushok 6.3? The challan number stays the same; the issue date and time and the issuing user are updated."
+                        invisible="move_type != 'out_invoice' or isl_invoice_status not in ('ready', 'verified', 'posted') or isl_mushok_state == 'not_generated'"/>
+                <button name="action_isl_generate_mushok" type="object" string="Generate Mushok 6.7"
+                        confirm="Generate Mushok 6.7? A new challan number will be issued."
+                        invisible="move_type != 'out_refund' or state != 'posted' or isl_mushok_state != 'not_generated'"/>
+                <button name="action_isl_generate_mushok" type="object" string="Regenerate Mushok 6.7"
+                        confirm="Regenerate Mushok 6.7? The challan number stays the same; the issue date and time and the issuing user are updated."
+                        invisible="move_type != 'out_refund' or state != 'posted' or isl_mushok_state == 'not_generated'"/>
+                <field name="isl_invoice_status" widget="statusbar" statusbar_visible="draft,ready,verified,posted"
+                       invisible="move_type != 'out_invoice'"/>
+            </xpath>
+            <xpath expr="//group[@id='header_left_group']//field[@name='partner_id']" position="attributes">
+                <attribute name="readonly" add="isl_invoice_status == 'verified'" separator=" or "/>
+            </xpath>
+            <xpath expr="//group[@id='header_left_group']//field[@name='partner_shipping_id']" position="attributes">
+                <attribute name="readonly" add="isl_invoice_status == 'verified'" separator=" or "/>
+            </xpath>
+            <xpath expr="(//group[@id='header_right_group']//field[@name='invoice_date'])[1]" position="attributes">
+                <attribute name="readonly" add="isl_invoice_status == 'verified'" separator=" or "/>
+            </xpath>
+            <xpath expr="(//group[@id='header_right_group']//field[@name='invoice_date'])[2]" position="attributes">
+                <attribute name="readonly" add="isl_invoice_status == 'verified'" separator=" or "/>
+            </xpath>
+            <xpath expr="//group[@id='header_right_group']//field[@name='payment_reference']" position="attributes">
+                <attribute name="readonly" add="isl_invoice_status == 'verified'" separator=" or "/>
+            </xpath>
+            <xpath expr="//group[@id='header_right_group']//field[@name='invoice_date_due']" position="attributes">
+                <attribute name="readonly" add="isl_invoice_status == 'verified'" separator=" or "/>
+            </xpath>
+            <xpath expr="//group[@id='header_right_group']//field[@name='invoice_payment_term_id']" position="attributes">
+                <attribute name="readonly" add="isl_invoice_status == 'verified'" separator=" or "/>
+            </xpath>
+            <xpath expr="//group[@id='header_right_group']//field[@name='journal_id']" position="attributes">
+                <attribute name="readonly" add="isl_invoice_status == 'verified'" separator=" or "/>
+            </xpath>
+            <xpath expr="(//group[@id='header_right_group']//field[@name='currency_id'])[1]" position="attributes">
+                <attribute name="readonly" add="isl_invoice_status == 'verified'" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='invoice_line_ids']/list/field[@name='sequence']" position="attributes">
+                <attribute name="readonly" add="parent.isl_invoice_status == 'verified'" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='invoice_line_ids']/list/field[@name='product_id']" position="attributes">
+                <attribute name="readonly" add="parent.isl_invoice_status == 'verified'" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='invoice_line_ids']/list/field[@name='name']" position="attributes">
+                <attribute name="readonly" add="parent.isl_invoice_status == 'verified'" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='invoice_line_ids']/list/field[@name='account_id']" position="attributes">
+                <attribute name="readonly" add="parent.isl_invoice_status == 'verified'" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='invoice_line_ids']/list/field[@name='analytic_distribution']" position="attributes">
+                <attribute name="readonly" add="parent.isl_invoice_status == 'verified'" separator=" or "/>
+            </xpath>
+            <xpath expr="(//field[@name='invoice_line_ids']/list/field[@name='product_uom_id'])[1]" position="attributes">
+                <attribute name="readonly" add="parent.isl_invoice_status == 'verified'" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='invoice_line_ids']/list/field[@name='price_unit']" position="attributes">
+                <attribute name="readonly" add="parent.isl_invoice_status == 'verified'" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='invoice_line_ids']/list/field[@name='discount']" position="attributes">
+                <attribute name="readonly" add="parent.isl_invoice_status == 'verified'" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='invoice_line_ids']/list/field[@name='tax_ids']" position="attributes">
+                <attribute name="readonly" add="parent.isl_invoice_status == 'verified'" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='invoice_line_ids']/list/control/create[@name='add_line_control']" position="attributes">
+                <attribute name="invisible">parent.isl_invoice_status == 'verified'</attribute>
+            </xpath>
+            <xpath expr="//field[@name='invoice_line_ids']/list/control/create[@name='add_section_control']" position="attributes">
+                <attribute name="invisible">parent.isl_invoice_status == 'verified'</attribute>
+            </xpath>
+            <xpath expr="//field[@name='invoice_line_ids']/list/control/create[@name='add_note_control']" position="attributes">
+                <attribute name="invisible">parent.isl_invoice_status == 'verified'</attribute>
+            </xpath>
+            <xpath expr="//field[@name='invoice_line_ids']/list/control/button[@name='action_add_from_catalog']" position="attributes">
+                <attribute name="invisible">parent.isl_invoice_status == 'verified'</attribute>
+            </xpath>
+            <xpath expr="//group[@id='header_right_group']" position="inside">
+                <field name="isl_mushok_state" invisible="1"/>
+                <field name="isl_mushok_number" invisible="move_type not in ('out_invoice', 'out_refund') or not isl_mushok_number"/>
+                <field name="isl_mushok_issue_datetime" invisible="move_type not in ('out_invoice', 'out_refund') or not isl_mushok_issue_datetime"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_out_invoice_tree_isl_mushok" model="ir.ui.view">
+        <field name="name">account.move.out.invoice.list.isl.mushok</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_invoice_tree"/>
+        <field name="arch" type="xml">
+            <field name="status_in_payment" position="attributes">
+                <attribute name="decoration-warning">status_in_payment == 'ready'</attribute>
+                <attribute name="decoration-primary">status_in_payment == 'verified'</attribute>
+            </field>
+            <field name="status_in_payment" position="before">
+                <field name="isl_mushok_state" optional="show" widget="badge"
+                       decoration-success="isl_mushok_state == 'generated'" decoration-warning="isl_mushok_state == 'regenerated'" decoration-danger="isl_mushok_state == 'to_regenerate'"
+                       column_invisible="context.get('default_move_type') not in ('out_invoice', 'out_refund')"/>
+            </field>
+        </field>
+    </record>
+</odoo>

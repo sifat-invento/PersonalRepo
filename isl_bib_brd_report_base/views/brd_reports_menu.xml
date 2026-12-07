@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- BRD Reports app: numbered shortcuts to every report of the BRD Report List. The report menus inside the
+         sections are created by ir.ui.menu._isl_brd_sync_menus for the department report modules installed
+         (isl_bib_inventory_report_v2, isl_bib_sales_report, isl_bib_purchase_report, isl_bib_account_report).
+         Each section gets the access group of its app's Reporting menu from the same method. The app stays hidden until one
+         department module is installed. -->
+    <menuitem id="isl_menu_brd_reports_root" name="BRD Reports" sequence="95"
+              web_icon="isl_bib_brd_report_base,static/description/icon.png">
+        <menuitem id="isl_menu_brd_inventory" name="Inventory" sequence="10"/>
+        <menuitem id="isl_menu_brd_sales" name="Sales" sequence="20"/>
+        <menuitem id="isl_menu_brd_purchase" name="Purchase" sequence="30"/>
+        <menuitem id="isl_menu_brd_accounting" name="Accounting" sequence="40"/>
+    </menuitem>
+</odoo>

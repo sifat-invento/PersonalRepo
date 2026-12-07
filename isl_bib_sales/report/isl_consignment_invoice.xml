@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_isl_consignment_invoice" model="ir.actions.report">
+        <field name="name">Consignment Invoice</field>
+        <field name="model">sale.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">isl_bib_sales.report_isl_consignment_invoice</field>
+        <field name="report_file">isl_bib_sales.report_isl_consignment_invoice</field>
+        <field name="print_report_name">'Consignment Invoice - %s' % object.name</field>
+    </record>
+
+    <template id="report_isl_consignment_invoice_document">
+        <t t-call="web.external_layout">
+            <t t-set="o" t-value="o.with_context(lang=o.partner_id.lang)"/>
+            <div class="page">
+                <h2>Consignment Invoice <span t-field="o.name"/></h2>
+                <div class="row mt-3 mb-3">
+                    <div class="col-6">
+                        <strong>Consignment Partner</strong>
+                        <div t-field="o.partner_id" t-options="{'widget': 'contact', 'fields': ['address', 'name', 'phone'], 'no_marker': True}"/>
+                    </div>
+                    <div class="col-6">
+                        <div><strong>Order Date: </strong><span t-field="o.date_order" t-options="{'widget': 'date'}"/></div>
+                        <div t-if="o.client_order_ref"><strong>Customer PO: </strong><span t-field="o.client_order_ref"/></div>
+                        <div><strong>Source Warehouse: </strong><span t-field="o.warehouse_id"/></div>
+                        <div><strong>Destination: </strong><span t-field="o.partner_id.commercial_partner_id.isl_consignment_location_id"/></div>
+                    </div>
+                </div>
+                <t t-set="lines" t-value="o.order_line.filtered(lambda l: not l.display_type and l.product_id)"/>
+                <table class="table table-sm o_main_table">
+                    <thead>
+                        <tr>
+                            <th>SKU</th>
+                            <th>Partner SKU</th>
+                            <th>Product</th>
+                            <th class="text-end">Ordered</th>
+                            <th class="text-end">Dispatched</th>
+                            <th class="text-end">Accepted</th>
+                            <th>UoM</th>
+                            <th class="text-end">MRP</th>
+                            <th class="text-end">TP</th>
+                            <th class="text-end">Disc.%</th>
+                            <th class="text-end">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-set="total" t-value="0.0"/>
+                        <tr t-foreach="lines" t-as="line">
+                            <t t-set="qty" t-value="line.isl_accepted_qty or line.isl_dispatched_qty or line.product_uom_qty"/>
+                            <t t-set="amount" t-value="qty * line.price_unit * (1 - (line.discount or 0.0) / 100.0)"/>
+                            <t t-set="total" t-value="total + amount"/>
+                            <td><span t-field="line.isl_default_code"/></td>
+                            <td><span t-field="line.isl_partner_sku"/></td>
+                            <td><span t-field="line.product_id.name"/></td>
+                            <td class="text-end"><span t-field="line.product_uom_qty"/></td>
+                            <td class="text-end"><span t-field="line.isl_dispatched_qty"/></td>
+                            <td class="text-end"><span t-esc="line.isl_accepted_qty" t-options="{'widget': 'float', 'precision': 2}"/></td>
+                            <td><span t-field="line.product_uom_id"/></td>
+                            <td class="text-end"><span t-field="line.isl_mrp_price"/></td>
+                            <td class="text-end"><span t-field="line.price_unit"/></td>
+                            <td class="text-end"><span t-field="line.discount"/></td>
+                            <td class="text-end"><span t-esc="amount" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="row justify-content-end">
+                    <div class="col-4">
+                        <table class="table table-sm">
+                            <tr class="border-black">
+                                <td><strong>Total</strong></td>
+                                <td class="text-end"><span t-esc="total" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+                <p class="mt-4"><strong>Consignment document — not a tax invoice. Goods remain the property of BestinBrands until sold by the partner.</strong></p>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_isl_consignment_invoice">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="isl_bib_sales.report_isl_consignment_invoice_document"/>
+            </t>
+        </t>
+    </template>
+</odoo>

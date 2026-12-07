@@ -1,0 +1,579 @@
+{
+ "roles": [
+  {
+   "code": "R1",
+   "name": "Sales Executive",
+   "sec": {
+    "Create": [
+     "sales order (own)"
+    ],
+    "Approve": [],
+    "View": [
+     "own sales orders",
+     "stock availability (wh stock)",
+     "pricelists",
+     "customers",
+     "relevant reports & progress of sales order"
+    ],
+    "Print": []
+   },
+   "assigned": "Joy (FMCG), azra fiha (CS) ,Riad (FCBT),Iftekhar (FCBT)"
+  },
+  {
+   "code": "R2",
+   "name": "Sales Manager",
+   "sec": {
+    "Create": [
+     "sales order (own)",
+     "pricelist",
+     "promotion/discount program"
+    ],
+    "Approve": [],
+    "View": [
+     "all sales orders",
+     "sales reports and all access of sales executive"
+    ],
+    "Print": []
+   },
+   "assigned": "Rifat (FMCG),Nasif (NS), Sakib (NS),Pitar (CS), Sunny (FCBT), Arsan(FCBT)"
+  },
+  {
+   "code": "R3",
+   "name": "Ops Manager",
+   "sec": {
+    "Create": [
+     "customer invoice (from sales order)",
+     "credit note (draft)",
+     "debit note (draft)",
+     "stock transfer",
+     "stock adjustment",
+     "write off",
+     "pricing",
+     "product master",
+     "vendor master",
+     "category master",
+     "customer master",
+     "sales order",
+     "cost adjustment",
+     "purshase order"
+    ],
+    "Approve": [
+     "sales order (approve/reject)",
+     "trip (approve/return)",
+     "stock transfer",
+     "purchase order",
+     "stock adjustment",
+     "write off"
+    ],
+    "View": [
+     "sales orders",
+     "invoices",
+     "deliveries",
+     "stock",
+     "purchase orders and all wh executive role access"
+    ],
+    "Print": []
+   },
+   "assigned": "Istiak (OPS) ,Arsan (OPS), Mehidi (OPS)"
+  },
+  {
+   "code": "R4",
+   "name": "Ops Executive",
+   "sec": {
+    "Create": [
+     "customer invoice (from sales order)",
+     "credit note (draft)",
+     "debit note (draft)",
+     "stock transfer",
+     "pricing",
+     "sales order",
+     "delivered quantity on own delivery orders",
+     "proof of delivery"
+    ],
+    "Approve": [
+     "post customer requisition approve",
+     "issue invoice",
+     "Mushok"
+    ],
+    "View": [
+     "sales orders",
+     "deliveries",
+     "stock",
+     "purchase orders"
+    ],
+    "Print": []
+   },
+   "assigned": "Ryad (OPS)"
+  },
+  {
+   "code": "R5",
+   "name": "Warehouse Executive",
+   "sec": {
+    "Create": [
+     "pick list/batch pick",
+     "order validate",
+     "trip creation",
+     "vehicle and driver assign"
+    ],
+    "Approve": [],
+    "View": [
+     "approved orders (delivery queue)",
+     "stock on hand"
+    ],
+    "Print": [
+     "Mushok",
+     "invoice"
+    ]
+   },
+   "assigned": "Apu (gazipur Wh),Rony (Tongi Wh)"
+  },
+  {
+   "code": "R6",
+   "name": "Warehouse Manager",
+   "sec": {
+    "Create": [
+     "trip (batch transfer + vehicle)",
+     "return receipt"
+    ],
+    "Approve": [
+     "validate pick",
+     "validate stock transfer (send/receive)",
+     "validate goods receipt",
+     "close trip"
+    ],
+    "View": [
+     "stock",
+     "purchase orders",
+     "vehicles and allexcess of wh executive",
+     "sales order"
+    ],
+    "Print": []
+   },
+   "assigned": "Mahmudul (gazipur wh)"
+  },
+  {
+   "code": "R7",
+   "name": "Logistics executive",
+   "sec": {
+    "Create": [
+     "Trip",
+     "Vehicle",
+     "Routes",
+     "delivered quantity on own delivery orders",
+     "proof of delivery (signature/photo)",
+     "stock count",
+     "stock adjustment"
+    ],
+    "Approve": [
+     "trip approval",
+     "mark delivery done/partially delivered"
+    ],
+    "View": [
+     "own trips and delivery orders only"
+    ],
+    "Print": []
+   },
+   "assigned": "Rejuan (OPS)"
+  },
+  {
+   "code": "R8",
+   "name": "Accounts Executive",
+   "sec": {
+    "Create": [
+     "vendor bill",
+     "cost adjustment/landed cost",
+     "payment",
+     "journal entry",
+     "vendor bank account",
+     "payment"
+    ],
+    "Approve": [
+     "post vendor bill",
+     "credit note",
+     "debit note"
+    ],
+    "View": [
+     "invoices",
+     "credit notes",
+     "purchase orders",
+     "receipts",
+     "stock valuation",
+     "Mushok registers",
+     "VAT reports"
+    ],
+    "Print": []
+   },
+   "assigned": ""
+  },
+  {
+   "code": "R9",
+   "name": "Finance Manager",
+   "sec": {
+    "Create": [
+     "lock dates",
+     "taxes"
+    ],
+    "Approve": [
+     "credit/debit note",
+     "stock adjustment",
+     "write-off",
+     "cost adjustment",
+     "pricelist/promotion",
+     "purchase order",
+     "vendor bill",
+     "payment",
+     "vendor bank account"
+    ],
+    "View": [
+     "all"
+    ],
+    "Print": []
+   },
+   "assigned": "Sajib (finance), Masum (finance)"
+  },
+  {
+   "code": "R10",
+   "name": "BI Manager",
+   "sec": {
+    "Create": [
+     "reports/dashboards",
+     "product",
+     "customer",
+     "vendor master files"
+    ],
+    "Approve": [],
+    "View": [
+     "all transactions of sales",
+     "inventory and purchase for reporting"
+    ],
+    "Print": []
+   },
+   "assigned": "Nokib (BI)"
+  },
+  {
+   "code": "R11",
+   "name": "Management Viewer - Super User",
+   "sec": {
+    "Create": [
+     "all transactions",
+     "reports and dashboards (read-only)"
+    ],
+    "Approve": [],
+    "View": [
+     "all transactions",
+     "reports and dashboards (read-only)"
+    ],
+    "Print": []
+   },
+   "assigned": "Bruno, Thomas, Angella, Janice"
+  }
+ ],
+ "users": [
+  {
+   "si": 1,
+   "name": "Joy",
+   "code": "R1",
+   "role": "Sales Executive",
+   "bu": "FMCG",
+   "email": "JoySaha@bestinbrands.com",
+   "phone": "01979793089"
+  },
+  {
+   "si": 2,
+   "name": "Fiha",
+   "code": "R1",
+   "role": "Sales Executive",
+   "bu": "CS",
+   "email": "AzraFiha@bestinbrands.com",
+   "phone": "01979793055"
+  },
+  {
+   "si": 3,
+   "name": "Riad",
+   "code": "R1",
+   "role": "Sales Executive",
+   "bu": "FCBT",
+   "email": "riadhossain@fcbt.com.bd",
+   "phone": "01958318423"
+  },
+  {
+   "si": 4,
+   "name": "iftekhar",
+   "code": "R1",
+   "role": "Sales Executive",
+   "bu": "FCBT",
+   "email": "IftekharulEmon@fcbt.com.bd",
+   "phone": "01958318409"
+  },
+  {
+   "si": 5,
+   "name": "Rifat",
+   "code": "R2",
+   "role": "Sales Manager",
+   "bu": "FMCG",
+   "email": "Rifat@bestinbrands.com",
+   "phone": "01979793032"
+  },
+  {
+   "si": 6,
+   "name": "Nasif",
+   "code": "R2",
+   "role": "Sales Manager",
+   "bu": "NS",
+   "email": "NasifurRahman@bestinbrands.com",
+   "phone": "01958096456"
+  },
+  {
+   "si": 7,
+   "name": "Sakib",
+   "code": "R2",
+   "role": "Sales Manager",
+   "bu": "NS",
+   "email": "MosarrafSakib@bestinbrands.com",
+   "phone": "01979793019"
+  },
+  {
+   "si": 8,
+   "name": "Pitar",
+   "code": "R2",
+   "role": "Sales Manager",
+   "bu": "CS",
+   "email": "pitarsilva@bestinbrands.com",
+   "phone": "01979793056"
+  },
+  {
+   "si": 9,
+   "name": "Sunny",
+   "code": "R2",
+   "role": "Sales Manager",
+   "bu": "FCBT",
+   "email": "AbulKhayer@fcbt.com.bd",
+   "phone": "01329728588"
+  },
+  {
+   "si": 10,
+   "name": "Istiak",
+   "code": "R3",
+   "role": "Ops Manager",
+   "bu": "OPS",
+   "email": "Istiakhussain@best-inbrands.com",
+   "phone": "01979793025"
+  },
+  {
+   "si": 11,
+   "name": "Arsan",
+   "code": "R3",
+   "role": "Ops Manager",
+   "bu": "OPS",
+   "email": "ArsanSarkar@fcbt.com.bd",
+   "phone": "01321179935"
+  },
+  {
+   "si": 12,
+   "name": "Mehidi",
+   "code": "R3",
+   "role": "Ops Manager",
+   "bu": "OPS",
+   "email": "mehidihasan@bestinbrands.com",
+   "phone": "01979793048"
+  },
+  {
+   "si": 13,
+   "name": "Riyad",
+   "code": "R4",
+   "role": "Ops Executive",
+   "bu": "OPS",
+   "email": "riyadhossan@bestinbrands.com",
+   "phone": "01979793064"
+  },
+  {
+   "si": 14,
+   "name": "Apu",
+   "code": "R5",
+   "role": "Warehouse Executive",
+   "bu": "Gazipur Wh",
+   "email": "ApuPal@bestinbrands.com",
+   "phone": "01958096465"
+  },
+  {
+   "si": 15,
+   "name": "Rony",
+   "code": "R5",
+   "role": "Warehouse Executive",
+   "bu": "Tongi Wh",
+   "email": "hoquerony@bestinbrands.com",
+   "phone": "01332546566"
+  },
+  {
+   "si": 16,
+   "name": "Mahmudul",
+   "code": "R6",
+   "role": "Warehouse Manager",
+   "bu": "OPS",
+   "email": "MohammadMahmudul@bestinbrands.com",
+   "phone": "01322912419"
+  },
+  {
+   "si": 17,
+   "name": "Rejuan",
+   "code": "R7",
+   "role": "Logistics executive",
+   "bu": "OPS",
+   "email": "RejuanIslam@bestinbrands.com",
+   "phone": "01905594565"
+  },
+  {
+   "si": 18,
+   "name": "Sajib",
+   "code": "R9",
+   "role": "Finance Manager",
+   "bu": "Finance",
+   "email": "sajibsaha@bestinbrands.com",
+   "phone": "01979793014"
+  },
+  {
+   "si": 19,
+   "name": "Masum",
+   "code": "R9",
+   "role": "Finance Manager",
+   "bu": "Finance",
+   "email": "MirMasum@best-inbrands.com",
+   "phone": "01979793020"
+  },
+  {
+   "si": 20,
+   "name": "Nokib",
+   "code": "R10",
+   "role": "BI Manager",
+   "bu": "BI",
+   "email": "NokibulAlam@bestinbrands.com",
+   "phone": "01332811916"
+  },
+  {
+   "si": 21,
+   "name": "Bruno",
+   "code": "R11",
+   "role": "Management Viewer - Super User",
+   "bu": "MGT",
+   "email": "brunobianchi@bestinbrands.com",
+   "phone": ""
+  },
+  {
+   "si": 22,
+   "name": "Janice",
+   "code": "R11",
+   "role": "Management Viewer - Super User",
+   "bu": "MGT",
+   "email": "janicekhong@bestinbrands.com",
+   "phone": ""
+  },
+  {
+   "si": 23,
+   "name": "Jahidur",
+   "code": "R1",
+   "role": "Sales Executive",
+   "bu": "NS",
+   "email": "JahidurShaikh@bestinbrands.com",
+   "phone": "01322912429"
+  },
+  {
+   "si": 24,
+   "name": "Anzamul",
+   "code": "R1",
+   "role": "Sales Executive",
+   "bu": "NS",
+   "email": "AnzamulHoque@bestinbrands.com",
+   "phone": "01905594561"
+  },
+  {
+   "si": 25,
+   "name": "Rabiul",
+   "code": "R1",
+   "role": "Sales Executive",
+   "bu": "NS",
+   "email": "RabiulRahat@bestinbrands.com",
+   "phone": "01335074851"
+  },
+  {
+   "si": 26,
+   "name": "Mashrur",
+   "code": "R4",
+   "role": "Ops Executive",
+   "bu": "OPS",
+   "email": "mashrurahmed@bestinbrands.com",
+   "phone": "01332811905"
+  },
+  {
+   "si": 27,
+   "name": "Junayed",
+   "code": "R4",
+   "role": "Ops Executive",
+   "bu": "OPS",
+   "email": "junayedabid@bestinbrands.com",
+   "phone": "01332811930"
+  },
+  {
+   "si": 28,
+   "name": "Ayshik",
+   "code": "R4",
+   "role": "Ops Executive",
+   "bu": "OPS",
+   "email": "ayshikmizan@bestinbrands.com",
+   "phone": "01322912416"
+  },
+  {
+   "si": 29,
+   "name": "Abid",
+   "code": "R5",
+   "role": "Warehouse Executive",
+   "bu": "Gazipur WH",
+   "email": "abidurrahman@bestinbrands.com",
+   "phone": "01958318407"
+  },
+  {
+   "si": 30,
+   "name": "Shahidul",
+   "code": "R6",
+   "role": "Warehouse Manager",
+   "bu": "Tongi WH",
+   "email": "shahidulislam@bestinbrands.com",
+   "phone": "01958096466"
+  },
+  {
+   "si": 31,
+   "name": "Tanim",
+   "code": "R7",
+   "role": "Logistics Executive",
+   "bu": "OPS",
+   "email": "hasnaintanim@bestinbrands.com",
+   "phone": "01332811917"
+  },
+  {
+   "si": 32,
+   "name": "Mazharul Islam",
+   "code": "R1",
+   "role": "Sales Executive",
+   "bu": "FMCG",
+   "email": "islammazharul@bestinbrands.com",
+   "phone": "01979793099"
+  },
+  {
+   "si": 33,
+   "name": "Sundora management -BI",
+   "code": "R10",
+   "role": "BI Manager",
+   "bu": "FCBT",
+   "email": "SamiaTahrim@fcbt.com.bd",
+   "phone": ""
+  },
+  {
+   "si": 33,
+   "name": "Topu",
+   "code": "R7",
+   "role": "Logistics Executive",
+   "bu": "OPS",
+   "email": "FahimTopu@bestinbrands.com",
+   "phone": "0 1322 912417"
+  }
+ ]
+}

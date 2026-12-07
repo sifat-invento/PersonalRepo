@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_isl" model="ir.ui.view">
+        <field name="name">sale.order.form.isl</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/field[@name='state']" position="attributes">
+                <attribute name="invisible">state in ('draft', 'sent')</attribute>
+            </xpath>
+            <xpath expr="//header/field[@name='state']" position="after">
+                <field name="isl_req_state" widget="statusbar" invisible="state not in ('draft', 'sent')"/>
+            </xpath>
+            <xpath expr="//header/button[@id='action_confirm']" position="attributes">
+                <attribute name="invisible">state not in ('draft', 'sent') or isl_req_state != 'requisition' or (isl_customer_department_id and not isl_requisition_review)</attribute>
+                <attribute name="groups">isl_bib_sales.group_isl_sales_operations</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='action_confirm'][not(@id)]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//header/button[@id='create_invoice']" position="attributes">
+                <attribute name="invisible" add="isl_order_type == 'consignment'" separator=" or "/>
+            </xpath>
+            <xpath expr="//header/button[@id='create_invoice_percentage']" position="attributes">
+                <attribute name="invisible" add="isl_order_type == 'consignment'" separator=" or "/>
+            </xpath>
+            <xpath expr="//header/button[@id='action_confirm']" position="before">
+                <button name="action_confirm" type="object" string="Confirm" class="btn-primary"
+                        invisible="state not in ('draft', 'sent') or isl_req_state != 'requisition' or isl_requisition_review or not isl_customer_department_id"/>
+                <button name="action_isl_submit" type="object" string="Submit" class="btn-primary"
+                        invisible="state not in ('draft', 'sent') or isl_req_state != 'draft'"/>
+                <button name="action_isl_approve_margin" type="object" string="Approve Margin" class="btn-primary"
+                        groups="isl_bib_sales.group_isl_margin_approver"
+                        invisible="state not in ('draft', 'sent') or isl_req_state != 'in_review'"/>
+                <button name="action_isl_reject" type="object" string="Reject"
+                        groups="isl_bib_sales.group_isl_margin_approver"
+                        invisible="state not in ('draft', 'sent') or isl_req_state != 'in_review'"/>
+                <button name="action_isl_reject" type="object" string="Reject"
+                        groups="isl_bib_sales.group_isl_sales_operations"
+                        invisible="state not in ('draft', 'sent') or isl_req_state != 'requisition' or (isl_customer_department_id and not isl_requisition_review)"/>
+                <button name="action_isl_reset_draft" type="object" string="Back to Draft"
+                        invisible="state not in ('draft', 'sent') or isl_req_state == 'draft'"/>
+                <button name="action_isl_print_consignment_invoice" type="object" string="Consignment Invoice"
+                        invisible="isl_order_type != 'consignment' or state != 'sale'"/>
+                <button name="action_isl_generate_mushok" type="object" string="Generate Mushok 6.3"
+                        confirm="Generate Mushok 6.3? A new challan number will be issued."
+                        invisible="isl_order_type != 'consignment' or state != 'sale' or isl_mushok_state != 'not_generated'"/>
+                <button name="action_isl_generate_mushok" type="object" string="Regenerate Mushok 6.3"
+                        confirm="Regenerate Mushok 6.3? The challan number stays the same; the issue date and time and the issuing user are updated."
+                        invisible="isl_order_type != 'consignment' or state != 'sale' or isl_mushok_state == 'not_generated'"/>
+                <button name="action_isl_generate_mushok_65" type="object" string="Generate Mushok 6.5"
+                        confirm="Generate Mushok 6.5? A new challan number will be issued."
+                        invisible="isl_order_type != 'consignment' or state != 'sale' or isl_mushok65_state != 'not_generated'"/>
+                <button name="action_isl_generate_mushok_65" type="object" string="Regenerate Mushok 6.5"
+                        confirm="Regenerate Mushok 6.5? The challan number stays the same; the issue date and time and the issuing user are updated."
+                        invisible="isl_order_type != 'consignment' or state != 'sale' or isl_mushok65_state == 'not_generated'"/>
+            </xpath>
+            <xpath expr="//sheet/*[1]" position="before">
+                <widget name="web_ribbon" title="Rejected" bg_color="text-bg-danger"
+                        invisible="not isl_rejection_note or isl_req_state != 'draft' or state not in ('draft', 'sent')"/>
+                <div class="alert alert-danger" role="alert"
+                     invisible="not isl_rejection_note or isl_req_state != 'draft' or state not in ('draft', 'sent')">
+                    <field name="isl_rejection_note" readonly="1"/>
+                </div>
+            </xpath>
+            <xpath expr="//group[@name='sale_header']//field[@name='partner_id']" position="attributes">
+                <attribute name="readonly">state in ['cancel', 'sale'] or isl_req_state != 'draft'</attribute>
+            </xpath>
+            <xpath expr="//group[@name='sale_header']//field[@name='partner_id']" position="after">
+                <field name="isl_customer_department_id" invisible="not partner_id"/>
+                <field name="isl_customer_group_id" invisible="not partner_id"/>
+                <field name="isl_partner_group_id" invisible="not isl_partner_group_id"/>
+                <field name="client_order_ref" string="Customer PO Reference"
+                       readonly="state == 'cancel' or locked"/>
+                <field name="isl_po_attachment_ids" widget="many2many_binary" string="Customer PO Attachment"
+                       readonly="state == 'cancel' or locked"/>
+            </xpath>
+            <xpath expr="//group[@name='order_details']/*[1]" position="before">
+                <field name="isl_order_type" readonly="id"/>
+                <field name="isl_mushok_state" invisible="isl_order_type != 'consignment' or state != 'sale'"/>
+                <field name="isl_mushok_number" invisible="isl_order_type != 'consignment' or not isl_mushok_number"/>
+                <field name="isl_mushok_issue_datetime" invisible="isl_order_type != 'consignment' or not isl_mushok_issue_datetime"/>
+                <field name="isl_mushok65_state" invisible="isl_order_type != 'consignment' or state != 'sale'"/>
+                <field name="isl_mushok65_number" invisible="isl_order_type != 'consignment' or not isl_mushok65_number"/>
+                <field name="isl_mushok65_issue_datetime" invisible="isl_order_type != 'consignment' or not isl_mushok65_issue_datetime"/>
+            </xpath>
+            <xpath expr="//field[@name='payment_term_id']" position="attributes">
+                <attribute name="required">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='product_template_id']" position="after">
+                <field name="isl_default_code" optional="show"/>
+                <field name="isl_barcode" optional="hide"/>
+                <field name="isl_partner_sku" optional="show" column_invisible="parent.isl_order_type != 'consignment'"/>
+                <field name="isl_available_qty" optional="show"/>
+                <field name="isl_mrp_price" optional="show" column_invisible="parent.isl_order_type != 'consignment'"/>
+                <field name="isl_dispatched_qty" optional="show"
+                       column_invisible="parent.isl_order_type != 'consignment' or parent.state != 'sale'"/>
+                <field name="isl_accepted_qty" optional="show"
+                       column_invisible="parent.isl_order_type != 'consignment' or parent.state != 'sale'"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='product_uom_qty']" position="before">
+                <field name="isl_requested_qty" optional="show"
+                       column_invisible="parent.isl_req_state == 'draft' and parent.state in ('draft', 'sent')"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='product_uom_qty']" position="attributes">
+                <attribute name="readonly">is_downpayment or (parent.state in ('draft', 'sent') and parent.isl_req_state == 'in_review')</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='product_template_id']" position="attributes">
+                <attribute name="readonly">(id and not product_updatable) or (parent.state in ('draft', 'sent') and parent.isl_req_state != 'draft')</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='price_unit']" position="attributes">
+                <attribute name="readonly">qty_invoiced &gt; 0 or (parent.state in ('draft', 'sent') and parent.isl_req_state == 'requisition')</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='purchase_price']" position="attributes">
+                <attribute name="optional">show</attribute>
+            </xpath>
+            <xpath expr="//page[@name='other_information']//field[@name='client_order_ref']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_quotation_tree_isl" model="ir.ui.view">
+        <field name="name">sale.order.quotation.list.isl</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_quotation_tree"/>
+        <field name="arch" type="xml">
+            <field name="partner_id" position="after">
+                <field name="isl_order_type" optional="show"/>
+                <field name="isl_customer_department_id" optional="show"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_order_tree_isl" model="ir.ui.view">
+        <field name="name">sale.order.list.isl</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_tree"/>
+        <field name="arch" type="xml">
+            <field name="partner_id" position="after">
+                <field name="isl_order_type" optional="show"/>
+                <field name="isl_customer_department_id" optional="show"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_sales_order_filter_isl" model="ir.ui.view">
+        <field name="name">sale.order.search.isl</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_sales_order_filter"/>
+        <field name="arch" type="xml">
+            <field name="partner_id" position="after">
+                <field name="isl_customer_department_id"/>
+                <field name="isl_customer_group_id"/>
+                <field name="isl_partner_group_id"/>
+            </field>
+            <xpath expr="//search" position="inside">
+                <separator/>
+                <filter name="isl_sales_orders" string="Sales Orders" domain="[('isl_order_type', '=', 'sale')]"/>
+                <filter name="isl_consignment_orders" string="Consignment Orders" domain="[('isl_order_type', '=', 'consignment')]"/>
+                <group>
+                    <filter name="group_isl_order_type" string="Order Type" context="{'group_by': 'isl_order_type'}"/>
+                    <filter name="group_isl_department" string="Customer Department" context="{'group_by': 'isl_customer_department_id'}"/>
+                    <filter name="group_isl_customer_group" string="Customer Group" context="{'group_by': 'isl_customer_group_id'}"/>
+                    <filter name="group_isl_partner_group" string="Partner Group" context="{'group_by': 'isl_partner_group_id'}"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="isl_action_consignment_orders" model="ir.actions.act_window">
+        <field name="name">Consignment Orders</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">list,form,kanban,pivot,graph</field>
+        <field name="domain">[('isl_order_type', '=', 'consignment')]</field>
+        <field name="context">{'default_isl_order_type': 'consignment'}</field>
+        <field name="search_view_id" ref="sale.view_sales_order_filter"/>
+    </record>
+
+    <record id="isl_product_partner_code_view_list" model="ir.ui.view">
+        <field name="name">isl.product.partner.code.list</field>
+        <field name="model">isl.product.partner.code</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="applies_to"/>
+                <field name="partner_id" options="{'no_create': True}"
+                       readonly="applies_to == 'group'" required="applies_to == 'partner'"/>
+                <field name="partner_group_id" options="{'no_create': True}"
+                       readonly="applies_to == 'partner'" required="applies_to == 'group'"/>
+                <field name="code"/>
+                <field name="name" optional="show"/>
+                <field name="product_tmpl_id" options="{'no_create': True}"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="isl_product_partner_code_view_form" model="ir.ui.view">
+        <field name="name">isl.product.partner.code.form</field>
+        <field name="model">isl.product.partner.code</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="product_tmpl_id" options="{'no_create': True}"/>
+                            <field name="applies_to" widget="radio" options="{'horizontal': true}"/>
+                            <field name="partner_id" options="{'no_create': True}"
+                                   invisible="applies_to != 'partner'" required="applies_to == 'partner'"/>
+                            <field name="partner_group_id" options="{'no_create': True}"
+                                   invisible="applies_to != 'group'" required="applies_to == 'group'"/>
+                        </group>
+                        <group>
+                            <field name="code"/>
+                            <field name="name"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="isl_product_partner_code_view_search" model="ir.ui.view">
+        <field name="name">isl.product.partner.code.search</field>
+        <field name="model">isl.product.partner.code</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="code"/>
+                <field name="partner_id"/>
+                <field name="partner_group_id"/>
+                <field name="product_tmpl_id"/>
+                <filter name="filter_partner" string="Partner Wise" domain="[('applies_to', '=', 'partner')]"/>
+                <filter name="filter_group" string="Partner Group Wise" domain="[('applies_to', '=', 'group')]"/>
+                <group>
+                    <filter name="group_partner" string="Customer" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_partner_group" string="Partner Group" context="{'group_by': 'partner_group_id'}"/>
+                    <filter name="group_product" string="Product" context="{'group_by': 'product_tmpl_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="isl_action_product_partner_code" model="ir.actions.act_window">
+        <field name="name">Customer Product Codes</field>
+        <field name="res_model">isl.product.partner.code</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="isl_menu_product_partner_code" name="Customer Product Codes" action="isl_action_product_partner_code"
+              parent="sale.product_menu_catalog" sequence="30"/>
+
+    <menuitem id="isl_menu_consignment_orders" name="Consignment Orders" action="isl_action_consignment_orders"
+              parent="sale.sale_order_menu" sequence="15"/>
+</odoo>

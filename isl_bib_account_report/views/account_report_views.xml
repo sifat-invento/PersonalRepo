@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- BRD #8 Department-wise Profit & Loss and #22 Budget vs Actual: the standard P&L with filters preselected -->
+    <record id="isl_action_department_pl" model="ir.actions.server">
+        <field name="name">Department-wise Profit &amp; Loss</field>
+        <field name="model_id" ref="account.model_account_report"/>
+        <field name="state">code</field>
+        <field name="code">action = model.isl_brd_action_department_pl()</field>
+    </record>
+
+    <record id="isl_action_budget_vs_actual" model="ir.actions.server">
+        <field name="name">Budget vs Actual</field>
+        <field name="model_id" ref="account.model_account_report"/>
+        <field name="state">code</field>
+        <field name="code">action = model.isl_brd_action_budget_vs_actual()</field>
+    </record>
+
+    <menuitem id="isl_menu_department_pl" name="Department-wise Profit &amp; Loss" action="isl_action_department_pl"
+              parent="account.account_reports_management_menu" sequence="50"
+              groups="account.group_account_readonly,account.group_account_basic"/>
+    <menuitem id="isl_menu_budget_vs_actual" name="Budget vs Actual" action="isl_action_budget_vs_actual"
+              parent="account.account_reports_management_menu" sequence="51"
+              groups="account.group_account_readonly,account.group_account_basic"/>
+</odoo>

@@ -1,0 +1,417 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="stock_picking_batch_form_isl_trip" model="ir.ui.view">
+        <field name="name">stock.picking.batch.form.isl.trip</field>
+        <field name="model">stock.picking.batch</field>
+        <field name="inherit_id" ref="stock_fleet.stock_picking_batch_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_confirm']" position="attributes">
+                <attribute name="invisible">state != 'draft' or picking_type_code == 'outgoing'</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='action_done'][1]" position="attributes">
+                <attribute name="invisible" add="picking_type_code == 'outgoing'" separator=" or "/>
+            </xpath>
+            <xpath expr="//header/button[@name='action_done'][2]" position="attributes">
+                <attribute name="invisible" add="picking_type_code == 'outgoing'" separator=" or "/>
+            </xpath>
+            <xpath expr="//header/button[@name='action_cancel']" position="attributes">
+                <attribute name="invisible">state != 'in_progress' or isl_trip_status in ('in_transit', 'completed')</attribute>
+            </xpath>
+            <xpath expr="//header/field[@name='state']" position="attributes">
+                <attribute name="invisible">picking_type_code == 'outgoing'</attribute>
+            </xpath>
+            <xpath expr="//header" position="inside">
+                <button name="action_isl_submit_trip" type="object" string="Submit to Logistics" class="btn-primary"
+                        invisible="picking_type_code != 'outgoing' or isl_trip_status != 'draft' or state != 'draft'"/>
+                <button name="action_isl_approve_trip" type="object" string="Approve" class="btn-primary"
+                        groups="isl_bib_sales.group_isl_logistics_approver"
+                        invisible="picking_type_code != 'outgoing' or isl_trip_status != 'to_approve'"/>
+                <button name="action_isl_reject_trip" type="object" string="Reject"
+                        groups="isl_bib_sales.group_isl_logistics_approver"
+                        invisible="picking_type_code != 'outgoing' or isl_trip_status != 'to_approve'"/>
+                <field name="isl_mushok63_generated" invisible="1"/>
+                <field name="isl_mushok65_generated" invisible="1"/>
+                <field name="isl_has_consignment" invisible="1"/>
+                <button name="action_isl_generate_mushok_63" type="object" string="Generate Mushok 6.3"
+                        confirm="Generate Mushok 6.3? A new challan number will be issued."
+                        invisible="picking_type_code != 'outgoing' or isl_trip_status in ('draft', 'cancel') or isl_mushok63_generated"/>
+                <button name="action_isl_generate_mushok_63" type="object" string="Regenerate Mushok 6.3"
+                        confirm="Regenerate Mushok 6.3? The challan number stays the same; the issue date and time and the issuing user are updated."
+                        invisible="picking_type_code != 'outgoing' or isl_trip_status in ('draft', 'cancel') or not isl_mushok63_generated"/>
+                <button name="action_isl_generate_mushok_65" type="object" string="Generate Mushok 6.5"
+                        confirm="Generate Mushok 6.5? A new challan number will be issued."
+                        invisible="picking_type_code != 'outgoing' or isl_trip_status in ('draft', 'cancel') or not isl_has_consignment or isl_mushok65_generated"/>
+                <button name="action_isl_generate_mushok_65" type="object" string="Regenerate Mushok 6.5"
+                        confirm="Regenerate Mushok 6.5? The challan number stays the same; the issue date and time and the issuing user are updated."
+                        invisible="picking_type_code != 'outgoing' or isl_trip_status in ('draft', 'cancel') or not isl_has_consignment or not isl_mushok65_generated"/>
+                <button name="action_isl_print_trip_documents" type="object" string="Print Trip Documents"
+                        invisible="picking_type_code != 'outgoing' or isl_trip_status not in ('scheduled', 'in_transit', 'completed')"/>
+                <button name="action_isl_end_trip" type="object" string="End Trip" class="btn-primary"
+                        invisible="picking_type_code != 'outgoing' or isl_trip_status != 'in_transit'"/>
+                <button name="action_isl_start_trip" type="object" string="Start Trip" class="btn-primary"
+                        invisible="picking_type_code != 'outgoing' or isl_trip_status != 'scheduled'"/>
+                <field name="isl_trip_status" widget="statusbar" statusbar_visible="draft,to_approve,scheduled,in_transit,completed"
+                       invisible="picking_type_code != 'outgoing'"/>
+            </xpath>
+            <xpath expr="//sheet/div[hasclass('oe_title')]" position="before">
+                <field name="isl_vehicle_warning" invisible="1"/>
+                <div class="alert alert-warning mb-2" role="alert" invisible="not isl_vehicle_warning">
+                    <field name="isl_vehicle_warning" readonly="1" class="d-inline"/>
+                </div>
+            </xpath>
+            <xpath expr="//group[@id='batch_delivery_data']/field[@name='picking_type_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//group[@id='batch_delivery_data']/field[@name='picking_type_id']" position="after">
+                <field name="isl_picking_type_ids" widget="many2many_tags" readonly="state != 'draft'"
+                       domain="[('company_id', 'in', [company_id, False]), ('code', '=?', picking_type_code)]"
+                       options="{'no_create': True}"/>
+                <field name="warehouse_id" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='dock_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='dock_id']" position="after">
+                <field name="isl_allowed_dock_ids" invisible="1"/>
+                <field name="isl_dock_ids" widget="many2many_tags" invisible="not isl_allowed_dock_ids"
+                       readonly="state not in ['draft', 'in_progress'] or isl_trip_status in ('in_transit', 'completed')"
+                       domain="[('id', 'child_of', isl_allowed_dock_ids)]"
+                       groups="stock.group_stock_multi_locations" options="{'no_create': True}"/>
+            </xpath>
+            <xpath expr="//group[@id='batch_delivery_data']/field[@name='scheduled_date']" position="attributes">
+                <attribute name="string">Trip Date</attribute>
+                <attribute name="required">picking_type_code == 'outgoing'</attribute>
+            </xpath>
+            <xpath expr="//group[@id='batch_delivery_data']/field[@name='description']" position="attributes">
+                <attribute name="string">Notes / Remarks</attribute>
+            </xpath>
+            <xpath expr="//group[@id='batch_delivery_data']" position="inside">
+                <field name="isl_departure_time" invisible="picking_type_code != 'outgoing'" readonly="1"/>
+            </xpath>
+            <xpath expr="//page[@name='page_transfers']/field[@name='picking_ids'][@widget='many2many']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//page[@name='page_transfers']/field[@name='picking_ids'][@widget='many2many']" position="after">
+                <field name="isl_trip_picking_ids" widget="many2many" mode="list,kanban" invisible="is_wave"
+                       context="{'form_view_ref': 'isl_bib_sales.view_picking_form_isl_stop_details', 'list_view_ref': 'stock_picking_batch.stock_picking_view_batch_tree_ref'}"
+                       readonly="state not in ['draft', 'in_progress'] or (picking_type_code == 'outgoing' and isl_trip_status != 'draft')"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_isl_view_stops" type="object" class="oe_stat_button" icon="fa-truck"
+                        invisible="not isl_delivery_count">
+                    <field name="isl_delivery_count" widget="statinfo" string="Orders"/>
+                </button>
+            </xpath>
+            <xpath expr="//page[@name='page_operations']" position="before">
+                <xpath expr="//page[@name='page_transfers']" position="move"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Back to Dispatch" name="isl_back_to_dispatch" invisible="not isl_undelivered_picking_ids">
+                    <field name="isl_undelivered_picking_ids" readonly="1">
+                        <list>
+                            <field name="name"/>
+                            <field name="partner_id"/>
+                            <field name="origin" string="Sales Order"/>
+                            <field name="location_id" string="Now at"/>
+                            <field name="isl_delivery_status" string="Delivery" widget="badge"
+                                   decoration-info="isl_delivery_status == 'partial'" decoration-warning="isl_delivery_status == 'not_delivered'"/>
+                            <field name="isl_not_delivered_reason" string="Reason"/>
+                            <field name="batch_id" string="Next Trip"/>
+                            <field name="state" widget="badge" decoration-success="state == 'done'"/>
+                            <field name="isl_last_trip_id" column_invisible="1"/>
+                            <field name="picking_type_code" column_invisible="1"/>
+                            <field name="location_id" column_invisible="1"/>
+                            <button name="action_isl_cancel_to_stock" type="object" string="Cancel &amp; Return to Stock"
+                                    class="btn-secondary" invisible="state in ('done', 'cancel') or batch_id"/>
+                        </list>
+                    </field>
+                </page>
+                <page string="Loaded Transfers" name="isl_loaded" invisible="1">
+                    <field name="isl_loaded_picking_ids" readonly="1">
+                        <list>
+                            <field name="name"/>
+                            <field name="location_id" string="From"/>
+                            <field name="location_dest_id" string="To"/>
+                            <field name="partner_id"/>
+                            <field name="origin"/>
+                            <field name="date_done" string="Loaded On"/>
+                            <field name="state" widget="badge"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+            <field name="vehicle_id" position="attributes">
+                <attribute name="required">picking_type_code == 'outgoing'</attribute>
+            </field>
+            <field name="vehicle_category_id" position="after">
+                <field name="isl_vehicle_info" invisible="picking_type_code != 'outgoing'"/>
+                <field name="driver_id" required="picking_type_code == 'outgoing'"/>
+                <field name="isl_driver_phone" invisible="picking_type_code != 'outgoing'"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="stock_picking_batch_tree_isl_trip" model="ir.ui.view">
+        <field name="name">stock.picking.batch.list.isl.trip</field>
+        <field name="model">stock.picking.batch</field>
+        <field name="inherit_id" ref="stock_picking_batch.stock_picking_batch_tree"/>
+        <field name="arch" type="xml">
+            <field name="picking_type_id" position="attributes">
+                <attribute name="column_invisible">1</attribute>
+            </field>
+            <field name="picking_type_id" position="after">
+                <field name="isl_picking_type_ids" widget="many2many_tags" readonly="1"/>
+            </field>
+            <field name="scheduled_date" position="after">
+                <field name="isl_departure_time" optional="show"/>
+                <field name="driver_id" optional="show"/>
+                <field name="isl_trip_status" optional="show" widget="badge"
+                       decoration-muted="isl_trip_status == 'to_approve'"
+                       decoration-info="isl_trip_status == 'scheduled'" decoration-warning="isl_trip_status == 'in_transit'"
+                       decoration-success="isl_trip_status == 'completed'"/>
+                <field name="vehicle_id" optional="show"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="stock_picking_view_batch_tree_ref_isl_trip" model="ir.ui.view">
+        <field name="name">stock.picking.batch.transfers.list.isl.trip</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock_picking_batch.stock_picking_view_batch_tree_ref"/>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <!-- Trip stops: key columns shown, the rest in the column picker and Stop Details -->
+            <field name="location_id" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </field>
+            <field name="zip" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </field>
+            <field name="location_dest_id" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </field>
+            <field name="products_availability" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </field>
+            <field name="origin" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </field>
+            <field name="partner_id" position="after">
+                <field name="isl_delivery_address" optional="hide"/>
+                <field name="isl_contact_person_id" optional="hide"/>
+                <field name="isl_contact_phone" optional="hide"/>
+                <field name="isl_customer_department_id" optional="hide"/>
+                <field name="isl_invoice_ref" optional="show"/>
+                <field name="isl_invoice_currency_id" column_invisible="True"/>
+                <field name="isl_invoice_amount" optional="show" sum="Total"/>
+                <field name="isl_mushok_state" optional="show"/>
+                <field name="isl_mushok65_state" optional="show"/>
+            </field>
+            <field name="state" position="after">
+                <field name="isl_delivery_status" widget="badge" optional="show"
+                       decoration-success="isl_delivery_status == 'delivered'" decoration-info="isl_delivery_status == 'partial'" decoration-warning="isl_delivery_status == 'not_delivered'"/>
+                <field name="isl_not_delivered_reason" optional="hide"/>
+                <field name="isl_documents_printed" optional="hide"/>
+                <field name="batch_id" string="Trip" optional="hide"/>
+                <field name="isl_trip_status" column_invisible="True"/>
+                <button name="action_isl_open_delivered" type="object" string="Record Delivery" class="btn-primary"
+                        invisible="state in ('done', 'cancel') or isl_delivery_status != 'pending' or isl_trip_status != 'in_transit'"/>
+                <button name="action_isl_print_trip_documents" type="object" string="Print" class="btn-secondary"
+                        invisible="picking_type_code != 'outgoing' or isl_trip_status not in ('scheduled', 'in_transit', 'completed')"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_picking_form_isl_delivery_status" model="ir.ui.view">
+        <field name="name">stock.picking.form.isl.delivery.status</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="isl_last_trip_id" invisible="1"/>
+                <button name="action_isl_cancel_to_stock" type="object" string="Cancel &amp; Return to Stock"
+                        invisible="picking_type_code != 'outgoing' or not isl_last_trip_id or state in ('done', 'cancel') or isl_delivery_status not in ('not_delivered', 'pending') or batch_id"/>
+            </xpath>
+            <field name="origin" position="after">
+                <field name="isl_delivery_status" invisible="1"/>
+                <field name="isl_not_delivered_reason" invisible="not isl_not_delivered_reason"/>
+                <field name="isl_invoice_id" invisible="picking_type_code != 'outgoing' or not isl_invoice_id"/>
+                <field name="isl_last_trip_id" invisible="not isl_last_trip_id"/>
+            </field>
+        </field>
+    </record>
+
+
+    <record id="view_picking_form_isl_stop_details" model="ir.ui.view">
+        <field name="name">stock.picking.form.isl.stop.details</field>
+        <field name="model">stock.picking</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <form edit="0" create="0">
+                <field name="picking_type_id" invisible="1"/>
+                <field name="picking_type_code" invisible="1"/>
+                <field name="company_id" invisible="1"/>
+                <field name="isl_trip_status" invisible="1"/>
+                <field name="isl_invoice_currency_id" invisible="1"/>
+                <sheet>
+                    <div class="oe_title d-flex flex-wrap align-items-center gap-2">
+                        <h2 class="mb-0"><field name="name" readonly="1"/></h2>
+                        <field name="isl_delivery_status" widget="badge"
+                               decoration-success="isl_delivery_status == 'delivered'" decoration-info="isl_delivery_status == 'partial'"
+                               decoration-warning="isl_delivery_status == 'not_delivered'"/>
+                        <field name="state" widget="badge" decoration-success="state == 'done'" decoration-muted="state == 'cancel'"/>
+                    </div>
+                    <group>
+                        <group string="Customer">
+                            <field name="partner_id" string="Customer"/>
+                            <field name="isl_delivery_address" string="Address"/>
+                            <field name="isl_contact_person_id" string="Contact Person"/>
+                            <field name="isl_contact_phone" string="Phone" widget="phone"/>
+                            <field name="isl_customer_department_id" string="Department"/>
+                        </group>
+                        <group string="Delivery">
+                            <field name="origin" string="Sales Order"/>
+                            <field name="isl_last_trip_id" string="Trip"/>
+                            <field name="scheduled_date" string="Scheduled"/>
+                            <field name="date_done" string="Delivered On" invisible="not date_done"/>
+                            <field name="products_availability" string="Availability" invisible="state in ('done', 'cancel')"/>
+                            <field name="isl_not_delivered_reason" string="Reason" invisible="not isl_not_delivered_reason"/>
+                            <field name="backorder_ids" string="Remaining Delivery" widget="many2many_tags" invisible="not backorder_ids"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Products" name="products">
+                            <field name="move_ids" readonly="1" nolabel="1">
+                                <list>
+                                    <field name="product_id"/>
+                                    <field name="lot_ids" string="Lot / Batch" widget="many2many_tags" optional="show"/>
+                                    <field name="isl_stop_qty"/>
+                                    <field name="isl_stop_delivered_qty" decoration-success="isl_stop_delivered_qty &gt; 0"/>
+                                    <field name="isl_stop_remaining_qty" decoration-warning="isl_stop_remaining_qty &gt; 0" decoration-muted="isl_stop_remaining_qty == 0"/>
+                                    <field name="product_uom" string="Unit"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Invoice &amp; Documents" name="documents">
+                            <group>
+                                <group string="Invoice">
+                                    <field name="isl_invoice_ref" string="Invoice"/>
+                                    <field name="isl_invoice_id" string="Open Invoice"/>
+                                    <field name="isl_invoice_amount" string="Grand Total"/>
+                                    <field name="isl_mushok_state" string="Mushok"/>
+                                    <field name="isl_mushok65_state" invisible="not isl_mushok65_state or isl_mushok65_state == 'not_generated'"/>
+                                    <field name="isl_documents_printed" string="Documents Printed"/>
+                                </group>
+                                <group string="Route">
+                                    <field name="location_id" string="From"/>
+                                    <field name="location_dest_id" string="To"/>
+                                    <field name="date_deadline" string="Deadline" invisible="not date_deadline"/>
+                                </group>
+                            </group>
+                            <separator string="Delivery Documents"/>
+                            <field name="isl_attachment_ids" widget="many2many_binary" nolabel="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <footer>
+                    <button name="action_isl_print_trip_documents" type="object" string="Print Documents" class="btn-primary"
+                            invisible="picking_type_code != 'outgoing' or isl_trip_status not in ('scheduled', 'in_transit', 'completed')"/>
+                    <button string="Close" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="isl_trip_delivery_wizard_view_form" model="ir.ui.view">
+        <field name="name">isl.trip.delivery.wizard.form</field>
+        <field name="model">isl.trip.delivery.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group>
+                        <field name="picking_id"/>
+                        <field name="partner_id"/>
+                    </group>
+                    <group>
+                        <field name="outcome" widget="radio" required="1"/>
+                    </group>
+                </group>
+                <field name="line_ids" invisible="not outcome">
+                    <list editable="bottom" create="0" delete="0">
+                        <field name="move_id" column_invisible="1" force_save="1"/>
+                        <field name="product_id"/>
+                        <field name="ordered_qty" force_save="1"/>
+                        <field name="delivered_qty" readonly="parent.outcome != 'partial'" force_save="1"/>
+                        <field name="pending_qty" decoration-warning="pending_qty &gt; 0" decoration-muted="pending_qty == 0"/>
+                        <field name="product_uom_id"/>
+                    </list>
+                </field>
+                <group invisible="not outcome">
+                    <field name="reason" invisible="outcome == 'delivered'" required="outcome in ('partial', 'not_delivered')"/>
+                    <field name="attachment_ids" widget="many2many_binary" invisible="outcome == 'not_delivered'"
+                           required="outcome in ('delivered', 'partial')"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Save Result" class="btn-primary"/>
+                    <button string="Discard" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_picking_list_isl_trip_orders" model="ir.ui.view">
+        <field name="name">stock.picking.list.isl.trip.orders</field>
+        <field name="model">stock.picking</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <list default_order="date_done, id" create="0" decoration-muted="state == 'cancel'">
+                <field name="name" decoration-bf="1"/>
+                <field name="picking_type_id" string="Operation"/>
+                <field name="location_id" string="From"/>
+                <field name="location_dest_id" string="To"/>
+                <field name="partner_id" optional="hide"/>
+                <field name="origin" string="Source" optional="show"/>
+                <field name="date_done" string="Done On" optional="show"/>
+                <field name="isl_last_trip_id" optional="show"/>
+                <field name="user_id" optional="hide"/>
+                <field name="picking_type_code" column_invisible="True"/>
+                <field name="isl_delivery_status" string="Delivery" widget="badge" optional="show"
+                       invisible="picking_type_code != 'outgoing'"
+                       decoration-success="isl_delivery_status == 'delivered'" decoration-info="isl_delivery_status == 'partial'"
+                       decoration-warning="isl_delivery_status == 'not_delivered'"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'"
+                       decoration-info="state not in ('done', 'cancel', 'draft')"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="isl_delivery_cancel_wizard_view_form" model="ir.ui.view">
+        <field name="name">isl.delivery.cancel.wizard.form</field>
+        <field name="model">isl.delivery.cancel.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="picking_id"/>
+                    <field name="partner_id"/>
+                    <field name="reason"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Cancel Delivery &amp; Return to Stock" class="btn-danger"/>
+                    <button string="Discard" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="isl_action_trips" model="ir.actions.act_window">
+        <field name="name">Trips</field>
+        <field name="res_model">stock.picking.batch</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="domain">[('is_wave', '=', False)]</field>
+        <field name="search_view_id" ref="stock_picking_batch.stock_picking_batch_filter"/>
+    </record>
+
+    <menuitem id="isl_menu_fleet_trips" name="Trips" action="isl_action_trips"
+              parent="fleet.menu_root" sequence="3" groups="stock.group_stock_user"/>
+</odoo>

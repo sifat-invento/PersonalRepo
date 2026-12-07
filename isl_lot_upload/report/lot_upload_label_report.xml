@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- One label per lot: `labels` is a list of (product, lot name, qty, uom, reference, mfg date, expiry date). -->
+    <template id="lot_label_sheet">
+        <t t-call="web.basic_layout">
+            <t t-set="nCols" t-value="3"/>
+            <div class="page">
+                <table class="table table-borderless" style="width:100%; table-layout:fixed;">
+                    <t t-foreach="[labels[x:x + nCols] for x in range(0, len(labels), nCols)]" t-as="row">
+                        <tr style="page-break-inside:avoid;">
+                            <td t-foreach="row" t-as="label" style="padding:2mm;">
+                                <div style="border:1px solid black; padding:2mm; height:32mm; overflow:hidden;">
+                                    <div style="font-size:11px; font-weight:bold;">
+                                        <t t-if="label[0].default_code">[<t t-out="label[0].default_code"/>] </t>
+                                        <t t-out="label[0].name"/>
+                                    </div>
+                                    <div style="font-size:11px;">
+                                        Lot: <strong t-out="label[1]"/>
+                                        <span style="float:right;">Qty: <t t-out="label[2]"/> <t t-out="label[3].name"/></span>
+                                    </div>
+                                    <div t-if="label[5] or label[6]" style="font-size:10px;">
+                                        <t t-if="label[5]">Mfg: <t t-out="label[5]" t-options="{'widget': 'date'}"/></t>
+                                        <span t-if="label[6]" style="float:right;">Exp: <t t-out="label[6]" t-options="{'widget': 'date'}"/></span>
+                                    </div>
+                                    <div style="text-align:center; margin-top:1mm;">
+                                        <span t-out="label[1]"
+                                              t-options="{'widget': 'barcode', 'symbology': 'Code128', 'img_style': 'width:100%; height:14mm;'}"/>
+                                    </div>
+                                    <div t-if="label[4]" style="font-size:9px; text-align:center;" t-out="label[4]"/>
+                                </div>
+                            </td>
+                            <td t-foreach="range(nCols - len(row))" t-as="blank"/>
+                        </tr>
+                    </t>
+                </table>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_lot_upload_label">
+        <t t-set="labels" t-value="[(line.product_id, line.lot_name, line.quantity, line.product_uom_id, line.picking_id.name, line.mfg_date, line.expiration_date) for line in docs.valid_line_ids]"/>
+        <t t-call="isl_lot_upload.lot_label_sheet"/>
+    </template>
+
+    <template id="report_picking_lot_label">
+        <t t-set="labels" t-value="[(ml.product_id, ml.lot_id.name or ml.lot_name, ml.quantity, ml.product_uom_id, ml.picking_id.name, ml.isl_mfg_date, ml.expiration_date) for ml in docs._lot_label_move_lines()]"/>
+        <t t-call="isl_lot_upload.lot_label_sheet"/>
+    </template>
+
+    <record id="action_report_lot_upload_label" model="ir.actions.report">
+        <field name="name">Lot Labels</field>
+        <field name="model">isl.lot.upload</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">isl_lot_upload.report_lot_upload_label</field>
+        <field name="report_file">isl_lot_upload.report_lot_upload_label</field>
+        <field name="print_report_name">'Lot Labels - %s' % object.name</field>
+        <field name="binding_model_id" ref="model_isl_lot_upload"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_report_picking_lot_label" model="ir.actions.report">
+        <field name="name">Lot Labels</field>
+        <field name="model">stock.picking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">isl_lot_upload.report_picking_lot_label</field>
+        <field name="report_file">isl_lot_upload.report_picking_lot_label</field>
+        <field name="print_report_name">'Lot Labels - %s' % object.name</field>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_isl_customer_code" model="ir.sequence">
+        <field name="name">Customer Code</field>
+        <field name="code">isl.customer.code</field>
+        <field name="prefix">C</field>
+        <field name="padding">6</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_isl_vendor_code" model="ir.sequence">
+        <field name="name">Vendor Code</field>
+        <field name="code">isl.vendor.code</field>
+        <field name="prefix">V</field>
+        <field name="padding">6</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

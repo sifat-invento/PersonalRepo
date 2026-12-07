@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_groups_privilege_isl_margin" model="res.groups.privilege">
+        <field name="name">Sales Margin Approval</field>
+        <field name="sequence">50</field>
+        <field name="category_id" ref="base.module_category_sales"/>
+    </record>
+    <record id="group_isl_margin_approver" model="res.groups">
+        <field name="name">Margin Approver</field>
+        <field name="privilege_id" ref="res_groups_privilege_isl_margin"/>
+        <field name="implied_ids" eval="[(4, ref('sales_team.group_sale_salesman'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_admin'))]"/>
+    </record>
+
+    <record id="res_groups_privilege_isl_requisition" model="res.groups.privilege">
+        <field name="name">Sales Requisition Approval</field>
+        <field name="sequence">51</field>
+        <field name="category_id" ref="base.module_category_sales"/>
+    </record>
+    <record id="group_isl_sales_operations" model="res.groups">
+        <field name="name">Sales Operations</field>
+        <field name="privilege_id" ref="res_groups_privilege_isl_requisition"/>
+        <field name="implied_ids" eval="[(4, ref('sales_team.group_sale_salesman'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_admin'))]"/>
+    </record>
+
+    <record id="res_groups_privilege_isl_logistics" model="res.groups.privilege">
+        <field name="name">Trip Approval (Logistics)</field>
+        <field name="sequence">60</field>
+        <field name="category_id" ref="base.module_category_supply_chain"/>
+    </record>
+    <record id="group_isl_logistics_approver" model="res.groups">
+        <field name="name">Logistics Approver</field>
+        <field name="privilege_id" ref="res_groups_privilege_isl_logistics"/>
+        <field name="implied_ids" eval="[(4, ref('stock.group_stock_user'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_admin'))]"/>
+    </record>
+</odoo>

@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_dynamic_approval_rule_form" model="ir.ui.view">
+        <field name="name">dynamic.approval.rule.form</field>
+        <field name="model">dynamic.approval.rule</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_requests" type="object" class="oe_stat_button"
+                                icon="fa-check-square-o">
+                            <field name="request_count" widget="statinfo" string="Requests"/>
+                        </button>
+                        <button name="action_view_change_history" type="object"
+                                class="oe_stat_button" icon="fa-history" string="Change History"/>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger"
+                            invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Purchase Order above 50,000"/></h1>
+                    </div>
+                    <group>
+                        <group string="What needs approval">
+                            <field name="active" invisible="1"/>
+                            <field name="model_id" options="{'no_create': True}"/>
+                            <field name="model_name" invisible="1"/>
+                            <field name="trigger" widget="radio" invisible="not model_id"/>
+                            <field name="button_choices" invisible="1"/>
+                            <field name="button_label" widget="dyn_button_select"
+                                   options="{'mode': 'label'}" placeholder="e.g. Confirm Order"
+                                   invisible="not model_id"/>
+                            <field name="method_name" widget="dyn_button_select"
+                                   options="{'mode': 'method'}" placeholder="e.g. button_confirm"
+                                   invisible="not model_id or trigger != 'button'"/>
+                            <field name="watched_field_ids" widget="many2many_tags"
+                                   invisible="trigger != 'write'" required="trigger == 'write'"
+                                   options="{'no_create': True}"/>
+                            <field name="domain" widget="domain" invisible="not model_id"
+                                   options="{'model': 'model_name', 'in_dialog': True}"/>
+                            <field name="amount_field_path" widget="field_selector"
+                                   options="{'model': 'model_name'}" invisible="not model_id"/>
+                            <field name="amount_min" invisible="not model_id"/>
+                            <field name="amount_max" invisible="not model_id"/>
+                            <field name="budget_check" invisible="not model_id"/>
+                            <field name="python_condition" widget="code" groups="base.group_system"
+                                   options="{'mode': 'python'}" invisible="not model_id"
+                                   placeholder="e.g. record.amount > 0.8 * record.order_id.amount_total"/>
+                        </group>
+                        <group string="Options">
+                            <field name="sequence"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="bypass_group_ids" widget="many2many_tags"/>
+                            <field name="allow_self_approval"/>
+                            <field name="auto_execute"/>
+                            <field name="check_code_calls"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Approval Levels" name="page_levels">
+                            <field name="level_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name" placeholder="e.g. Department Manager"/>
+                                    <field name="user_ids" widget="many2many_avatar_user"/>
+                                    <field name="group_ids" widget="many2many_tags"/>
+                                    <field name="requester_approver"/>
+                                </list>
+                            </field>
+                            <div class="text-muted">
+                                Levels are approved one after the other. Any one approver of a
+                                level is enough to move to the next level.
+                            </div>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_dynamic_approval_rule_list" model="ir.ui.view">
+        <field name="name">dynamic.approval.rule.list</field>
+        <field name="model">dynamic.approval.rule</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="model_id"/>
+                <field name="trigger"/>
+                <field name="button_label"/>
+                <field name="method_name" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="request_count" string="Requests"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_dynamic_approval_rule_search" model="ir.ui.view">
+        <field name="name">dynamic.approval.rule.search</field>
+        <field name="model">dynamic.approval.rule</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="model_id"/>
+                <filter string="Archived" name="filter_archived"
+                        domain="[('active', '=', False)]"/>
+                <filter string="Model" name="group_model" context="{'group_by': 'model_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_dynamic_approval_rule" model="ir.actions.act_window">
+        <field name="name">Approval Rules</field>
+        <field name="res_model">dynamic.approval.rule</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Put a button behind an approval</p>
+            <p>Pick a model and the button to protect, then add the approval levels.</p>
+        </field>
+    </record>
+</odoo>

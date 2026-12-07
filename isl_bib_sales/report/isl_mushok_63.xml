@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="paperformat_isl_mushok_63" model="report.paperformat">
+        <field name="name">Mushok 6.3 (A4)</field>
+        <field name="default" eval="False"/>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">16.4</field>
+        <field name="margin_bottom">15</field>
+        <field name="margin_left">10.85</field>
+        <field name="margin_right">11.04</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="disable_shrinking" eval="True"/>
+        <field name="dpi">96</field>
+    </record>
+
+    <record id="action_report_isl_mushok_63" model="ir.actions.report">
+        <field name="name">Mushok 6.3</field>
+        <field name="model">account.move</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">isl_bib_sales.report_isl_mushok_63</field>
+        <field name="report_file">isl_bib_sales.report_isl_mushok_63</field>
+        <field name="print_report_name">'Mushok 6.3 - %s' % (object.isl_mushok_number or object.name)</field>
+        <field name="paperformat_id" ref="paperformat_isl_mushok_63"/>
+    </record>
+
+    <record id="action_report_isl_mushok_63_consignment" model="ir.actions.report">
+        <field name="name">Mushok 6.3</field>
+        <field name="model">sale.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">isl_bib_sales.report_isl_mushok_63_consignment</field>
+        <field name="report_file">isl_bib_sales.report_isl_mushok_63_consignment</field>
+        <field name="print_report_name">'Mushok 6.3 - %s' % (object.isl_mushok_number or object.name)</field>
+        <field name="paperformat_id" ref="paperformat_isl_mushok_63"/>
+    </record>
+
+    <template id="report_isl_mushok_63_copy">
+        <div class="isl_m63_head">
+            <div class="isl_m63_top">
+                <img class="isl_m63_logo" src="/isl_bib_sales/static/img/nbr_logo.png"/>
+                <div class="isl_m63_title">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার জাতীয় রাজস্ব বোর্ড</div>
+                <div class="isl_m63_title2">কর চালানপত্র</div>
+                <div class="isl_m63_rule">[ বিধি ৪০ এর উপ-বিধি (১) এর দফা (গ) ও দফা (চ) দ্রষ্টব্য ]</div>
+                <div class="isl_m63_copy"><t t-out="copy_name"/><br/>মূসক ৬.৩</div>
+            </div>
+            <div class="isl_m63_block isl_m63_reg">
+                <div class="isl_m63_row"><div class="isl_m63_l">নিবন্ধিত ব্যাক্তির নাম</div><div class="isl_m63_v">: <t t-out="m['company_name']"/></div></div>
+                <div class="isl_m63_row"><div class="isl_m63_l">নিবন্ধিত ব্যাক্তির বিআইএন</div><div class="isl_m63_v">: <t t-out="m['company_bin']"/></div></div>
+                <div class="isl_m63_row isl_m63_addr"><div class="isl_m63_l">চালানপত্র ইস্যুর ঠিকানা</div><div class="isl_m63_v">: <t t-out="m['company_address']"/></div></div>
+            </div>
+            <div class="isl_m63_block isl_m63_buy">
+                <div class="isl_m63_inv">
+                    <div class="isl_m63_row"><div class="isl_m63_l">চালানপত্র নম্বর</div><div class="isl_m63_v">: <t t-out="m['number']"/></div></div>
+                    <div class="isl_m63_row"><div class="isl_m63_l">ইস্যুর তারিখ</div><div class="isl_m63_v">: <t t-out="m['issue_date']"/></div></div>
+                </div>
+                <div class="isl_m63_row"><div class="isl_m63_l">ক্রেতার নাম</div><div class="isl_m63_v">: <t t-out="m['buyer_name']"/></div></div>
+                <div class="isl_m63_row"><div class="isl_m63_l">ক্রেতার বিআইএন</div><div class="isl_m63_v">: <t t-out="m['buyer_bin']"/></div></div>
+                <div class="isl_m63_row isl_m63_addr"><div class="isl_m63_l">ক্রেতার ঠিকানা</div><div class="isl_m63_v">: <t t-out="m['buyer_address']"/></div></div>
+            </div>
+            <div class="isl_m63_block isl_m63_dst">
+                <div class="isl_m63_row"><div class="isl_m63_l">সরবরাহের গন্তব্যস্থল</div><div class="isl_m63_v">: <t t-out="m['destination']"/></div></div>
+                <div class="isl_m63_row"><div class="isl_m63_l">যানবাহনের প্রকৃতি ও নাম্বার</div><div class="isl_m63_v">: <t t-out="m['vehicle']"/></div></div>
+            </div>
+        </div>
+        <table class="isl_m63_table">
+            <colgroup>
+                <col style="width: 31px;"/><col style="width: 141px;"/><col style="width: 48px;"/>
+                <col style="width: 37px;"/><col style="width: 74px;"/><col style="width: 75px;"/>
+                <col style="width: 38px;"/><col style="width: 38px;"/><col style="width: 54px;"/>
+                <col style="width: 67px;"/><col style="width: 75px;"/>
+            </colgroup>
+            <thead>
+                <tr class="isl_m63_th">
+                    <th>ক্রমিক</th>
+                    <th class="text-start">পণ্য বা সেবার বর্ণনা (প্রযোজ্য ক্ষেত্রে ব্র্যান্ড নামসহ)</th>
+                    <th>সরবরাহের একক</th>
+                    <th>পরিমাণ</th>
+                    <th>একক মূল্য(১)<br/>(টাকায়)</th>
+                    <th>মোট মূল্য<br/>(টাকায়)</th>
+                    <th>সম্পূরক শুল্কের হার</th>
+                    <th>সম্পূরক শুল্কের পরিমাণ (টাকায়)</th>
+                    <th class="text-start">সম্পূরক সংযোজন করের হার/সুনির্দিষ্ট কর</th>
+                    <th class="text-start">মূল্য সংযোজন কর/সুনির্দিষ্ট করের পরিমাণ(টাকায়)</th>
+                    <th class="text-start">সকল প্রকার শুল্ক করসহ মূল্য</th>
+                </tr>
+                <tr class="isl_m63_no">
+                    <td t-foreach="['১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯', '১০', '১১']" t-as="col_no" t-out="col_no"/>
+                </tr>
+            </thead>
+            <tbody>
+                <tr t-foreach="m['lines']" t-as="line" class="isl_m63_line">
+                    <td t-out="line_index + 1"/>
+                    <td class="text-start"><strong t-out="line['name']"/></td>
+                    <td t-out="line['uom']"/>
+                    <td t-out="line['qty']"/>
+                    <td t-out="line['price_unit']"/>
+                    <td t-out="line['subtotal']"/>
+                    <td/>
+                    <td/>
+                    <td t-out="line['vat_rate']"/>
+                    <td t-out="line['vat']"/>
+                    <td t-out="line['total']"/>
+                </tr>
+                <tr class="isl_m63_total">
+                    <td colspan="2" class="isl_m63_total_label">(১) সকল প্রকার কর ব্যতীত মূল্য</td>
+                    <td colspan="3" class="isl_m63_grand">সর্বমোট</td>
+                    <td t-out="m['subtotal']"/>
+                    <td/>
+                    <td/>
+                    <td t-out="m['vat_rate']"/>
+                    <td t-out="m['vat']"/>
+                    <td t-out="m['total']"/>
+                </tr>
+            </tbody>
+        </table>
+        <div class="isl_m63_sign">
+            <div class="isl_m63_sign_title">প্রতিষ্ঠান কর্তৃপক্ষের দায়িত্বপ্রাপ্ত ব্যক্তির</div>
+            <div class="isl_m63_sign_row">
+                <span class="isl_m63_sl">নাম</span><span class="isl_m63_sv">: <t t-out="m['signatory_name']"/></span>
+                <span class="isl_m63_sl2">পদবী</span><span class="isl_m63_sv">: <t t-out="m['signatory_designation']"/></span>
+            </div>
+            <div class="isl_m63_sign_row isl_m63_sign_row2">
+                <span class="isl_m63_sl">স্বাক্ষর</span><span class="isl_m63_sv">:</span>
+                <span class="isl_m63_sl2">সীল</span>
+            </div>
+        </div>
+    </template>
+
+    <template id="report_isl_mushok_63_document">
+        <t t-call="web.basic_layout">
+            <t t-set="m" t-value="o._isl_mushok_63_values()"/>
+            <t t-foreach="['প্রথম কপি', 'দ্বিতীয় কপি', 'তৃতীয় কপি']" t-as="copy_name">
+                <div class="page isl_m63">
+                    <!-- PDF bookmark (not visible): lets several challans printed together be split per invoice -->
+                    <h2 t-if="copy_name_first" t-out="m['number']"
+                        style="position: absolute; top: 0; left: 0; margin: 0; font-size: 1px; line-height: 1px; color: transparent;"/>
+                    <t t-call="isl_bib_sales.report_isl_mushok_63_copy"/>
+                </div>
+                <p t-if="not copy_name_last" style="page-break-after: always;"/>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_isl_mushok_63">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="isl_bib_sales.report_isl_mushok_63_document"/>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_isl_mushok_63_consignment">
+        <t t-call="isl_bib_sales.report_isl_mushok_63"/>
+    </template>
+</odoo>

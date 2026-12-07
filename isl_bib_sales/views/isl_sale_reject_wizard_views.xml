@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="isl_sale_reject_wizard_form" model="ir.ui.view">
+        <field name="name">isl.sale.reject.wizard.form</field>
+        <field name="model">isl.sale.reject.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="order_id" invisible="1"/>
+                <field name="note" placeholder="Reason for rejection" nolabel="1"/>
+                <footer>
+                    <button name="action_reject" type="object" string="Reject" class="btn-primary"/>
+                    <button special="cancel" string="Discard"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="cron_isl_invoice_sync_run" model="ir.cron">
+        <field name="name">Invoice Sync: send queued invoices</field>
+        <field name="model_id" ref="model_isl_invoice_sync_queue"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_sync_run()</field>
+        <field name="interval_number">5</field>
+        <field name="interval_type">minutes</field>
+        <field name="active" eval="True"/>
+        <field name="user_id" ref="base.user_root"/>
+    </record>
+
+    <record id="cron_isl_invoice_sync_purge_logs" model="ir.cron">
+        <field name="name">Invoice Sync: purge old attempt logs</field>
+        <field name="model_id" ref="model_isl_invoice_sync_log"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_sync_purge_logs()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active" eval="True"/>
+        <field name="user_id" ref="base.user_root"/>
+    </record>
+
+    <record id="cron_isl_invoice_sync_rotate_key" model="ir.cron">
+        <field name="name">Invoice Sync: renew target key</field>
+        <field name="model_id" ref="model_isl_invoice_sync_queue"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_sync_rotate_key()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active" eval="True"/>
+        <field name="user_id" ref="base.user_root"/>
+    </record>
+
+    <record id="cron_isl_invoice_sync_audit_purge" model="ir.cron">
+        <field name="name">Invoice Sync: purge old export API audit rows</field>
+        <field name="model_id" ref="model_isl_invoice_sync_audit"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_sync_audit_purge()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active" eval="True"/>
+        <field name="user_id" ref="base.user_root"/>
+    </record>
+
+    <record id="cron_isl_invoice_sync_audit_alert" model="ir.cron">
+        <field name="name">Invoice Sync: alert on refused export API calls</field>
+        <field name="model_id" ref="model_isl_invoice_sync_audit"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_sync_audit_alert()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+        <field name="active" eval="True"/>
+        <field name="user_id" ref="base.user_root"/>
+    </record>
+</odoo>

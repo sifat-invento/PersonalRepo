@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice Sync — User &amp; Admin Guide</title>
+<style>
+:root{--bg:#f5f6f8;--paper:#fff;--ink:#1f2633;--muted:#667085;--line:#e4e7ec;--brand:#714b67;--brand-soft:#f4eef3;
+--accent:#0f766e;--accent-soft:#e6f4f2;--bad:#b42318;--bad-soft:#fde8e6;--tip:#2563eb;--tip-soft:#eaf1fd;--care:#b45309;--care-soft:#fdf3e4;--note:#475467;--note-soft:#f2f4f7;--code:#f1f3f6}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#121418;--paper:#1b1e25;--ink:#e9ebf0;--muted:#9aa3b2;--line:#2e333d;--brand:#c39bba;--brand-soft:#2a2130;--accent:#5ccfc4;--accent-soft:#16302d;--bad:#f08a80;--bad-soft:#3a201d;--tip:#8ab4f8;--tip-soft:#1a2436;--care:#f0b35a;--care-soft:#33281a;--note:#b8c0cc;--note-soft:#242830;--code:#262b34}}
+:root[data-theme="dark"]{--bg:#121418;--paper:#1b1e25;--ink:#e9ebf0;--muted:#9aa3b2;--line:#2e333d;--brand:#c39bba;--brand-soft:#2a2130;--accent:#5ccfc4;--accent-soft:#16302d;--bad:#f08a80;--bad-soft:#3a201d;--tip:#8ab4f8;--tip-soft:#1a2436;--care:#f0b35a;--care-soft:#33281a;--note:#b8c0cc;--note-soft:#242830;--code:#262b34}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:1240px;margin:0 auto;padding:0 28px 70px}
+.topbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 0 10px;border-bottom:1px solid var(--line);margin-bottom:26px}
+.switch{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.switch a{padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+.switch a.cur{background:var(--brand);border-color:var(--brand);color:#fff}
+.jump{display:flex;gap:4px;flex-wrap:wrap}
+.jump a{padding:3px 10px;border-radius:6px;font-size:13.5px;color:var(--muted);text-decoration:none}
+.jump a:hover{background:var(--brand-soft);color:var(--brand)}
+header.hero{padding:10px 0 6px}
+header.hero h1{font-size:32px;line-height:1.2;margin:0 0 8px}
+header.hero p{margin:0;color:var(--muted);font-size:17px}
+section{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:26px 32px;margin:22px 0;scroll-margin-top:90px}
+.chart{margin:18px 0 8px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px}
+.chart svg{width:100%;height:auto;display:block}
+.chart figcaption{text-align:center;color:var(--muted);font-size:14px;margin-top:10px}
+.chart .box{fill:var(--paper);stroke:var(--line);stroke-width:1.5}
+.chart .good{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+.chart .care{fill:var(--care-soft);stroke:var(--care);stroke-width:1.5}
+.chart .bad{fill:var(--bad-soft);stroke:var(--bad);stroke-width:1.5}
+.chart .zone{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:6 5}
+.chart .t{font:600 16px system-ui,sans-serif;fill:var(--ink)}
+.chart .sub{font:13px system-ui,sans-serif;fill:var(--muted)}
+.chart .h{font:700 15px system-ui,sans-serif;fill:var(--brand)}
+.chart .lbl{font:13px system-ui,sans-serif;fill:var(--muted)}
+.chart .ln{stroke:var(--muted);stroke-width:1.8;fill:none}
+.chart .ahp{fill:var(--muted)}
+h2{font-size:22px;margin:0 0 14px;color:var(--brand)}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:8px 0 12px}
+ul{padding-left:22px;margin:8px 0 12px} li{margin:5px 0}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:12px 0 16px}
+ol.steps li{counter-increment:s;position:relative;padding:10px 0 10px 50px;border-bottom:1px dashed var(--line)}
+ol.steps li:last-child{border-bottom:0}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:8px;width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;display:grid;place-items:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0 4px}
+.card{background:var(--brand-soft);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.card b{color:var(--brand)}
+.card span{color:var(--ink);font-size:15px}
+.call{border-radius:12px;padding:12px 16px;margin:14px 0;font-size:15.5px;border-left:5px solid}
+.call.tip{background:var(--tip-soft);border-color:var(--tip)}
+.call.care{background:var(--care-soft);border-color:var(--care)}
+.call.note{background:var(--note-soft);border-color:var(--note)}
+.call b{display:inline}
+.tbl{overflow-x:auto;margin:12px 0 16px;border-radius:12px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{background:var(--brand-soft);color:var(--ink);font-weight:700}
+code{background:var(--code);padding:1px 6px;border-radius:5px;font:14px ui-monospace,Menlo,Consolas,monospace}
+a{color:var(--brand)}
+.hub-card{display:block;text-decoration:none;color:inherit}
+.hub-card b{font-size:19px}
+@media (max-width:640px){main{padding:0 14px 60px}header.hero h1{font-size:26px}section{padding:20px 18px}ol.steps li{padding-left:46px}}
+@media print{.topbar{display:none}section{break-inside:avoid}}
+</style></head>
+<body>
+<div class="topbar"><div style="max-width:1240px;margin:0 auto;padding:0 28px"><div class="switch"><a href="INVOICE_SYNC_USER_GUIDE.html" class="cur">User &amp; Admin Guide</a><a href="INVOICE_SYNC_TECHNICAL_REFERENCE.html">Technical Reference</a></div><nav class="jump"><a href="#start">How it works</a><a href="#setup">Set-up</a><a href="#daily">Daily use</a><a href="#bibar">On BIBAR</a><a href="#retries">Failures</a><a href="#keys">Key</a><a href="#settings">Settings</a><a href="#stop">Stop</a><a href="#trouble">Troubleshooting</a></nav></div></div>
+<main>
+<header class="hero"><h1>Invoice Sync — User &amp; Admin Guide</h1><p>Posted invoices in BIB New System reach BIBAR automatically.</p></header>
+<section id="start"><h2>How it works</h2>
+<div class="cards"><div class="card"><b>Automatic</b><span>A posted invoice reaches BIBAR within 5 minutes.</span></div><div class="card"><b>Safe</b><span>If BIBAR is down, the invoice waits and is retried. Nothing is lost.</span></div><div class="card"><b>Daily work</b><span>Usually none. Look at the Sync Queue only when a row is <b>Failed</b>.</span></div></div>
+<figure class="chart"><svg viewBox="0 0 1000 350" role="img"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ahp" d="M0,0L10,5L0,10z"/></marker></defs><rect class="box" x="10" y="60" width="190" height="80" rx="10"/><text class="t" x="105.0" y="97.0" text-anchor="middle">Accountant</text><text class="sub" x="105.0" y="117.0" text-anchor="middle">posts the invoice</text><rect class="box" x="250" y="60" width="190" height="80" rx="10"/><text class="t" x="345.0" y="97.0" text-anchor="middle">Sync Queue</text><text class="sub" x="345.0" y="117.0" text-anchor="middle">row: Pending</text><rect class="box" x="490" y="60" width="190" height="80" rx="10"/><text class="t" x="585.0" y="97.0" text-anchor="middle">Sent every 5 min</text><text class="sub" x="585.0" y="117.0" text-anchor="middle">up to 20 per run</text><rect class="good" x="730" y="60" width="190" height="80" rx="10"/><text class="t" x="825.0" y="97.0" text-anchor="middle">Draft on BIBAR</text><text class="sub" x="825.0" y="117.0" text-anchor="middle">accountant posts it</text><rect class="care" x="490" y="220" width="190" height="80" rx="10"/><text class="t" x="585.0" y="257.0" text-anchor="middle">Retry</text><text class="sub" x="585.0" y="277.0" text-anchor="middle">busy or down: automatic</text><rect class="bad" x="250" y="220" width="190" height="80" rx="10"/><text class="t" x="345.0" y="257.0" text-anchor="middle">Failed</text><text class="sub" x="345.0" y="277.0" text-anchor="middle">refused, or 8 tries used</text><line class="ln" x1="200" y1="100" x2="250" y2="100" marker-end="url(#ah)"/><line class="ln" x1="440" y1="100" x2="490" y2="100" marker-end="url(#ah)"/><line class="ln" x1="680" y1="100" x2="730" y2="100" marker-end="url(#ah)"/><line class="ln" x1="585" y1="140" x2="585" y2="220" marker-end="url(#ah)"/><text class="lbl" x="600" y="184" text-anchor="start">temporary problem</text><line class="ln" x1="490" y1="140" x2="440" y2="230" marker-end="url(#ah)"/><text class="lbl" x="432" y="196" text-anchor="end">refused</text><text class="lbl" x="345" y="335" text-anchor="middle">Failed: read Last error, fix the cause, then Send again</text></svg><figcaption>How an invoice travels, and what happens when it fails.</figcaption></figure>
+<ol class="steps"><li>The accountant posts a customer invoice in <b>BIB New System</b>, as usual.</li><li>Within 5 minutes it arrives in <b>BIBAR</b> as a <b>draft</b>, with the same date, customer and amounts.</li><li>The BIBAR accountant completes the draft and posts it.</li></ol>
+<p>Only posted customer invoices are sent. Credit notes, bills and journal entries are not.</p>
+</section>
+<section id="setup"><h2>One-time set-up</h2>
+<p>Do this once for each pair of servers. About 15 minutes.</p>
+<h3>On BIBAR</h3>
+<ol class="steps"><li>Install <b>BIB Invoice Sync (Target)</b>.</li><li>Check the prerequisites: the service product <b>Invoice Item</b>, a sales journal, a journal named <b>Cash</b>, and the fiscal country.</li><li>Go to <b>Invoice Sync ▸ Configuration ▸ Service Key ▸ Generate new key</b>. Copy the key. It is shown only once.</li></ol>
+<h3>On BIB New System</h3>
+<ol class="steps"><li>Install <b>ISL Invoice Sync (Source)</b>.</li><li>Go to <b>Invoice Sync ▸ Settings</b>. Fill in <b>Target address</b> (the BIBAR web address, starting with <code>https://</code>), <b>Target database</b> and <b>Target key</b> (paste the key from step 3). Click <b>Save</b>, then <b>Test connection</b>.</li><li>When the test says "Connected to the target system…", tick <b>Invoice sync</b> and click <b>Save</b>. The switch is off after installing.</li></ol>
+<div class="call note"><b>Note.</b> Each customer is matched on BIBAR by its <b>Legacy Customer Code</b> against the BIBAR <b>Customer ID</b>. A customer without a Legacy Customer Code is sent with its <b>Customer Code</b> instead. Invoices of customers with neither are refused. The BIB New System server must be able to reach the BIBAR address.</div>
+<h3>Before go-live</h3>
+<ul><li>Take a full backup of both databases.</li><li><b>Install or upgrade BIBAR first</b>, then BIB New System. An older BIBAR refuses the newer messages.</li><li><b>Set the flags before the first sync.</b> On each Partner Group in BIB New System, set <b>Track Bill Submission</b> and <b>Track Blocked</b> as needed. BIB New System's values are copied to BIBAR with each invoice, so a group left unset switches the flags off on BIBAR for its customers. Never set both on one group.</li><li><b>Decide about old invoices.</b> Invoices posted before go-live are not sent automatically. Sending them creates one draft on BIBAR for each, so do it only after approval.</li></ul>
+</section>
+<section id="daily"><h2>Daily use</h2>
+<p>The <b>Sync Queue</b> shows one row per invoice. Open it at <b>Invoice Sync ▸ Sync Queue</b>. It opens on <b>Not Done</b>, so finished rows are hidden.</p>
+<div class="tbl"><table><tr><th>State</th><th>What it means</th><th>What to do</th></tr><tr><td><b>Pending</b></td><td>Waiting for the next send (within 5 minutes).</td><td>Nothing</td></tr><tr><td><b>Sending</b></td><td>Being sent now.</td><td>Nothing</td></tr><tr><td><b>Retry</b></td><td>BIBAR could not be reached. It is tried again by itself.</td><td>Nothing</td></tr><tr><td><b>Done</b></td><td>BIBAR has the draft.</td><td>Nothing</td></tr><tr><td><b>Failed</b></td><td>BIBAR refused it, or all tries are used up.</td><td>Read <b>Last error</b>, fix the cause (see <a href="#trouble">Troubleshooting</a>), then <b>Send again</b></td></tr></table></div>
+<h3>Send again</h3>
+<p>Tick the Failed rows, open <b>⚙ Actions</b>, and choose <b>Send again</b>. Only accounting managers can do this.</p>
+<h3>Dates</h3>
+<p>BIBAR keeps the invoice date from BIB New System. The time it arrived is not used for accounting.</p>
+<h3>Currency</h3>
+<p>Amounts always arrive in the company currency (BDT). An invoice in another currency is converted at the rate on the invoice, and the BIBAR note shows the original, for example "Original: USD 1150.00".</p>
+<div class="call care"><b>Careful.</b> If an invoice is changed in BIB New System <b>after</b> it is Done, BIBAR is not updated. Correct the BIBAR draft by hand. An invoice reset to draft before it was sent is not sent; its row becomes Failed.</div>
+</section>
+<section id="bibar"><h2>What BIBAR does with each invoice</h2>
+<p>Every invoice that arrives becomes one <b>draft</b> customer invoice on BIBAR. Nothing is posted automatically.</p>
+<h3>The draft invoice</h3>
+<div class="tbl"><table><tr><th>On the BIBAR draft</th><th>Value</th></tr><tr><td>Customer</td><td>Found or created by <b>Legacy Customer Code</b> (else <b>Customer Code</b>) against the BIBAR <b>Customer ID</b> (see below).</td></tr><tr><td>Invoice date</td><td>The same date as in BIB New System. If it is empty, the day it arrives.</td></tr><tr><td>Reference, Source document</td><td>The BIB New System invoice number, for example INV/26-27/0014.</td></tr><tr><td>Requisition Number</td><td>The <b>Sale Order</b> number, for example S00062. An invoice of several orders lists them all, separated by commas. Empty when the invoice has no sale order.</td></tr><tr><td>PO Number</td><td>The <b>Customer PO Reference</b> of the sale order, for example PO-DEMO-5-12. Empty when the order has none.</td></tr><tr><td>Payment Terms</td><td>The <b>Payment Terms</b> of the posted BIB New System invoice, for example 30 Days. They are final: BIBAR uses them as they are. If the invoice has none, the customer's Payment Terms in BIBAR are used. If BIBAR has no payment terms with that name, the invoice is refused and its row becomes <b>Failed</b>: create them in BIBAR, then <b>Send again</b>.</td></tr><tr><td>Delivery Trip Status</td><td><b>Completed</b>, always. BIB New System posts an invoice only after its delivery trip is completed.</td></tr><tr><td>Journal</td><td>The first sales journal of the company.</td></tr><tr><td>Invoice line</td><td>One line: product <b>Invoice Item</b>, quantity 1, price = untaxed amount. The individual BIB New System lines are not copied.</td></tr><tr><td>Tax</td><td>A sales tax with the same rate, for example 15%. It is found or created automatically. If one rate cannot give the exact tax (mixed rates), a fixed tax such as "Exact tax 1800.00" is used, so the totals always match.</td></tr><tr><td>Partner Group, Customer Group, Department</td><td>Taken from the customer.</td></tr><tr><td>Track Bill Submission, Track Blocked</td><td>Taken from the customer's Partner Group in BIB New System. They make the invoice follow BIBAR's bill submission or block workflow.</td></tr><tr><td>Track Bill Submission, Track Blocked</td><td>Taken from the customer's Partner Group in BIB New System. They make the invoice follow BIBAR's bill submission or block workflow.</td></tr><tr><td>Note</td><td>"Invoice Sync | Invoice Number: … | Amount: … | Tax: …", plus "Original: USD …" for an invoice in another currency.</td></tr><tr><td>Status</td><td><b>Draft.</b> The BIBAR accountant adds the Samoha invoice id and posts it.</td></tr></table></div>
+<p>Before saving, BIBAR checks that its untaxed amount and tax equal the amounts sent. If not, the invoice is refused, so a wrong total never reaches BIBAR.</p>
+<h3>The customer</h3>
+<div class="tbl"><table><tr><th>Case</th><th>What happens on BIBAR</th></tr><tr><td>The code exists as a Customer ID</td><td>That customer is used. Its name, email and phone are updated to the BIB New System values when they differ. Groups and department are updated when they are filled in.</td></tr><tr><td>The code is new</td><td>A new customer is created with the name, email, phone, groups and department, country Bangladesh.</td></tr><tr><td>The invoice is addressed to a contact person</td><td>The parent company is used: its code, name and groups.</td></tr><tr><td>No Legacy Customer Code and no Customer Code</td><td>The invoice is refused and its row becomes <b>Failed</b>.</td></tr><tr><td>Company or person</td><td>Taken from the customer in BIB New System.</td></tr><tr><td>Address</td><td>Street, street 2, city, ZIP, state and country are copied as one block. An empty address in BIB New System keeps the BIBAR address. A state that is not on BIBAR is left empty and noted in the Receipts log.</td></tr><tr><td>Contacts</td><td>The customer's contacts (people, invoice and delivery addresses) are created on BIBAR under the customer. A contact is matched by its BIB New System record, so a rename updates it. A contact deleted in BIB New System stays on BIBAR.</td></tr></table></div>
+<div class="call note"><b>Note.</b> BIB New System is the master for customer name, email and phone. A change made only on BIBAR is overwritten by the next invoice of that customer. An empty value in BIB New System never erases a BIBAR value.</div>
+<h3>Customer groups and department</h3>
+<p>Each invoice carries the customer's <b>Partner Group</b>, <b>Customer Group</b> and <b>Department</b> from BIB New System. BIBAR looks them up by name (upper or lower case does not matter).</p>
+<div class="tbl"><table><tr><th>On BIBAR</th><th>What happens</th></tr><tr><td>The name exists</td><td>It is used as is.</td></tr><tr><td>The name does not exist (default)</td><td>It is created automatically. A new Partner Group gets Mode of Payment <b>Cash</b>, the same as the existing BIBAR API.</td></tr><tr><td>The name does not exist and automatic creation is off</td><td>The invoice is refused and its row becomes <b>Failed</b>.</td></tr><tr><td>Empty in BIB New System</td><td>New customer: no group, and Mode of Payment <b>Cash</b> is set. Existing customer: keeps its BIBAR group. If it has no group and no Mode of Payment, Cash is set.</td></tr></table></div>
+<div class="call note"><b>Note.</b> To turn automatic creation off, on BIBAR switch on developer mode, open <b>Settings ▸ Technical ▸ System Parameters</b> and add <code>bib_invoice_sync.create_missing_groups</code> with value <code>False</code>. Delete the parameter to turn creation back on.</div>
+<h3>The same invoice sent twice</h3>
+<p>BIBAR never creates a second draft for the same invoice number. A repeat is answered "skipped" and the row shows <b>Done</b>, so <b>Send again</b> is always safe.</p>
+<h3>Receipts log on BIBAR</h3>
+<p><b>Invoice Sync ▸ Receipts</b> on BIBAR lists every arrival with its result: <b>Created</b>, <b>Skipped</b> or <b>Error</b> with the reason. Refused invoices are listed too.</p>
+</section>
+<section id="retries"><h2>When sending fails</h2>
+<ul><li><b>Temporary problem</b> (BIBAR down or busy): the row goes to <b>Retry</b> and is tried again automatically. The wait doubles each time: 2, 4, 8 … 128 minutes.</li><li><b>Refused</b> (wrong data, wrong or expired key, invoice no longer posted): the row goes to <b>Failed</b> at once. Fix the cause, then <b>Send again</b>.</li><li>After 8 tries (the default <b>Max attempts</b>) a Retry row becomes <b>Failed</b>. That is about 4½ hours.</li><li>Every try is recorded in <b>Invoice Sync ▸ Sync Log</b> and on the row itself (kept 90 days).</li></ul>
+</section>
+<section id="keys"><h2>Key renewal (automatic)</h2>
+<p>The key renews itself 15 days before it expires. You do not need to do anything.</p>
+<ul><li>If renewal fails, the accounting managers get an <b>Inbox</b> message from 7 days before expiry.</li><li>To check the date at any time, look at <b>Key expires</b> in Settings.</li></ul>
+<h3>If you get the Inbox message</h3>
+<ol class="steps"><li>On BIBAR, go to <b>Invoice Sync ▸ Configuration ▸ Service Key ▸ Generate new key</b> and copy the key.</li><li>On BIB New System, paste it into <b>Target key</b>, click <b>Save</b>, then <b>Test connection</b>.</li><li>Click <b>Send again</b> on the Failed rows.</li></ol>
+<div class="call note"><b>Note.</b> Renew at once with <b>Renew key now</b> in Settings. If you suspect the key was leaked, click <b>Revoke all keys</b> on BIBAR (<b>Invoice Sync ▸ Configuration ▸ Service Key ▸ Revoke all keys</b>), then generate a new one.</div>
+</section>
+<section id="settings"><h2>Settings</h2>
+<p>Go to <b>Invoice Sync ▸ Settings</b>.</p>
+<div class="tbl"><table><tr><th>Setting</th><th>Default</th><th>What it does</th></tr><tr><td><b>Invoice sync</b></td><td>Off</td><td>The on/off switch for sending.</td></tr><tr><td><b>Invoices per run</b></td><td>20</td><td>How many invoices each 5-minute run sends. 100 queued invoices take about 25 minutes.</td></tr><tr><td><b>Max attempts</b></td><td>8</td><td>Tries before a row becomes Failed.</td></tr><tr><td><b>Keep sync logs (days)</b></td><td>90</td><td>How long attempt logs are kept.</td></tr></table></div>
+<p>Administrators also see the <b>Target connection</b> block with the address, database, key, key expiry, and the buttons <b>Test connection</b> and <b>Renew key now</b>.</p>
+</section>
+<section id="stop"><h2>Emergency stop</h2>
+<p>Untick <b>Invoice sync</b> and click <b>Save</b>. Sending stops at once. Invoices keep queuing, and they go out when you tick it again. Nothing is lost.</p>
+<div class="call care"><b>Careful.</b> Do not archive or delete the scheduled actions to pause the sync. Use the switch.</div>
+</section>
+<section id="trouble"><h2>Troubleshooting</h2>
+<div class="tbl"><table><tr><th>What you see</th><th>What to do</th></tr><tr><td>Target is not configured</td><td>Fill in <b>Target connection</b> on BIB New System, click <b>Save</b>, then <b>Test connection</b>.</td></tr><tr><td>Target unreachable</td><td>Wait. It is retried automatically.</td></tr><tr><td>Target rejected (401)</td><td>Generate a new key (<b>Invoice Sync ▸ Configuration ▸ Service Key ▸ Generate new key</b>), paste it in <b>Target key</b>, then <b>Send again</b>.</td></tr><tr><td>Target refused this sender (403)</td><td>The target does not accept this server's address or signature yet. Ask the administrator of the target to check the allowed addresses and signing secret. The row keeps retrying and goes through once fixed; if it reached Failed, click <b>Send again</b>.</td></tr><tr><td>Target busy (429)</td><td>The target is limiting calls. Wait; it is retried automatically.</td></tr><tr><td>'customer_id' is required</td><td>Give the customer a <b>Legacy Customer Code</b>, then <b>Send again</b>.</td></tr><tr><td>Invoice is no longer posted</td><td>If it was posted again, <b>Send again</b>. If it was cancelled, nothing to do.</td></tr><tr><td>Row stuck in Sending</td><td>It returns to Retry by itself after 15 minutes.</td></tr><tr><td>The target address must start with https://</td><td>Enter the BIBAR address with <code>https://</code>. Plain <code>http://</code> works only for <code>localhost</code>.</td></tr><tr><td>Amounts are in … but this company books in …</td><td>The two systems use different company currencies. Contact your developer.</td></tr><tr><td>'partner_group' … does not exist on the target</td><td>Create the group on BIBAR (or switch automatic creation back on), then <b>Send again</b>. The same applies to customer_group and department.</td></tr><tr><td>No 'Cash' journal on the target</td><td>A new Partner Group needs a journal named <b>Cash</b> on BIBAR. Create it (<b>Accounting ▸ Configuration ▸ Journals</b>, type Cash), then <b>Send again</b>.</td></tr><tr><td>Product 'Invoice Item' (service) does not exist on the target</td><td>On BIBAR create a service product named <b>Invoice Item</b>, then <b>Send again</b>.</td></tr><tr><td>No sales journal for company …</td><td>On BIBAR create a sales journal (<b>Accounting ▸ Configuration ▸ Journals</b>), then <b>Send again</b>.</td></tr><tr><td>The company has no fiscal country</td><td>On BIBAR set the fiscal country in <b>Accounting ▸ Configuration ▸ Settings</b>, then <b>Send again</b>.</td></tr><tr><td>Amounts do not match the source for …</td><td>BIBAR could not reproduce the totals. Send the <b>Last error</b> text to your developer.</td></tr><tr><td>'…' cannot be negative</td><td>The invoice has a negative total. Correct it in BIB New System (credit notes are not sent).</td></tr><tr><td>'…' is longer than … characters</td><td>Shorten the value in BIB New System (invoice number and customer code 64, customer name 255), then <b>Send again</b>.</td></tr><tr><td>Only failed rows can be sent again</td><td>Tick only <b>Failed</b> rows before choosing <b>Send again</b>.</td></tr><tr><td>A customer cannot track bill submission and blocked at the same time.</td><td>Set only one of <b>Track Bill Submission</b> and <b>Track Blocked</b> on the Partner Group in BIB New System, then <b>Send again</b>.</td></tr><tr><td>'customer_country' … does not exist on the target.</td><td>The country code of the customer in BIB New System has no match on BIBAR. Correct the country on the customer in BIB New System, then <b>Send again</b>.</td></tr><tr><td>State shows empty on BIBAR, Receipts log says "not found on the target"</td><td>Add the state under its country on BIBAR, then correct the address in BIB New System and <b>Send again</b>. The invoice itself was created.</td></tr><tr><td>'customer_contacts' … </td><td>A contact in the list is invalid (missing ref or name, too many contacts, repeated ref). Send the <b>Last error</b> text to your developer.</td></tr><tr><td>Test connection: 404 "ping does not exist"</td><td>The BIBAR module is older than this guide. Upgrade it on BIBAR.</td></tr></table></div>
+<p>Anything else: send the <b>Last error</b> text and the row number to your developer.</p>
+</section>
+</main>
+<button onclick="toggleTheme()" style="position:fixed;right:14px;bottom:14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer">Light / Dark</button>
+
+<script>
+function toggleTheme(){var r=document.documentElement,c=r.getAttribute('data-theme');
+var dark=c?c==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;
+r.setAttribute('data-theme',dark?'light':'dark');}
+</script>
+
+</body></html>
