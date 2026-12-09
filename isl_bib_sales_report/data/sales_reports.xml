@@ -1,0 +1,375 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- BRD #5 Customer - Gross to Net Sales Summary: same layout as Inventory Aging Summary -->
+    <record id="isl_sales_report_gross_net" model="account.report">
+        <field name="name">Customer - Gross to Net Sales Summary</field>
+        <field name="filter_date_range" eval="True"/>
+        <field name="default_opening_date_filter">this_month</field>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_period_comparison" eval="False"/>
+        <field name="filter_show_draft" eval="False"/>
+        <field name="search_bar" eval="True"/>
+        <field name="load_more_limit" eval="0"/>
+        <field name="custom_handler_model_id" ref="model_isl_sales_gross_net_handler"/>
+        <field name="column_ids">
+            <record id="isl_sales_report_gross_net_customer_id" model="account.report.column">
+                <field name="name">Customer ID</field>
+                <field name="expression_label">customer_id</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="isl_sales_report_gross_net_qty_sold" model="account.report.column">
+                <field name="name">Sales Qty</field>
+                <field name="expression_label">qty_sold</field>
+                <field name="figure_type">float</field>
+            </record>
+            <record id="isl_sales_report_gross_net_qty_returned" model="account.report.column">
+                <field name="name">Return Qty</field>
+                <field name="expression_label">qty_returned</field>
+                <field name="figure_type">float</field>
+            </record>
+            <record id="isl_sales_report_gross_net_gross_sales" model="account.report.column">
+                <field name="name">Gross Sales</field>
+                <field name="expression_label">gross_sales</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="isl_sales_report_gross_net_return_amount" model="account.report.column">
+                <field name="name">Return Sales</field>
+                <field name="expression_label">return_amount</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="isl_sales_report_gross_net_customer_discount" model="account.report.column">
+                <field name="name">Cust. Discount</field>
+                <field name="expression_label">customer_discount</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="isl_sales_report_gross_net_invoice_discount" model="account.report.column">
+                <field name="name">Inv. Discount</field>
+                <field name="expression_label">invoice_discount</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="isl_sales_report_gross_net_price_change" model="account.report.column">
+                <field name="name">Price Change</field>
+                <field name="expression_label">price_change</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="isl_sales_report_gross_net_net_sales" model="account.report.column">
+                <field name="name">Net Sales</field>
+                <field name="expression_label">net_sales</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="isl_sales_report_gross_net_ns_percent" model="account.report.column">
+                <field name="name">NS %</field>
+                <field name="expression_label">ns_percent</field>
+                <field name="figure_type">percentage</field>
+            </record>
+        </field>
+    </record>
+
+    <record id="isl_action_gross_net" model="ir.actions.client">
+        <field name="name">Customer - Gross to Net Sales Summary</field>
+        <field name="path">bib-customer-gross-to-net-sales-summary</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('isl_sales_report_gross_net')}"/>
+    </record>
+
+    <!-- BRD #6 Customer - Net Sales Margin Summary (by Partner Group) -->
+    <record id="isl_sales_report_customer_margin" model="account.report">
+        <field name="name">Customer - Net Sales Margin Summary</field>
+        <field name="filter_date_range" eval="True"/>
+        <field name="default_opening_date_filter">this_month</field>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_period_comparison" eval="False"/>
+        <field name="filter_show_draft" eval="False"/>
+        <field name="search_bar" eval="True"/>
+        <field name="load_more_limit" eval="0"/>
+        <field name="custom_handler_model_id" ref="model_isl_sales_net_margin_handler"/>
+        <field name="column_ids">
+            <record id="isl_sales_report_customer_margin_partner_group_id" model="account.report.column">
+                <field name="name">Partner Group ID</field>
+                <field name="expression_label">partner_group_id</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="isl_sales_report_customer_margin_qty_sold" model="account.report.column">
+                <field name="name">Qty</field>
+                <field name="expression_label">qty_sold</field>
+                <field name="figure_type">float</field>
+            </record>
+            <record id="isl_sales_report_customer_margin_qty_returned" model="account.report.column">
+                <field name="name">Returned Qty</field>
+                <field name="expression_label">qty_returned</field>
+                <field name="figure_type">float</field>
+            </record>
+            <record id="isl_sales_report_customer_margin_sales_amount" model="account.report.column">
+                <field name="name">Sales Amount</field>
+                <field name="expression_label">sales_amount</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="isl_sales_report_customer_margin_return_amount" model="account.report.column">
+                <field name="name">Return Amount</field>
+                <field name="expression_label">return_amount</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="isl_sales_report_customer_margin_sales_cost" model="account.report.column">
+                <field name="name">Sales Cost</field>
+                <field name="expression_label">sales_cost</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="isl_sales_report_customer_margin_return_cost" model="account.report.column">
+                <field name="name">Return Cost</field>
+                <field name="expression_label">return_cost</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="isl_sales_report_customer_margin_margin" model="account.report.column">
+                <field name="name">Margin Amount</field>
+                <field name="expression_label">margin</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="isl_sales_report_customer_margin_margin_percent" model="account.report.column">
+                <field name="name">Margin %</field>
+                <field name="expression_label">margin_percent</field>
+                <field name="figure_type">percentage</field>
+            </record>
+        </field>
+    </record>
+
+    <record id="isl_action_customer_margin" model="ir.actions.client">
+        <field name="name">Customer - Net Sales Margin Summary</field>
+        <field name="path">bib-customer-net-sales-margin-summary</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('isl_sales_report_customer_margin')}"/>
+    </record>
+
+    <!-- BRD #7 Product - Net Sales Margin Summary -->
+    <record id="isl_sales_report_product_margin" model="account.report">
+        <field name="name">Product - Net Sales Margin Summary</field>
+        <field name="filter_date_range" eval="True"/>
+        <field name="default_opening_date_filter">this_month</field>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_period_comparison" eval="False"/>
+        <field name="filter_show_draft" eval="False"/>
+        <field name="search_bar" eval="True"/>
+        <field name="load_more_limit" eval="0"/>
+        <field name="custom_handler_model_id" ref="model_isl_sales_product_margin_handler"/>
+        <field name="column_ids">
+            <record id="isl_sales_report_product_margin_sku" model="account.report.column">
+                <field name="name">SKU</field>
+                <field name="expression_label">sku</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="isl_sales_report_product_margin_product_name" model="account.report.column">
+                <field name="name">Product Name</field>
+                <field name="expression_label">product_name</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="isl_sales_report_product_margin_qty_sold" model="account.report.column">
+                <field name="name">Qty</field>
+                <field name="expression_label">qty_sold</field>
+                <field name="figure_type">float</field>
+            </record>
+            <record id="isl_sales_report_product_margin_qty_returned" model="account.report.column">
+                <field name="name">Returned Qty</field>
+                <field name="expression_label">qty_returned</field>
+                <field name="figure_type">float</field>
+            </record>
+            <record id="isl_sales_report_product_margin_sales_amount" model="account.report.column">
+                <field name="name">Sales Amount</field>
+                <field name="expression_label">sales_amount</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="isl_sales_report_product_margin_return_amount" model="account.report.column">
+                <field name="name">Return Amount</field>
+                <field name="expression_label">return_amount</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="isl_sales_report_product_margin_sales_cost" model="account.report.column">
+                <field name="name">Sales Cost</field>
+                <field name="expression_label">sales_cost</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="isl_sales_report_product_margin_return_cost" model="account.report.column">
+                <field name="name">Return Cost</field>
+                <field name="expression_label">return_cost</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="isl_sales_report_product_margin_margin" model="account.report.column">
+                <field name="name">Margin Amount</field>
+                <field name="expression_label">margin</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="isl_sales_report_product_margin_margin_percent" model="account.report.column">
+                <field name="name">Margin %</field>
+                <field name="expression_label">margin_percent</field>
+                <field name="figure_type">percentage</field>
+            </record>
+        </field>
+    </record>
+
+    <record id="isl_action_product_margin" model="ir.actions.client">
+        <field name="name">Product - Net Sales Margin Summary</field>
+        <field name="path">bib-product-net-sales-margin-summary</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('isl_sales_report_product_margin')}"/>
+    </record>
+
+    <!-- BRD #19 Product Sales Details -->
+    <record id="isl_sales_report_product_details" model="account.report">
+        <field name="name">Product Sales Details</field>
+        <field name="filter_date_range" eval="True"/>
+        <field name="default_opening_date_filter">this_month</field>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_period_comparison" eval="False"/>
+        <field name="filter_show_draft" eval="False"/>
+        <field name="search_bar" eval="True"/>
+        <field name="load_more_limit" eval="0"/>
+        <field name="custom_handler_model_id" ref="model_isl_sales_product_details_handler"/>
+        <field name="column_ids">
+            <record id="isl_sales_report_product_details_date" model="account.report.column">
+                <field name="name">Date</field>
+                <field name="expression_label">date</field>
+                <field name="figure_type">date</field>
+            </record>
+            <record id="isl_sales_report_product_details_reference" model="account.report.column">
+                <field name="name">Ref. Doc.</field>
+                <field name="expression_label">reference</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="isl_sales_report_product_details_ref_number" model="account.report.column">
+                <field name="name">Ref Number</field>
+                <field name="expression_label">ref_number</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="isl_sales_report_product_details_customer_id" model="account.report.column">
+                <field name="name">Customer ID</field>
+                <field name="expression_label">customer_id</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="isl_sales_report_product_details_customer_name" model="account.report.column">
+                <field name="name">Customer Name</field>
+                <field name="expression_label">customer_name</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="isl_sales_report_product_details_customer_location" model="account.report.column">
+                <field name="name">Customer Location</field>
+                <field name="expression_label">customer_location</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="isl_sales_report_product_details_qty" model="account.report.column">
+                <field name="name">Qty</field>
+                <field name="expression_label">qty</field>
+                <field name="figure_type">float</field>
+            </record>
+            <record id="isl_sales_report_product_details_price_unit" model="account.report.column">
+                <field name="name">Net Price</field>
+                <field name="expression_label">price_unit</field>
+                <field name="figure_type">float</field>
+            </record>
+            <record id="isl_sales_report_product_details_total_amount" model="account.report.column">
+                <field name="name">Total Amount</field>
+                <field name="expression_label">total_amount</field>
+                <field name="figure_type">monetary</field>
+            </record>
+        </field>
+    </record>
+
+    <record id="isl_action_product_details" model="ir.actions.client">
+        <field name="name">Product Sales Details</field>
+        <field name="path">bib-product-sales-details</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('isl_sales_report_product_details')}"/>
+    </record>
+
+    <!-- BRD #18 Periodical Sales Comparison: YoY and MoM against the period -->
+    <record id="isl_sales_report_sales_comparison" model="account.report">
+        <field name="name">Periodical Sales Comparison</field>
+        <field name="filter_date_range" eval="True"/>
+        <field name="default_opening_date_filter">this_month</field>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_period_comparison" eval="False"/>
+        <field name="filter_show_draft" eval="False"/>
+        <field name="search_bar" eval="True"/>
+        <field name="load_more_limit" eval="0"/>
+        <field name="custom_handler_model_id" ref="model_isl_sales_comparison_handler"/>
+        <field name="column_ids">
+            <record id="isl_sales_report_sales_comparison_qty" model="account.report.column">
+                <field name="name">Sales Qty</field>
+                <field name="expression_label">qty</field>
+                <field name="figure_type">float</field>
+            </record>
+            <record id="isl_sales_report_sales_comparison_value" model="account.report.column">
+                <field name="name">Sales Value</field>
+                <field name="expression_label">value</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="isl_sales_report_sales_comparison_py_qty" model="account.report.column">
+                <field name="name">Last Year Qty</field>
+                <field name="expression_label">py_qty</field>
+                <field name="figure_type">float</field>
+            </record>
+            <record id="isl_sales_report_sales_comparison_py_value" model="account.report.column">
+                <field name="name">Last Year Value</field>
+                <field name="expression_label">py_value</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="isl_sales_report_sales_comparison_yoy_pct" model="account.report.column">
+                <field name="name">YoY %</field>
+                <field name="expression_label">yoy_pct</field>
+                <field name="figure_type">percentage</field>
+            </record>
+            <record id="isl_sales_report_sales_comparison_pm_value" model="account.report.column">
+                <field name="name">Last Month Value</field>
+                <field name="expression_label">pm_value</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="isl_sales_report_sales_comparison_mom_pct" model="account.report.column">
+                <field name="name">MoM %</field>
+                <field name="expression_label">mom_pct</field>
+                <field name="figure_type">percentage</field>
+            </record>
+        </field>
+    </record>
+
+    <record id="isl_action_sales_comparison_report" model="ir.actions.client">
+        <field name="name">Periodical Sales Comparison</field>
+        <field name="path">bib-periodical-sales-comparison</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('isl_sales_report_sales_comparison')}"/>
+    </record>
+
+    <!-- BRD #30 Sales Analysis -->
+    <record id="isl_sales_report_sales_analysis" model="account.report">
+        <field name="name">Sales Analysis</field>
+        <field name="filter_date_range" eval="True"/>
+        <field name="default_opening_date_filter">this_month</field>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_period_comparison" eval="False"/>
+        <field name="filter_show_draft" eval="False"/>
+        <field name="search_bar" eval="True"/>
+        <field name="load_more_limit" eval="0"/>
+        <field name="custom_handler_model_id" ref="model_isl_sales_analysis_report_handler"/>
+        <field name="column_ids">
+            <record id="isl_sales_report_sales_analysis_qty_sold" model="account.report.column">
+                <field name="name">Sales Qty</field>
+                <field name="expression_label">qty_sold</field>
+                <field name="figure_type">float</field>
+            </record>
+            <record id="isl_sales_report_sales_analysis_qty_returned" model="account.report.column">
+                <field name="name">Return Qty</field>
+                <field name="expression_label">qty_returned</field>
+                <field name="figure_type">float</field>
+            </record>
+            <record id="isl_sales_report_sales_analysis_net_sales" model="account.report.column">
+                <field name="name">Sales Value</field>
+                <field name="expression_label">net_sales</field>
+                <field name="figure_type">monetary</field>
+            </record>
+        </field>
+    </record>
+
+    <record id="isl_action_sales_analysis_report" model="ir.actions.client">
+        <field name="name">Sales Analysis</field>
+        <field name="path">bib-sales-analysis</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('isl_sales_report_sales_analysis')}"/>
+    </record>
+</odoo>
+

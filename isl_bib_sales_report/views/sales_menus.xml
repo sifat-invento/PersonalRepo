@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Sales > Reporting: the same reports as in the BRD Reports app, in the aging-summary design -->
+    <record id="isl_bib_sales.isl_menu_customer_gross_net" model="ir.ui.menu">
+        <field name="action" eval="'ir.actions.client,%d' % ref('isl_bib_sales_report.isl_action_gross_net')"/>
+    </record>
+    <record id="isl_bib_sales.isl_menu_customer_net_margin" model="ir.ui.menu">
+        <field name="action" eval="'ir.actions.client,%d' % ref('isl_bib_sales_report.isl_action_customer_margin')"/>
+    </record>
+    <record id="isl_bib_sales.isl_menu_product_net_margin" model="ir.ui.menu">
+        <field name="action" eval="'ir.actions.client,%d' % ref('isl_bib_sales_report.isl_action_product_margin')"/>
+    </record>
+    <record id="isl_bib_sales.isl_menu_product_sales_details" model="ir.ui.menu">
+        <field name="action" eval="'ir.actions.client,%d' % ref('isl_bib_sales_report.isl_action_product_details')"/>
+    </record>
+    <record id="isl_bib_sales_report.isl_menu_sales_comparison" model="ir.ui.menu">
+        <field name="action" eval="'ir.actions.client,%d' % ref('isl_bib_sales_report.isl_action_sales_comparison_report')"/>
+    </record>
+    <menuitem id="isl_menu_sales_analysis_report" name="Sales Analysis (BRD)"
+              action="isl_bib_sales_report.isl_action_sales_analysis_report" parent="sale.menu_sale_report" sequence="55"/>
+    <menuitem id="isl_menu_sales_comparison_pivot" name="Periodical Sales Comparison (Pivot)"
+              action="isl_bib_sales_report.isl_action_sales_comparison" parent="sale.menu_sale_report" sequence="56"/>
+</odoo>
+

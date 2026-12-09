@@ -158,7 +158,7 @@ class TestStockCostReports(TransactionCase):
         # warehouse > location > product: the product is listed under each location it is in
         product_qty = sorted(values['qty'] for _level, name, values in lines if name == self.product.display_name)
         self.assertEqual(product_qty, [3.0, 7.0])
-        self.assertEqual(self._find(lines, self.shelf.display_name)['qty'], 13.0)  # the shelf (3 + lot product 10)
+        self.assertEqual(self._find(lines, self.shelf.display_name)['qty'], 3.0)  # the shelf, for this product only
 
     def test_valuation_cost_and_total(self):
         _options, lines = self._report_lines('valuation')

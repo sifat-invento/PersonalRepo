@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+    <t t-name="isl_bib_sales_report.SalesReportFilters" t-inherit="account_reports.AccountReportFiltersCustomizable">
+        <xpath expr="//div[@id='filter_rounding_unit']" position="replace">
+            <div id="filter_isl_measure" t-if="controller.cachedFilterOptions.isl_measure">
+                <Dropdown menuClass="'account_report_filter'">
+                    <button class="btn btn-secondary">
+                        <i class="fa fa-balance-scale me-1"/>Measure
+                    </button>
+                    <t t-set-slot="content">
+                        <DropdownItem class="{ 'selected': controller.cachedFilterOptions.isl_measure === 'both' }"
+                            onSelected="() => this.filterClicked({ optionKey: 'isl_measure', optionValue: 'both', reload: true})"
+                            closingMode="'none'">Sales Qty and Sales Value</DropdownItem>
+                        <DropdownItem class="{ 'selected': controller.cachedFilterOptions.isl_measure === 'qty' }"
+                            onSelected="() => this.filterClicked({ optionKey: 'isl_measure', optionValue: 'qty', reload: true})"
+                            closingMode="'none'">Sales Qty</DropdownItem>
+                        <DropdownItem class="{ 'selected': controller.cachedFilterOptions.isl_measure === 'value' }"
+                            onSelected="() => this.filterClicked({ optionKey: 'isl_measure', optionValue: 'value', reload: true})"
+                            closingMode="'none'">Sales Value</DropdownItem>
+                    </t>
+                </Dropdown>
+            </div>
+            <div id="filter_isl_product">
+                <Dropdown menuClass="'account_report_filter'">
+                    <button class="btn btn-secondary">
+                        <i class="fa fa-cubes me-1"/>Products
+                    </button>
+                    <t t-set-slot="content">
+                        <div class="dropdown-item gap-2 align-items-center">
+                            <label>Products / SKU</label>
+                            <MultiRecordSelector t-props="getMultiRecordSelectorProps('product.product', 'isl_product_ids')"/>
+                        </div>
+                        <div class="dropdown-item gap-2 align-items-center">
+                            <label>Product Category</label>
+                            <MultiRecordSelector t-props="getMultiRecordSelectorProps('product.category', 'isl_categ_ids')"/>
+                        </div>
+                        <div class="dropdown-item gap-2 align-items-center">
+                            <label>Brand</label>
+                            <MultiRecordSelector t-props="getMultiRecordSelectorProps('isl.brand', 'isl_brand_ids')"/>
+                        </div>
+                    </t>
+                </Dropdown>
+            </div>
+            <div id="filter_isl_customer">
+                <Dropdown menuClass="'account_report_filter'">
+                    <button class="btn btn-secondary">
+                        <i class="fa fa-users me-1"/>Customers
+                    </button>
+                    <t t-set-slot="content">
+                        <div class="dropdown-item gap-2 align-items-center">
+                            <label>Sales Department</label>
+                            <MultiRecordSelector t-props="getMultiRecordSelectorProps('hr.department', 'isl_dept_ids')"/>
+                        </div>
+                        <div class="dropdown-item gap-2 align-items-center">
+                            <label>Customer Group</label>
+                            <MultiRecordSelector t-props="getMultiRecordSelectorProps('isl.customer.group', 'isl_customer_group_ids')"/>
+                        </div>
+                        <div class="dropdown-item gap-2 align-items-center">
+                            <label>Partner Group</label>
+                            <MultiRecordSelector t-props="getMultiRecordSelectorProps('isl.partner.group', 'isl_partner_group_ids')"/>
+                        </div>
+                        <div class="dropdown-item gap-2 align-items-center">
+                            <label>Customer</label>
+                            <MultiRecordSelector t-props="getMultiRecordSelectorProps('res.partner', 'isl_partner_ids')"/>
+                        </div>
+                    </t>
+                </Dropdown>
+            </div>
+        </xpath>
+    </t>
+</templates>

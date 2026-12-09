@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Purchase > Reporting: the same reports as in the BRD Reports app, in the aging-summary design -->
+    <record id="isl_bib_purchase.isl_menu_product_purchase_details" model="ir.ui.menu">
+        <field name="action" eval="'ir.actions.client,%d' % ref('isl_bib_purchase_report.isl_action_details')"/>
+    </record>
+    <record id="isl_bib_purchase.isl_menu_purchase_price_history" model="ir.ui.menu">
+        <field name="action" eval="'ir.actions.client,%d' % ref('isl_bib_purchase_report.isl_action_price')"/>
+    </record>
+    <record id="isl_bib_purchase_report.isl_menu_purchase_comparison" model="ir.ui.menu">
+        <field name="action" eval="'ir.actions.client,%d' % ref('isl_bib_purchase_report.isl_action_purchase_comparison_report')"/>
+    </record>
+    <menuitem id="isl_menu_purchase_analysis_report" name="Purchase Analysis (BRD)"
+              action="isl_bib_purchase_report.isl_action_analysis" parent="purchase.purchase_report_main" sequence="103"/>
+    <menuitem id="isl_menu_purchase_comparison_pivot" name="Periodical Purchase Comparison (Pivot)"
+              action="isl_bib_purchase_report.isl_action_purchase_comparison" parent="purchase.purchase_report_main" sequence="104"/>
+</odoo>
+

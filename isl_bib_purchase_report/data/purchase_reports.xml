@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- BRD #9 Product Purchase Details: same layout as Inventory Aging Summary -->
+    <record id="isl_purchase_report_details" model="account.report">
+        <field name="name">Product Purchase Details</field>
+        <field name="filter_date_range" eval="True"/>
+        <field name="default_opening_date_filter">this_month</field>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_period_comparison" eval="False"/>
+        <field name="filter_show_draft" eval="False"/>
+        <field name="search_bar" eval="True"/>
+        <field name="load_more_limit" eval="0"/>
+        <field name="custom_handler_model_id" ref="model_isl_purchase_product_details_handler"/>
+        <field name="column_ids">
+            <record id="isl_purchase_report_details_sku" model="account.report.column">
+                <field name="name">SKU</field>
+                <field name="expression_label">sku</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="isl_purchase_report_details_product_name" model="account.report.column">
+                <field name="name">Product Name</field>
+                <field name="expression_label">product_name</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="isl_purchase_report_details_barcode" model="account.report.column">
+                <field name="name">Barcode</field>
+                <field name="expression_label">barcode</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="isl_purchase_report_details_uom" model="account.report.column">
+                <field name="name">UoM</field>
+                <field name="expression_label">uom</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="isl_purchase_report_details_date" model="account.report.column">
+                <field name="name">Invoice Date</field>
+                <field name="expression_label">date</field>
+                <field name="figure_type">date</field>
+            </record>
+            <record id="isl_purchase_report_details_reference" model="account.report.column">
+                <field name="name">Invoice Ref</field>
+                <field name="expression_label">reference</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="isl_purchase_report_details_vendor" model="account.report.column">
+                <field name="name">Vendor</field>
+                <field name="expression_label">vendor</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="isl_purchase_report_details_qty" model="account.report.column">
+                <field name="name">Qty</field>
+                <field name="expression_label">qty</field>
+                <field name="figure_type">float</field>
+            </record>
+            <record id="isl_purchase_report_details_unit_cost" model="account.report.column">
+                <field name="name">Unit Cost</field>
+                <field name="expression_label">unit_cost</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="isl_purchase_report_details_total_value" model="account.report.column">
+                <field name="name">Total Value</field>
+                <field name="expression_label">total_value</field>
+                <field name="figure_type">monetary</field>
+            </record>
+        </field>
+    </record>
+
+    <record id="isl_action_details" model="ir.actions.client">
+        <field name="name">Product Purchase Details</field>
+        <field name="path">bib-product-purchase-details</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('isl_purchase_report_details')}"/>
+    </record>
+
+    <!-- BRD #10 SKU Purchase Price History (First / Last / Average) -->
+    <record id="isl_purchase_report_price" model="account.report">
+        <field name="name">SKU Purchase Price History</field>
+        <field name="filter_date_range" eval="False"/>
+        <field name="default_opening_date_filter">today</field>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_period_comparison" eval="False"/>
+        <field name="filter_show_draft" eval="False"/>
+        <field name="search_bar" eval="True"/>
+        <field name="load_more_limit" eval="0"/>
+        <field name="custom_handler_model_id" ref="model_isl_purchase_price_history_handler"/>
+        <field name="column_ids">
+            <record id="isl_purchase_report_price_barcode" model="account.report.column">
+                <field name="name">Barcode</field>
+                <field name="expression_label">barcode</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="isl_purchase_report_price_uom" model="account.report.column">
+                <field name="name">UoM</field>
+                <field name="expression_label">uom</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="isl_purchase_report_price_qty_purchased" model="account.report.column">
+                <field name="name">Qty Purchased</field>
+                <field name="expression_label">qty_purchased</field>
+                <field name="figure_type">float</field>
+            </record>
+            <record id="isl_purchase_report_price_first_cost" model="account.report.column">
+                <field name="name">First Purchase Cost</field>
+                <field name="expression_label">first_cost</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="isl_purchase_report_price_last_cost" model="account.report.column">
+                <field name="name">Last Purchase Cost</field>
+                <field name="expression_label">last_cost</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="isl_purchase_report_price_average_cost" model="account.report.column">
+                <field name="name">Average Purchase Cost</field>
+                <field name="expression_label">average_cost</field>
+                <field name="figure_type">monetary</field>
+            </record>
+        </field>
+    </record>
+
+    <record id="isl_action_price" model="ir.actions.client">
+        <field name="name">SKU Purchase Price History</field>
+        <field name="path">bib-sku-purchase-price-history</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('isl_purchase_report_price')}"/>
+    </record>
+
+    <!-- BRD #23 Purchase Analysis -->
+    <record id="isl_purchase_report_analysis" model="account.report">
+        <field name="name">Purchase Analysis</field>
+        <field name="filter_date_range" eval="True"/>
+        <field name="default_opening_date_filter">this_month</field>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_period_comparison" eval="False"/>
+        <field name="filter_show_draft" eval="False"/>
+        <field name="search_bar" eval="True"/>
+        <field name="load_more_limit" eval="0"/>
+        <field name="custom_handler_model_id" ref="model_isl_purchase_analysis_handler"/>
+        <field name="column_ids">
+            <record id="isl_purchase_report_analysis_status" model="account.report.column">
+                <field name="name">Status</field>
+                <field name="expression_label">status</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="isl_purchase_report_analysis_date" model="account.report.column">
+                <field name="name">Date</field>
+                <field name="expression_label">date</field>
+                <field name="figure_type">date</field>
+            </record>
+            <record id="isl_purchase_report_analysis_reference" model="account.report.column">
+                <field name="name">PO Ref</field>
+                <field name="expression_label">reference</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="isl_purchase_report_analysis_vendor" model="account.report.column">
+                <field name="name">Vendor</field>
+                <field name="expression_label">vendor</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="isl_purchase_report_analysis_product" model="account.report.column">
+                <field name="name">Product</field>
+                <field name="expression_label">product</field>
+                <field name="figure_type">string</field>
+            </record>
+            <record id="isl_purchase_report_analysis_qty" model="account.report.column">
+                <field name="name">Qty</field>
+                <field name="expression_label">qty</field>
+                <field name="figure_type">float</field>
+            </record>
+            <record id="isl_purchase_report_analysis_unit_cost" model="account.report.column">
+                <field name="name">Unit Price</field>
+                <field name="expression_label">unit_cost</field>
+                <field name="figure_type">float</field>
+            </record>
+            <record id="isl_purchase_report_analysis_total_value" model="account.report.column">
+                <field name="name">Total</field>
+                <field name="expression_label">total_value</field>
+                <field name="figure_type">monetary</field>
+            </record>
+        </field>
+    </record>
+
+    <record id="isl_action_analysis" model="ir.actions.client">
+        <field name="name">Purchase Analysis</field>
+        <field name="path">bib-purchase-analysis</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('isl_purchase_report_analysis')}"/>
+    </record>
+
+    <!-- BRD #10 Periodical Purchase Comparison by Product Category: YoY and MoM -->
+    <record id="isl_purchase_report_purchase_comparison" model="account.report">
+        <field name="name">Periodical Purchase Comparison</field>
+        <field name="filter_date_range" eval="True"/>
+        <field name="default_opening_date_filter">this_month</field>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_period_comparison" eval="False"/>
+        <field name="filter_show_draft" eval="False"/>
+        <field name="search_bar" eval="True"/>
+        <field name="load_more_limit" eval="0"/>
+        <field name="custom_handler_model_id" ref="model_isl_purchase_comparison_handler"/>
+        <field name="column_ids">
+            <record id="isl_purchase_report_purchase_comparison_qty" model="account.report.column">
+                <field name="name">Qty</field>
+                <field name="expression_label">qty</field>
+                <field name="figure_type">float</field>
+            </record>
+            <record id="isl_purchase_report_purchase_comparison_value" model="account.report.column">
+                <field name="name">Value</field>
+                <field name="expression_label">value</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="isl_purchase_report_purchase_comparison_py_value" model="account.report.column">
+                <field name="name">Last Year Value</field>
+                <field name="expression_label">py_value</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="isl_purchase_report_purchase_comparison_yoy_pct" model="account.report.column">
+                <field name="name">YoY %</field>
+                <field name="expression_label">yoy_pct</field>
+                <field name="figure_type">percentage</field>
+            </record>
+            <record id="isl_purchase_report_purchase_comparison_pm_value" model="account.report.column">
+                <field name="name">Last Month Value</field>
+                <field name="expression_label">pm_value</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="isl_purchase_report_purchase_comparison_mom_pct" model="account.report.column">
+                <field name="name">MoM %</field>
+                <field name="expression_label">mom_pct</field>
+                <field name="figure_type">percentage</field>
+            </record>
+        </field>
+    </record>
+
+    <record id="isl_action_purchase_comparison_report" model="ir.actions.client">
+        <field name="name">Periodical Purchase Comparison</field>
+        <field name="path">bib-periodical-purchase-comparison</field>
+        <field name="tag">account_report</field>
+        <field name="context" eval="{'report_id': ref('isl_purchase_report_purchase_comparison')}"/>
+    </record>
+</odoo>
+

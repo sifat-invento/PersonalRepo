@@ -1,13 +1,34 @@
 import json
-from datetime import datetime, time
+from datetime import datetime, time, timedelta
 
 import pytz
 
 from odoo import fields, models
 from odoo.http import request
+from dateutil.relativedelta import relativedelta
+
 from odoo.tools import SQL, format_date
 
 EPSILON = 1e-6
+
+
+def comparison_dates(options):
+    """Current period, same period last year (YoY) and the period before of the same length (MoM), as dates.
+    Whole months are compared with whole months; any other range with the days right before it."""
+    start = fields.Date.from_string(options['date']['date_from'])
+    end = fields.Date.from_string(options['date']['date_to'])
+    is_month_end = (end + timedelta(days=1)).day == 1
+    if start.day == 1 and is_month_end:
+        months = (end.year - start.year) * 12 + end.month - start.month + 1
+        pm_s, pm_e = start - relativedelta(months=months), start - timedelta(days=1)
+    else:
+        pm_e = start - timedelta(days=1)
+        pm_s = pm_e - (end - start)
+    return {
+        'sdate': start, 'edate': end,
+        'py_s': start - relativedelta(years=1), 'py_e': end - relativedelta(years=1),
+        'pm_s': pm_s, 'pm_e': pm_e,
+    }
 AGE_BUCKETS = [(30, 'age_30'), (60, 'age_60'), (90, 'age_90'), (180, 'age_180'), (365, 'age_365')]
 
 
@@ -33,13 +54,14 @@ class IslInvReportEngine(models.AbstractModel):
     _isl_leaf_labels = []         # columns shown on the last level only
     _isl_has_documents = False    # last-level lines unfold into stock movements
     _isl_location_scope = False   # the grain can be limited to one location at the source
+    _isl_filter_keys = ('isl_warehouse_ids', 'isl_product_ids', 'isl_categ_ids')  # options the report filters on
 
     # ------------------------------------------------------------------
     # Options / display
     # ------------------------------------------------------------------
     def _custom_options_initializer(self, report, options, previous_options):
         super()._custom_options_initializer(report, options, previous_options)
-        for key in ('isl_warehouse_ids', 'isl_product_ids', 'isl_categ_ids'):
+        for key in self._isl_filter_keys:
             options[key] = previous_options.get(key) or []
         # stock figures only: no "draft journal entries" warning (warehouse users cannot read journal entries)
         options.pop('all_entries', None)
@@ -49,6 +71,14 @@ class IslInvReportEngine(models.AbstractModel):
                 if self._isl_dated else 'isl_bib_inventory_report_v2.StockReportFiltersCurrent',
             },
         }
+        if self._isl_dated and options.get('date') and 'date' not in previous_options:
+            # opened without a chosen period: show the last 12 months, so the report has data right away
+            end = fields.Date.context_today(self)
+            period = report._get_dates_period(end - relativedelta(months=12), end, 'range')
+            period['filter'] = 'custom'
+            options['date'] = period
+            options['column_headers'] = [[dict(h, forced_options={'date': period}) for h in options['column_headers'][0]]] \
+                if options.get('column_headers') else options.get('column_headers')
         if self._isl_dated and options.get('date'):
             # same header as Inventory Aging Summary: "As of <end date>" (the period start stays in the date filter)
             label = self.env._("As of %s", format_date(self.env, fields.Date.from_string(options['date']['date_to'])))
@@ -307,8 +337,7 @@ class IslInvReportEngine(models.AbstractModel):
 
     def _isl_options_key(self, options):
         return [self._name, self.env.uid, self.env.companies.ids,
-                {k: options.get(k) for k in ('report_id', 'date', 'isl_warehouse_ids', 'isl_product_ids',
-                                             'isl_categ_ids')}]
+                {k: options.get(k) for k in ('report_id', 'date', *self._isl_filter_keys)}]
 
     def _isl_full_data(self, options):
         """The whole report as a tree, from one grain query and one documents query."""
@@ -381,6 +410,21 @@ class IslInvReportEngine(models.AbstractModel):
             line['caret_options'] = caret
         return line
 
+    def _isl_extra_columns(self, options, model, ids):
+        """Hook: text columns of the last level's records, {id: {expression label: text}}."""
+        if model == 'product.product':
+            return self._isl_product_columns(options, ids)
+        return {}
+
+    def _isl_level_names(self, model, values):
+        """Hook: display names of the level values; a level without a record model names its values itself."""
+        return {record.id: record.display_name
+                for record in self.env[model].with_context(active_test=False).browse(values)}
+
+    def _isl_finalize_values(self, values):
+        """Hook: derived columns (percentages) computed from the summed columns of a line, for every level."""
+        return values
+
     def _isl_render(self, report, options, parent_line_id=None, full=None):
         """Report lines of one level: the first level and the total line, or the direct children of
         parent_line_id (account_reports expands unfolded children in turn)."""
@@ -403,19 +447,16 @@ class IslInvReportEngine(models.AbstractModel):
         _key, model = self._isl_levels[depth]
         last_level = depth == len(self._isl_levels) - 1
         children = self._isl_children(options, depth, scope, full)
-        names = {record.id: record.display_name
-                 for record in self.env[model].with_context(active_test=False).browse([v for v in children if v])}
-        product_info = {}
-        if last_level and model == 'product.product':
-            product_info = self._isl_product_columns(options, [v for v in children if v])
+        names = self._isl_level_names(model, [v for v in children if v])
+        extra_info = self._isl_extra_columns(options, model, [v for v in children if v]) if last_level else {}
 
         lines, totals = [], dict.fromkeys(self._isl_sum_labels, 0.0)
         for value in sorted(children, key=lambda v: (names.get(v) or '').lower()):
             child = children[value]
-            values = {label: child[label] for label in self._isl_sum_labels}
+            values = self._isl_finalize_values({label: child[label] for label in self._isl_sum_labels})
             if last_level:
                 values.update({label: child[label] for label in self._isl_leaf_labels})
-                values.update(product_info.get(value, {}))
+                values.update(extra_info.get(value, {}))
             lines.append(self._isl_line(
                 report, options, report._get_generic_line_id(model, value, parent_line_id=parent_line_id),
                 names.get(value) or self.env._("Undefined"), depth + 1, values, parent_id=parent_line_id,
@@ -425,13 +466,13 @@ class IslInvReportEngine(models.AbstractModel):
                 totals[label] += child[label]
         if not parent_line_id and lines:
             lines.append(self._isl_line(report, options, report._get_generic_line_id(None, None, markup='total'),
-                                        self.env._("Total"), 1, totals))
+                                        self.env._("Total"), 1, self._isl_finalize_values(totals)))
         return lines
 
     def _isl_product_columns(self, options, product_ids):
         """Text columns of a product line (UoM, Barcode, Type), read only when the report has them."""
         labels = {column['expression_label'] for column in options['columns']}
-        if not labels & {'uom', 'barcode', 'type'}:
+        if not labels & {'uom', 'barcode', 'type', 'sku', 'product_name'}:
             return {}
         result = {}
         field = self.env['product.product']._fields['type']
@@ -445,6 +486,10 @@ class IslInvReportEngine(models.AbstractModel):
                 info['barcode'] = product.barcode or ''
             if 'type' in labels:
                 info['type'] = types.get(product.type, '')
+            if 'sku' in labels:
+                info['sku'] = product.default_code or ''
+            if 'product_name' in labels:
+                info['product_name'] = product.name or ''
         return result
 
     def _isl_document_line(self, report, options, row, values, parent_id, level):

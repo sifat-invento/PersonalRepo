@@ -22,7 +22,7 @@ isl_bib_reports.
     'author': 'Shaid Bin Md Sifat',
     'website': 'https://invento.com.bd/',
     'license': 'OEEL-1',
-    'depends': ['isl_bib_inventory', 'stock_account', 'account_reports'],
+    'depends': ['isl_bib_inventory', 'stock_account', 'account_reports', 'isl_bib_report_engine'],
     'data': [
         'security/ir.model.access.csv',
         'data/isl_stock_reports.xml',

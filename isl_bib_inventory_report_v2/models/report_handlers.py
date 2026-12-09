@@ -1,7 +1,7 @@
 from odoo import fields, models
 from odoo.tools import SQL
 
-from .report_engine import AGE_BUCKETS, EPSILON
+from odoo.addons.isl_bib_report_engine.models.report_engine import AGE_BUCKETS, EPSILON
 
 WH = ('warehouse_id', 'stock.warehouse')
 LOC = ('location_id', 'stock.location')
